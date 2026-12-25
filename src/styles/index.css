@@ -42,6 +42,9 @@
   --color-rose: #c46a5a;
   --color-neel: #2f43e6;
   --color-pen: #24408e;
+  /* Quiet grounds behind a green or a terracotta bag. */
+  --color-pale-neem: #d5dfc4;
+  --color-pale-mitti: #f7dcc4;
   /* Chhutti only: black, off-white and one yellow light. Mirrored in features/chhutti/colours.ts for WebGL. */
   --color-night: #0a0a0a;
   --color-night-deep: #050505;
@@ -83,8 +86,9 @@
   --radius-stage: 28px;
 
   --shadow-stamp: 0 4px 0 var(--color-ink);
-  --shadow-stamp-lg: 0 10px 0 var(--color-ink);
   --shadow-lift: 0 6px 0 var(--color-ink);
+  /* Paper lying on a desk: the Klub name slip. */
+  --shadow-slip: 0 1px 2px rgb(28 23 20 / 0.18), 0 26px 44px -18px rgb(110 66 6 / 0.5);
   --shadow-menu: 0 24px 40px rgb(28 23 20 / 0.12);
 
   --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -93,7 +97,7 @@
 
   --animate-swing: swing 3s ease-in-out infinite;
   --animate-swing-slow: swing 3.6s ease-in-out infinite reverse;
-  --animate-marquee: marquee 42s linear infinite;
+  --animate-marquee: marquee 60s linear infinite;
   --animate-fill: fill-bar 1.6s var(--ease-soft) both 0.3s;
   --animate-stamp: stamp 0.5s var(--ease-soft) both;
   --animate-blink: blink 4.5s infinite;
@@ -200,7 +204,7 @@
 @utility bg-sun {
   background:
     radial-gradient(420px 360px at 70% 22%, rgb(255 233 170 / 0.7) 0%, rgb(255 233 170 / 0) 65%),
-    linear-gradient(158deg, var(--color-haldi-light) 0%, var(--color-haldi) 50%, #c98a10 100%);
+    linear-gradient(158deg, var(--color-haldi-light) 0%, var(--color-haldi-light) 45%, #eab136 100%);
 }
 @utility bg-sun-tile {
   background: linear-gradient(160deg, #f3c04a 0%, var(--color-haldi) 55%, var(--color-haldi-deep) 100%);
@@ -223,12 +227,6 @@
 @utility bg-grad-mitti {
   background: linear-gradient(160deg, #d9774a 0%, var(--color-mitti-deep) 100%);
 }
-@utility bg-grad-neem {
-  background: linear-gradient(160deg, #5d8566 0%, var(--color-forest) 100%);
-}
-@utility bg-grad-neel {
-  background: linear-gradient(160deg, #6f7ff0 0%, #2a3bb8 100%);
-}
 /* A school notebook page: blue rules and the red margin. */
 @utility bg-ruled {
   background:
@@ -236,15 +234,10 @@
     repeating-linear-gradient(180deg, transparent 0 27px, rgb(47 67 230 / 0.13) 27px 28px),
     var(--color-paper);
 }
-/* A postage-stamp edge, cut with a mask so any background shows through the holes. */
-/* Perforated postage-stamp edge: a solid centre, plus a row of 6px bites along every side. */
-@utility stamp-edge {
-  -webkit-mask:
-    linear-gradient(#000 0 0) center / calc(100% - 12px) calc(100% - 12px) no-repeat,
-    radial-gradient(circle 6px at 6px 6px, transparent 98%, #000) -6px -6px / 16px 16px;
-  mask:
-    linear-gradient(#000 0 0) center / calc(100% - 12px) calc(100% - 12px) no-repeat,
-    radial-gradient(circle 6px at 6px 6px, transparent 98%, #000) -6px -6px / 16px 16px;
+
+/* The home page's morning: haldi light at the top that melts into the cream page. */
+@utility bg-morning {
+  background: linear-gradient(180deg, var(--color-haldi-light) 0%, #f9d987 46%, var(--color-cream) 100%);
 }
 
 /* Chhutti in daylight, on the home page: a deep 4 pm sky at the top, where white type sits, melting into the cream page. */

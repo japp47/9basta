@@ -1,10 +1,10 @@
 import { useRef, type CSSProperties } from 'react';
+import { Sun } from '@/components/brand/Sun';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { TextLink } from '@/components/ui/TextLink';
 import { CHHUTTI_CREDITS_PATH, CHHUTTI_REGISTER_PATH, ROUTES } from '@/constants/routes';
 import { cn } from '@/lib/cn';
 import type { PhotoId } from '../photos';
-import { usePointerLight } from '../usePointerLight';
 import { useScrollProgress } from '../useScrollProgress';
 import { Photo } from './Photo';
 
@@ -32,17 +32,11 @@ const MOMENTS: readonly Moment[] = [
 function LastBell() {
   const track = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const sun = useRef<HTMLDivElement>(null);
   useScrollProgress(track, 'pinned');
-  usePointerLight(sun, stage);
   return (
     <div ref={track} className="relative motion-safe:h-[170svh]">
       <div ref={stage} className={cn('sticky top-(--nav-height) isolate flex h-[calc(100svh-var(--nav-height))] min-h-[600px] flex-col justify-between overflow-hidden bg-golden-hour lg:top-0 lg:h-svh', FRAME)}>
-        <div
-          ref={sun}
-          aria-hidden="true"
-          className="absolute top-[calc(66%-75vmax)] left-[calc(var(--hand-x)-75vmax)] -z-3 size-[150vmax] bg-[radial-gradient(circle_closest-side,#fffbe9_0%,#ffefb8_12%,rgb(255_214_102/.75)_30%,rgb(255_197_46/.25)_52%,transparent_72%)] will-change-transform [transform:translate3d(calc(var(--x,0px)*.5),calc(var(--y,0px)*.18),0)]"
-        />
+        <Sun area={stage} className="top-[66%] left-(--hand-x)" />
         <h2 id="chhutti-teaser-title" className="-z-2 px-(--gutter) pt-[calc(var(--word)*.09)] text-paper select-none">
           <span style={{ fontStretch: 'calc(75% + var(--p, 1) * 50%)' }} className="block text-(length:--word) leading-[.94] font-[850] tracking-[-0.018em] whitespace-nowrap">
             Chhutti

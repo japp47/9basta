@@ -13,14 +13,14 @@ import { FOOTER_COLUMNS } from './navigation';
 
 const COPYRIGHT_YEAR = 2026;
 
-/** `ground` is the page's own: on the night page the footer is black too, and the haldi strip stays out of it. */
+/** `ground` is the page's own: on the night page the footer is black too, and the bright strip stays out of it. */
 export function Footer({ ground = 'cream' }: { ground?: PageGround }) {
   const openChat = useGathriChat((state) => state.open);
   const { isPaused, toggle } = useMotionStore();
 
   return (
     <footer className={cn('text-chalk', ground === 'night' ? 'border-t border-night-line bg-night-deep' : 'bg-ink')}>
-      {ground !== 'night' && <TaglineStrip tone="haldi" />}
+      {ground !== 'night' && <TaglineStrip />}
       <div className="wrap flex flex-col gap-11 pt-14 pb-7">
         <div className="flex flex-col gap-12 lg:flex-row">
           <div className="flex w-full max-w-[380px] flex-col gap-4">

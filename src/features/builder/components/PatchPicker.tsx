@@ -14,7 +14,7 @@ interface PatchPickerProps {
 export function PatchPicker({ value, onChange, labelledBy, includePlain = false, layout = 'wrap' }: PatchPickerProps) {
   const options: PatchId[] = ['none', ...CITY_IDS, ...(includePlain ? (['plain'] as const) : [])];
   return (
-    <div role="radiogroup" aria-labelledby={labelledBy} className={cn(layout === 'grid' ? 'grid grid-cols-2 gap-2 sm:grid-cols-4' : 'flex flex-wrap gap-2')}>
+    <div role="radiogroup" aria-labelledby={labelledBy} className={cn(layout === 'grid' ? 'grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-3 xl:grid-cols-4' : 'flex flex-wrap gap-2')}>
       {options.map((id) => {
         const look = patchLook(id);
         return (

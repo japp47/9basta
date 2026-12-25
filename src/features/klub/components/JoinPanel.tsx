@@ -1,4 +1,5 @@
 import { useId, useState, type FormEvent } from 'react';
+import { useLocation } from 'react-router';
 import { isAppError, toUserMessage } from '@/api/errors';
 import { Button } from '@/components/ui/Button';
 import { Field } from '@/components/ui/Field';
@@ -6,6 +7,7 @@ import { CITIES, CITY_IDS, type CityId } from '@/constants/catalog';
 import { cn } from '@/lib/cn';
 import { formatCount, formatMemberNumber } from '@/lib/format';
 import { useJoinKlub, useKlubStats, useMe } from '../hooks';
+import { readJoinDraft } from '../joinDraft';
 import { nextMemberNumber } from '../nextMemberNumber';
 import { JoinRequestSchema, NAME_MAX } from '../schemas';
 import { MemberCard } from './MemberCard';
@@ -16,7 +18,8 @@ export function JoinPanel() {
   const { data: member } = useMe();
   const { data: stats } = useKlubStats();
   const join = useJoinKlub();
-  const [name, setName] = useState('');
+  const { state } = useLocation();
+  const [name, setName] = useState(() => readJoinDraft(state));
   const [city, setCity] = useState<CityId>('lko');
   const [errors, setErrors] = useState<Record<string, string>>({});
 

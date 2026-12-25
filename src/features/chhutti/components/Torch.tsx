@@ -1,6 +1,6 @@
 import { useRef, type RefObject } from 'react';
 import { cn } from '@/lib/cn';
-import { usePointerLight } from '../usePointerLight';
+import { usePointerLight } from '@/hooks/usePointerLight';
 
 interface TorchProps {
   /** The picture's frame. The light follows the mouse inside it. */

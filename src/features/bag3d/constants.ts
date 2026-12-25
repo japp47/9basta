@@ -2,11 +2,6 @@
 export const BAG = {
   WIDTH: 1.5,
   HEIGHT: 2.3,
-  POCKET_WIDTH: 1.05,
-  POCKET_TOP: 0,
-  POCKET_BOTTOM: -1.0,
-  POCKET_DEPTH: 0.09,
-  POCKET_BEVEL: 0.035,
 } as const;
 
 /** The Jaali's front panel. Its outline and slots are in jaaliGeometry, shared with the flat drawing. */
@@ -24,18 +19,31 @@ export const JAALI = {
 } as const;
 
 export const MATERIAL = {
-  FABRIC: { roughness: 0.86, bumpScale: 0.25 },
+  FABRIC: { roughness: 0.88, bumpScale: 0.6, sheen: 0.55, sheenRoughness: 0.5 },
   WEBBING: { roughness: 0.78 },
   MOULDED: { roughness: 0.62 },
 } as const;
 
 export const TAG = {
-  WIDTH: 0.3,
-  HEIGHT: 0.48,
+  WIDTH: 0.25,
+  HEIGHT: 0.4,
   DEPTH: 0.03,
-  STRING: 0.18,
-  /** Hangs just proud of the front, clear of the pocket below (its top is y 0). */
-  PIVOT: [0.4, 0.7, 0.45] as const,
+  STRING: 0.12,
+  /** Hangs from its ring, just proud of the front and clear of the belt below. */
+  PIVOT: [0.38, 0.74, 0.45] as const,
+} as const;
+
+/** Where the Core's trims sit on its front. */
+export const CORE = {
+  BELT_Y: 0.2,
+  BELT_WIDTH: 0.1,
+  /** The belt is stitched down at these places, and stands up a little between them. */
+  BELT_TACKS: [-0.46, -0.23, 0, 0.23, 0.46],
+  BELT_LOOP: 0.016,
+  TOP_ZIP_Y: 0.44,
+  LABEL: { WIDTH: 0.36, HEIGHT: 0.115, Y: 0.68 },
+  /** The double row of stitches that holds the base on. */
+  SEAM_Y: -0.925,
 } as const;
 
 /** Warm fill and rim so the bag sits in the haldi light of the sun card. */
@@ -76,9 +84,18 @@ export const MOTION = {
 } as const;
 
 export const TEXTURE = {
+  /** The pocket is laid out on a 512 grid and painted at twice that. */
   POCKET_PX: 512,
+  POCKET_SCALE: 2,
   ART_PX: 256,
   TAG_PX_W: 256,
   WEAVE_PX: 64,
   WEAVE_REPEAT: 10,
+  HEATHER_PX: 256,
+  HEATHER_REPEAT: 2.4,
+  /** Zip teeth, webbing ribs and stitches per scene unit. */
+  ZIP_REPEAT: 36,
+  RIB_REPEAT: 26,
+  STITCH_REPEAT: 17,
+  LABEL_PX_W: 512,
 } as const;

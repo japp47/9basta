@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { usePointerLight } from '../usePointerLight';
+import { usePointerLight } from '@/hooks/usePointerLight';
 
 /** The same yellow light, faint, on the plain black parts of the page. It sits behind everything and shows up with the mouse. */
 export function Glow() {

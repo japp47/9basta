@@ -14,54 +14,63 @@ interface MemberCardProps {
   className?: string;
 }
 
-const SIZE = {
-  md: { card: 'w-full max-w-[440px] aspect-[440/277]', number: 'text-[clamp(3rem,9vw,4.75rem)]', gathri: 210 },
-  lg: { card: 'w-full max-w-[520px] aspect-[520/328]', number: 'text-[clamp(3.5rem,10vw,5.75rem)]', gathri: 260 },
-} as const;
+const SIZE = { md: 'max-w-[440px]', lg: 'max-w-[540px]' } as const;
+const BLANK_DIGITS = ['a', 'b', 'c', 'd'] as const;
 
-/** The Klub card, drawn as the name slip on a school notebook. Before joining it shows the next free number as a promise. */
+/**
+ * The Klub card, drawn as the name slip on a school notebook. Its height comes from what is written on it, so nothing is
+ * ever cut off. Until there is a number to promise, the four digits are blank boxes waiting to be filled in.
+ */
 export function MemberCard({ number, name, city, isFounder = false, size = 'md', className }: MemberCardProps) {
-  const s = SIZE[size];
-  const cityInfo = city ? CITIES[city] : null;
   return (
-    <div className={cn('relative -rotate-3 overflow-hidden rounded-panel border-[3px] border-ink bg-ruled p-3 shadow-stamp-lg', s.card, className)}>
-      <div className="pointer-events-none absolute -right-6 -bottom-14 rotate-[-10deg] opacity-35" aria-hidden="true">
-        <Gathri size={s.gathri} mood={number ? 'happy' : 'wink'} color={BRAND.HALDI} bg={BRAND.PAPER} accent={BRAND.PAPER} motif={city ?? 'none'} />
-      </div>
-      <div className="relative flex h-full flex-col justify-between rounded-md border-[1.5px] border-mitti py-3 pr-4 pl-10 sm:pr-5 sm:pl-14">
-        <div className="flex items-center gap-2.5">
-          <Wordmark size={22} />
-          <span className="font-dev text-lg" lang="hi">
-            क्लब
+    <div className={cn('@container relative w-full -rotate-2 rounded-panel bg-ruled shadow-slip', SIZE[size], className)}>
+      <div className="flex flex-col gap-[6cqw] py-[6cqw] pr-[6cqw] pl-16">
+        <div className="flex h-[14cqw] items-start justify-between">
+          <Wordmark size={26} label="9Basta Klub name slip" />
+          {!isFounder && <Gathri size={76} mood={number ? 'happy' : 'wink'} color={BRAND.HALDI} bg={BRAND.PAPER} accent={BRAND.INK} motif={city ?? 'none'} className="h-full w-auto" />}
+        </div>
+        <div className="flex flex-col gap-2">
+          <span className="text-sm font-semibold">Roll number</span>
+          <span className="flex h-[17cqw] items-center gap-[1.6cqw] headline text-[17cqw] leading-none text-mitti tabular-nums">
+            {number ? (
+              formatMemberNumber(number)
+            ) : (
+              <>
+                <span aria-hidden="true">#</span>
+                {BLANK_DIGITS.map((digit) => (
+                  <span key={digit} aria-hidden="true" className="h-[15cqw] w-[11cqw] rounded-sm border-2 border-dashed border-mitti bg-paper" />
+                ))}
+                <span className="sr-only">You get yours when you join</span>
+              </>
+            )}
           </span>
-          <span className="ml-auto text-[11px] font-semibold text-muted">Name slip</span>
         </div>
-        <div className="flex items-baseline gap-3">
-          <span className="font-note text-2xl font-semibold text-pen">Roll no.</span>
-          <span className={cn('font-display leading-none font-extrabold font-stretch-condensed tabular-nums text-mitti', s.number)}>{number ? formatMemberNumber(number) : '#????'}</span>
-        </div>
-        <dl className="grid grid-cols-2 gap-3 sm:gap-6">
-          <div className="flex items-baseline gap-2 border-b-[1.5px] border-dotted border-ink/50">
-            <dt className="text-xs font-semibold">Naam</dt>
-            <dd className="truncate font-note text-xl leading-none font-semibold text-pen sm:text-2xl">{name || 'your name'}</dd>
-          </div>
-          <div className="flex items-baseline gap-2 border-b-[1.5px] border-dotted border-ink/50">
-            <dt className="text-xs font-semibold">Shehar</dt>
-            <dd className="truncate font-note text-xl leading-none font-semibold text-pen sm:text-2xl">{cityInfo ? cityInfo.name : 'your city'}</dd>
-          </div>
+        <dl className="grid grid-cols-[1.35fr_1fr] gap-[5cqw]">
+          <SlipLine label="Name" value={name} />
+          <SlipLine label="City" value={city ? CITIES[city].name : ''} />
         </dl>
       </div>
       {isFounder && (
-        <div className="absolute top-14 right-[30%] flex size-[120px] animate-stamp flex-col items-center justify-center gap-0.5 rounded-full border-[3px] border-mitti bg-paper/70 text-mitti">
-          <span className="font-dev text-xl leading-none" lang="hi">
+        <div className="absolute -top-3 right-[4%] flex size-[104px] animate-stamp flex-col items-center justify-center gap-0.5 rounded-full border-[3px] border-mitti bg-paper/90 text-mitti">
+          <span className="font-dev text-lg leading-none" lang="hi">
             संस्थापक
           </span>
           <span className="text-[11px] font-semibold">Founder</span>
-          <span className="tabular-nums text-[9px]">
+          <span className="text-[9px] tabular-nums">
             {formatMemberNumber(1)}–{FOUNDING_MEMBER_LIMIT}
           </span>
         </div>
       )}
+    </div>
+  );
+}
+
+/** One handwritten line of the slip. Empty, it is just the line. */
+function SlipLine({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex min-w-0 flex-col gap-1">
+      <dt className="text-sm font-semibold">{label}</dt>
+      <dd className="h-10 truncate border-b-2 border-ink/70 pr-1 font-note text-[clamp(1.5rem,7cqw,2.125rem)] leading-10 font-semibold text-pen">{value || <span className="sr-only">Not written yet</span>}</dd>
     </div>
   );
 }
