@@ -247,6 +247,11 @@
     radial-gradient(circle 6px at 6px 6px, transparent 98%, #000) -6px -6px / 16px 16px;
 }
 
+/* Chhutti in daylight, on the home page: a deep 4 pm sky at the top, where white type sits, melting into the cream page. */
+@utility bg-golden-hour {
+  background: linear-gradient(180deg, #bd5a22 0%, #cb6c1f 30%, var(--color-haldi) 58%, var(--color-haldi-light) 78%, var(--color-cream) 100%);
+}
+
 /* Chhutti's headings: the widest, heaviest cut, set tight. */
 @utility headline {
   font-family: var(--font-wide);

@@ -78,6 +78,9 @@ Section grounds are transparent over the wash, or `bg-paper/60` for a quieter ba
 - **Photos:** in `features/chhutti/photos/`, listed in `photos.ts` with alt text and a smaller copy for phones. They come from
   Wikimedia Commons under licences that allow commercial use, and stand in until Chhutti has photos of its own. Every photo needs a
   line in `PHOTO_CREDITS`; the page prints them at the end and says none of them show Chhutti. No recognisable faces.
+- **On other pages:** the home page shows the same opening in daylight (`ChhuttiTeaser`): the raised hand in front of the word, on
+  `bg-golden-hour`, a 4 pm sky that melts into the cream. The word stretches with the scroll and the mouse moves the sun. The Klub banner
+  is the only dark band outside this page. Wherever the photos appear, say they are not ours and link to the credits.
 - **Light:** `Torch` darkens a photo except for one soft circle, which follows the mouse. `Glow` is the faint yellow light on plain
   black. Both use `usePointerLight`, which draws only while the light is moving and ignores touch.
 - **Scroll:** `useScrollProgress` writes how far a block has scrolled into its `--p`, and CSS does the rest, so scrolling never renders

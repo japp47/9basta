@@ -1,3 +1,4 @@
+import { PHOTO_CREDITS_SECTION_ID } from '@/constants/routes';
 import { LICENCES, PHOTO_CREDITS } from '../photos';
 
 const LINK = 'underline decoration-night-line underline-offset-4 transition-colors hover:text-chalk hover:decoration-lamp';
@@ -5,7 +6,7 @@ const LINK = 'underline decoration-night-line underline-offset-4 transition-colo
 /** Who took the photos, and the plain truth about what they show. */
 export function PhotoCredits() {
   return (
-    <section aria-labelledby="credits-title" className="relative z-1 border-t border-night-line py-12 text-sm leading-relaxed text-dust">
+    <section id={PHOTO_CREDITS_SECTION_ID} aria-labelledby="credits-title" className="relative z-1 scroll-mt-(--nav-height) border-t border-night-line py-12 text-sm leading-relaxed text-dust">
       <div className="wrap grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
         <div className="flex flex-col gap-2">
           <h2 id="credits-title" className="text-base font-semibold text-chalk">

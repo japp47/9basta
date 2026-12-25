@@ -131,4 +131,18 @@ describe('Chhutti, the run club', () => {
     expect(await screen.findByRole('heading', { level: 1, name: /Chhutti/ })).toBeInTheDocument();
     expect(document.querySelector('header [data-ground]')).toHaveAttribute('data-ground', 'night');
   });
+
+  it('is introduced on the home page, which stays light and says whose photos they are', async () => {
+    const { user } = renderRoute('/');
+    const teaser = within(await screen.findByRole('region', { name: 'Chhutti, our Sunday run club' }));
+    expect(teaser.getByText('Remember the last bell?')).toBeInTheDocument();
+    expect(teaser.getByText(/Sundays at 4\s?pm, in Delhi NCR and Jaipur/)).toBeInTheDocument();
+    expect(teaser.getByText(/these are other people's photos/)).toBeInTheDocument();
+    expect(teaser.getByRole('link', { name: 'Photo credits' })).toHaveAttribute('href', '/klub/chhutti#photo-credits');
+    expect(teaser.getByRole('link', { name: 'Put me on the register' })).toHaveAttribute('href', '/klub/chhutti#roll-call');
+    expect(screen.getByRole('link', { name: 'Run with us on Sundays' })).toHaveAttribute('href', '/klub/chhutti');
+    expect(document.querySelector('header [data-ground]')).toHaveAttribute('data-ground', 'cream');
+    await user.click(teaser.getByRole('link', { name: 'Go to Chhutti' }));
+    expect(await screen.findByRole('heading', { level: 1, name: /Chhutti/ })).toBeInTheDocument();
+  });
 });

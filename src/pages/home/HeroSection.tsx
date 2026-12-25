@@ -4,7 +4,7 @@ import { TextLink } from '@/components/ui/TextLink';
 import type { BagColourId } from '@/constants/catalog';
 import { BRAND_LINE_HI } from '@/constants/copy';
 import { DEFAULT_CHARMS, DEFAULT_JAALI_COLOUR, type CharmId } from '@/constants/jaali';
-import { klubSection, productPath, SECTION_IDS } from '@/constants/routes';
+import { klubSection, productPath, ROUTES, SECTION_IDS } from '@/constants/routes';
 import { BUILD_PARAM } from '@/features/builder/buildParams';
 import { DEFAULT_BUILD } from '@/features/builder/schemas';
 import { DROP_COPY } from '@/features/drop/copy';
@@ -59,6 +59,7 @@ export function HeroSection() {
         <div className="flex flex-wrap gap-x-7 gap-y-2">
           <TextLink to={bagPath}>See the {current.name}</TextLink>
           <TextLink to={klubSection(SECTION_IDS.KLUB_JOIN)}>Get your Klub number</TextLink>
+          <TextLink to={ROUTES.CHHUTTI}>Run with us on Sundays</TextLink>
         </div>
         <DropProgress className="mt-2" />
       </div>
