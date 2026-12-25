@@ -15,6 +15,11 @@ function optionStatus(isMine: boolean, hasVoted: boolean, canVote: boolean): str
   return '';
 }
 
+function votesText(total: number): string {
+  if (total === 0) return 'No votes yet. Yours can be the first.';
+  return total === 1 ? '1 vote so far' : `${formatCount(total)} votes so far`;
+}
+
 function OptionCard({ option, total, vote, canVote, onVote, isPending }: { option: VoteOption; total: number; vote: Vote; canVote: boolean; onVote: () => void; isPending: boolean }) {
   const isMine = vote.myBallot === option.id;
   const hasVoted = vote.myBallot !== null;
@@ -39,9 +44,9 @@ function OptionCard({ option, total, vote, canVote, onVote, isPending }: { optio
           {option.dev}
         </span>
       </span>
-      <ProgressBar value={option.votes} max={total} label={`${option.label}: ${share}% of votes`} tone={option.bar} track="line" />
+      {total > 0 && <ProgressBar value={option.votes} max={total} label={`${option.label}: ${share}% of votes`} tone={option.bar} track="line" />}
       <span className="flex justify-between tabular-nums text-xs">
-        <span>{share}%</span>
+        <span>{total > 0 && `${share}%`}</span>
         <span>{optionStatus(isMine, hasVoted, canVote)}</span>
       </span>
     </button>
@@ -70,8 +75,8 @@ export function VotePanel() {
         <h2 className="font-display text-display-lg font-bold">
           {data.title}. {data.question}
         </h2>
-        <p className="text-base leading-relaxed text-body">One vote per member number. The winner gets made in 300. The other goes to the archive, maybe forever.</p>
-        <p className="tabular-nums text-xs">{formatCount(total)} votes so far</p>
+        <p className="text-base leading-relaxed text-body">One vote per member number. The winner gets made. The other goes to the archive, maybe forever.</p>
+        <p className="tabular-nums text-xs">{votesText(total)}</p>
         {!canVote && (
           <p className="text-sm">
             <Link to={klubSection(SECTION_IDS.KLUB_JOIN)} className="font-semibold text-ink underline">

@@ -1,9 +1,10 @@
 import { Link } from 'react-router';
-import { BagIllustration } from '@/components/brand/BagIllustration';
 import { HandNote } from '@/components/brand/HandNote';
-import type { BagColourId, PatchId } from '@/constants/catalog';
 import { CORE_22L_SLUG, productPath } from '@/constants/routes';
 import { BUILD_PARAM } from '@/features/builder/buildParams';
+import { ProductVisual } from '@/features/catalog/components/ProductVisual';
+import { jaaliHref } from '@/features/catalog/jaaliLink';
+import type { ProductVisual as Visual } from '@/features/catalog/schemas';
 import { cn } from '@/lib/cn';
 
 interface Scene {
@@ -13,33 +14,33 @@ interface Scene {
   dev: string;
   line: string;
   note: string;
-  colour: BagColourId;
-  patch: PatchId;
+  visual: Extract<Visual, { kind: 'jaali' | 'bag' }>;
   ground: string;
   ink: string;
 }
 
 const SCENES: readonly Scene[] = [
-  { id: 'college', title: '8 am lecture', dev: 'कॉलेज', line: 'Laptop, notes, charger and the canteen samosa you will regret.', note: 'attendance: present', colour: 'stone', patch: 'lko', ground: 'bg-grad-haldi', ink: 'text-ink' },
-  { id: 'office', title: 'Office commute', dev: 'दफ़्तर', line: 'Metro-proof, rain-ready, and looks fine in the 11 am meeting.', note: 'tiffin pocket, yes', colour: 'ink', patch: 'del', ground: 'bg-grad-ink', ink: 'text-paper' },
-  { id: 'home', title: 'Ghar wapsi', dev: 'घर', line: 'Sleeper class, fourteen hours, and the laddoos on the way back.', note: 'mummy approved', colour: 'terra', patch: 'knp', ground: 'bg-grad-mitti', ink: 'text-paper' },
-  { id: 'weekend', title: 'Weekend scene', dev: 'वीकेंड', line: 'Chai tapri at six, trek at seven. Same bag, no change of plans.', note: 'dust? hides it', colour: 'neem', patch: 'blr', ground: 'bg-grad-neem', ink: 'text-paper' },
+  { id: 'college', title: '8 am lecture', dev: 'कॉलेज', line: 'Laptop, notes, charger and the canteen samosa you will regret.', note: 'attendance: present', visual: { kind: 'jaali', colour: 'midnight', charms: ['chai', 'rocket'] }, ground: 'bg-grad-haldi', ink: 'text-ink' },
+  { id: 'office', title: 'Office commute', dev: 'दफ़्तर', line: 'Survives the metro, looks sorted in the 11 am meeting.', note: 'very professional', visual: { kind: 'bag', colour: 'stone', patch: 'bom', showTag: false }, ground: 'bg-grad-neel', ink: 'text-paper' },
+  { id: 'home', title: 'Ghar wapsi', dev: 'घर', line: 'Sleeper class, fourteen hours, and the laddoos on the way back.', note: 'mummy approved', visual: { kind: 'jaali', colour: 'sandstone', charms: ['train', 'patang', 'kamal'] }, ground: 'bg-grad-mitti', ink: 'text-paper' },
+  { id: 'weekend', title: 'Weekend scene', dev: 'वीकेंड', line: 'Chai tapri at six, trek at seven. Same bag, no change of plans.', note: 'dust? hides it', visual: { kind: 'bag', colour: 'ink', patch: 'blr', showTag: false }, ground: 'bg-grad-neem', ink: 'text-paper' },
 ];
 
-function sceneHref(scene: Scene): string {
-  const params = new URLSearchParams({ [BUILD_PARAM.COLOUR]: scene.colour, [BUILD_PARAM.PATCH]: scene.patch });
-  return `${productPath(CORE_22L_SLUG)}?${params.toString()}`;
+/** Opens the bag in the picture, set up the same way. */
+function sceneHref({ visual }: Scene): string {
+  if (visual.kind === 'bag') return `${productPath(CORE_22L_SLUG)}?${new URLSearchParams({ [BUILD_PARAM.COLOUR]: visual.colour, [BUILD_PARAM.PATCH]: visual.patch }).toString()}`;
+  return jaaliHref(visual);
 }
 
-/** Four everyday moments, each with the colour and patch that suits it, one click from the builder. */
+/** Four everyday moments, two with each bag. */
 export function ScenesSection() {
   return (
     <section aria-labelledby="scenes-title" className="wrap pb-24">
       <div className="mb-8 flex max-w-2xl flex-col gap-3">
         <h2 id="scenes-title" className="font-display text-display-md font-bold">
-          One basta, every scene.
+          Har scene ka basta.
         </h2>
-        <p className="text-lg text-body">Same bag from Monday&apos;s lecture to Sunday&apos;s train. Pick the moment, we will set it up for you.</p>
+        <p className="text-lg text-body">From Monday&apos;s lecture to Sunday&apos;s trek. Tap a bag to make it yours.</p>
       </div>
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {SCENES.map((scene) => (
@@ -56,7 +57,7 @@ export function ScenesSection() {
               </span>
               <span className="relative mt-3 text-[15px] leading-snug opacity-90">{scene.line}</span>
               <span className="absolute inset-x-0 bottom-0 flex justify-center transition-transform duration-300 group-hover:-translate-y-1">
-                <BagIllustration size={220} colour={scene.colour} patch={scene.patch} showTag />
+                <ProductVisual visual={scene.visual} size={220} />
               </span>
               <HandNote arrow="down-right" arrowSide="after" className="absolute bottom-[216px] left-6">
                 {scene.note}

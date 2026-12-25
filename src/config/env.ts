@@ -19,6 +19,10 @@ const parsed = EnvSchema.parse(import.meta.env);
 export const env = {
   apiBaseUrl: parsed.VITE_API_BASE_URL,
   enableApiMocks: parsed.VITE_ENABLE_API_MOCKS,
+  /**
+   * A public build still on the mock API. Nothing typed into it is saved, and the site has to say so.
+   */
+  isPreview: parsed.PROD && parsed.VITE_ENABLE_API_MOCKS,
   mode: parsed.MODE,
   isProd: parsed.PROD,
 } as const;

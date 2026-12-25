@@ -1,8 +1,10 @@
 import { createElement, type ReactElement } from 'react';
 import { createRoot } from 'react-dom/client';
 import { CanvasTexture, RepeatWrapping, SRGBColorSpace } from 'three';
+import { Charm } from '@/components/brand/Charm';
 import { Gathri } from '@/components/brand/Gathri';
 import { BAG_COLOURS, patchLook, type BagColourId, type PatchId } from '@/constants/catalog';
+import type { CharmId } from '@/constants/jaali';
 import { TEXTURE } from './constants';
 
 const NAME_ON_LIGHT = '#3C3934';
@@ -166,5 +168,29 @@ export function createTagTexture(): { texture: CanvasTexture; element: HTMLCanva
   const [element] = canvas(TEXTURE.TAG_PX_W, Math.round(TEXTURE.TAG_PX_W * 1.6));
   const texture = new CanvasTexture(element);
   texture.colorSpace = SRGBColorSpace;
+  return { texture, element };
+}
+
+/** A drawing that goes on the Jaali: one of the charms, or the Gathri pressed into the panel. */
+export type ArtId = CharmId | 'gathri';
+
+export async function prepareArt(art: ArtId, ink: string, ground: string): Promise<Painter> {
+  const size = TEXTURE.ART_PX;
+  const drawing = art === 'gathri' ? createElement(Gathri, { size, color: ink, bg: ground }) : createElement(Charm, { id: art, size });
+  const image = await loadSvg(await svgMarkup(drawing));
+  const width = art === 'gathri' ? (size * 120) / 140 : size;
+  return (target) => {
+    const ctx = target.getContext('2d');
+    if (!ctx) return;
+    ctx.clearRect(0, 0, size, size);
+    ctx.drawImage(image, (size - width) / 2, 0, width, size);
+  };
+}
+
+export function createArtTexture(): { texture: CanvasTexture; element: HTMLCanvasElement } {
+  const [element] = canvas(TEXTURE.ART_PX, TEXTURE.ART_PX);
+  const texture = new CanvasTexture(element);
+  texture.colorSpace = SRGBColorSpace;
+  texture.anisotropy = 8;
   return { texture, element };
 }

@@ -4,10 +4,10 @@ export type CategoryId = (typeof CATEGORY_IDS)[number];
 export const PRODUCT_CATEGORY_IDS = ['bags', 'acc', 'yours', 'tags', 'archive'] as const;
 export type ProductCategoryId = (typeof PRODUCT_CATEGORY_IDS)[number];
 
-export const SIZE_IDS = ['18L', '22L', '30L'] as const;
+export const SIZE_IDS = ['18L', '20L', '22L', '30L'] as const;
 export type SizeId = (typeof SIZE_IDS)[number];
 
-export const PRODUCT_STATUS = ['available', 'soldOut', 'upcoming', 'klubOnly'] as const;
+export const PRODUCT_STATUS = ['available', 'waitlist', 'soldOut', 'upcoming', 'klubOnly'] as const;
 export type ProductStatus = (typeof PRODUCT_STATUS)[number];
 
 export const BADGE_TONES = ['ink', 'mitti', 'haldi', 'paper', 'line'] as const;
@@ -32,6 +32,7 @@ export const CARD_GROUND_CLASS: Record<CardGround, string> = {
 
 export const STATUS_ACTION: Record<ProductStatus, string> = {
   available: 'Add to bag',
+  waitlist: 'Join the waitlist',
   soldOut: 'Notify me of a re-run',
   upcoming: 'Notify me',
   klubOnly: 'See chapters',

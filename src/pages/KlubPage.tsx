@@ -12,9 +12,9 @@ import { cn } from '@/lib/cn';
 import { formatCount } from '@/lib/format';
 
 const PERKS = [
-  { id: 'early', title: 'First dibs, always', body: 'Every drop opens to the Klub a day before everyone else. Drop 001 was 62% Klub.', tone: 'bg-grad-ink text-paper', muted: 'text-stone', gathri: { mood: 'wide', color: BRAND.HALDI, bg: BRAND.INK } },
-  { id: 'vote', title: "You pick what's next", body: 'Colours, cities, the next bag. Mitti won with 1,042 votes.', tone: 'bg-grad-mitti text-paper', muted: '', gathri: { mood: 'happy', color: BRAND.PAPER, bg: BRAND.MITTI } },
-  { id: 'tags', title: 'Milo, earn phidgets', body: "Meet your city's chapter. Meetup phidgets can't be bought, only earned by showing up.", tone: 'bg-grad-haldi text-ink', muted: 'text-body', gathri: { mood: 'wink', color: BRAND.INK, bg: BRAND.CHALK } },
+  { id: 'early', title: 'First dibs, always', body: 'Every drop opens to the Klub a day before everyone else.', tone: 'bg-grad-ink text-paper', muted: 'text-stone', gathri: { mood: 'wide', color: BRAND.HALDI, bg: BRAND.INK } },
+  { id: 'vote', title: "You pick what's next", body: 'Colours, cities, the next bag. One vote per roll number, and the winner gets made.', tone: 'bg-grad-mitti text-paper', muted: '', gathri: { mood: 'happy', color: BRAND.PAPER, bg: BRAND.MITTI } },
+  { id: 'tags', title: 'Milo, earn charms', body: "Meet your city's chapter. Meetup charms can't be bought, only earned by showing up.", tone: 'bg-grad-haldi text-ink', muted: 'text-body', gathri: { mood: 'wink', color: BRAND.INK, bg: BRAND.CHALK } },
 ] as const;
 
 export function KlubPage() {
@@ -59,9 +59,9 @@ export function KlubPage() {
       <section id={SECTION_IDS.KLUB_MEETUPS} aria-labelledby="meetups-title" className="wrap scroll-mt-4 pb-20">
         <div className="mb-8 flex max-w-2xl flex-col gap-3">
           <h2 id="meetups-title" className="font-display text-display-md font-bold">
-            Milte hain: meetups this month
+            Milte hain: how the Klub meets
           </h2>
-          <p className="text-body">Six ways to meet the Klub, from a repair day to a city quest. Each one earns a phidget for your bag that you can only get by turning up. The exact meeting point goes to your chapter's WhatsApp group.</p>
+          <p className="text-body">Six ways to meet the Klub, from a repair day to a city quest. Each one earns a charm for your bag that you can only get by turning up. The exact meeting point goes to your chapter's WhatsApp group.</p>
         </div>
         <Meetups />
       </section>
@@ -77,7 +77,7 @@ export function KlubPage() {
           <h2 id="builds-title" className="font-display text-display-md font-bold">
             Builds by the Klub
           </h2>
-          <p className="text-body">Every member can post a build from the builder. Upvote the ones you would carry. Each season, the top build goes to a vote and can become the next drop.</p>
+          <p className="text-body">Every member can post a build from the builder. Upvote the ones you would carry. The top build goes to a vote and can become the next drop.</p>
         </div>
         <BuildGallery />
       </section>
@@ -85,7 +85,7 @@ export function KlubPage() {
       <section id={SECTION_IDS.KLUB_CHAPTERS} aria-labelledby="chapters-title" className="wrap scroll-mt-4 pt-4 pb-24">
         <div className="mb-10 flex max-w-2xl flex-col gap-3">
           <h2 id="chapters-title" className="font-display text-display-md font-bold">
-            Six cities so far. Yours next?
+            Six cities to start. Yours next?
           </h2>
           <p className="text-body">Chapters run their own meetups. Show up, check in with your Klub number, and take home a tag that money can't buy.</p>
         </div>

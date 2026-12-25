@@ -2,8 +2,11 @@ import type { ReactNode } from 'react';
 import { toast } from 'sonner';
 import { Gathri } from '@/components/brand/Gathri';
 import { Button } from '@/components/ui/Button';
+import { ButtonLink } from '@/components/ui/ButtonLink';
 import { BRAND } from '@/constants/colours';
 import { BAG_COLOURS, patchLook, PRICES } from '@/constants/catalog';
+import { JAALI_NAME } from '@/constants/jaali';
+import { CORE_22L_SLUG, WAITLIST_PATH } from '@/constants/routes';
 import { useCart } from '@/features/cart/store';
 import { toBuildParams } from '@/features/builder/buildParams';
 import { AddonPicker } from '@/features/builder/components/AddonPicker';
@@ -14,6 +17,7 @@ import { buildTotal } from '@/features/builder/pricing';
 import type { BuildConfigApi } from '@/features/builder/useBuildConfig';
 import { ShareBuild } from '@/features/community/components/ShareBuild';
 import { DropProgress } from '@/features/drop/DropProgress';
+import { isOnSale } from '@/features/drop/isOnSale';
 import { useCurrentDrop } from '@/features/drop/useCurrentDrop';
 import { useGathriChat } from '@/features/gathri-chat/store';
 import { formatInr } from '@/lib/format';
@@ -43,6 +47,7 @@ export function BuilderPanel({ builder }: { builder: BuildConfigApi }) {
   const setCartOpen = useCart((state) => state.setOpen);
   const colour = BAG_COLOURS[config.colour];
   const total = buildTotal(config);
+  const canBuy = isOnSale(drop, CORE_22L_SLUG);
 
   function handleAdd() {
     const detail = [colour.label, patchLook(config.patch).label, config.name && `“${config.name}”`].filter(Boolean).join(', ');
@@ -54,7 +59,7 @@ export function BuilderPanel({ builder }: { builder: BuildConfigApi }) {
   return (
     <div className="flex flex-col lg:pt-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        {drop && <p className="text-sm font-semibold text-mitti">Drop {drop.number}. Yours will be No. {drop.nextNumber}.</p>}
+        <p className="text-sm font-semibold text-mitti">{canBuy && drop ? `Drop ${drop.number}. Yours will be No. ${drop.nextNumber}.` : 'No drop date yet. Design it, and the Klub can vote it in.'}</p>
         <button type="button" onClick={openChat} className="flex items-center gap-1.5 rounded-full bg-haldi py-1 pr-3 pl-1 text-xs font-semibold transition-transform hover:-translate-y-0.5">
           <span className="flex size-6 items-center justify-center rounded-full bg-paper">
             <Gathri size={16} color={BRAND.INK} bg={BRAND.PAPER} />
@@ -73,9 +78,9 @@ export function BuilderPanel({ builder }: { builder: BuildConfigApi }) {
         <span className="tabular-nums text-3xl font-medium" aria-live="polite">
           {formatInr(total)}
         </span>
-        <span className="text-sm text-muted">incl. GST, free shipping, COD available</span>
+        <span className="text-sm text-muted">{canBuy ? 'incl. GST, free shipping, COD available' : 'planned price, incl. GST'}</span>
       </p>
-      <DropProgress variant="compact" className="mb-4" />
+      {canBuy && <DropProgress variant="compact" className="mb-4" />}
 
       <Step id="step-colour" index="01" title="Colour" note={colour.label}>
         <ColourPicker value={config.colour} onChange={setColour} labelledBy="step-colour" showLabels />
@@ -91,19 +96,30 @@ export function BuilderPanel({ builder }: { builder: BuildConfigApi }) {
       </Step>
 
       <div className="flex flex-col gap-3 pt-2">
-        <Button variant="primary" size="lg" onClick={handleAdd} className="w-full justify-between px-7">
-          <span>Add to bag</span>
-          <span className="tabular-nums">{formatInr(total)}</span>
-        </Button>
-        <p className="flex items-center gap-2.5 rounded-md bg-chalk px-3.5 py-3 text-sm">
-          <Gathri size={30} mood="happy" color={BRAND.INK} bg={BRAND.CHALK} />
-          Ships in two days. Klub members get their chapter tag free.
-        </p>
-        <ul className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-body">
-          {PROMISES.map((promise) => (
-            <li key={promise}>✦ {promise}</li>
-          ))}
-        </ul>
+        {canBuy ? (
+          <>
+            <Button variant="primary" size="lg" onClick={handleAdd} className="w-full justify-between px-7">
+              <span>Add to bag</span>
+              <span className="tabular-nums">{formatInr(total)}</span>
+            </Button>
+            <p className="flex items-center gap-2.5 rounded-md bg-chalk px-3.5 py-3 text-sm">
+              <Gathri size={30} mood="happy" color={BRAND.INK} bg={BRAND.CHALK} />
+              Ships in two days. Klub members get their chapter tag free.
+            </p>
+            <ul className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-body">
+              {PROMISES.map((promise) => (
+                <li key={promise}>✦ {promise}</li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <div className="flex flex-col items-start gap-3 rounded-tile bg-haldi p-5">
+            <p className="font-semibold">Want a bag sooner? Drop 001 is the {JAALI_NAME}.</p>
+            <ButtonLink to={WAITLIST_PATH} variant="ink">
+              Join the waitlist
+            </ButtonLink>
+          </div>
+        )}
         <ShareBuild config={config} />
       </div>
     </div>

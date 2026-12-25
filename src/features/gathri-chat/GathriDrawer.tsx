@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
-import { BagIllustration } from '@/components/brand/BagIllustration';
 import { Gathri } from '@/components/brand/Gathri';
 import { Sheet, SheetClose } from '@/components/ui/Sheet';
 import { BRAND } from '@/constants/colours';
+import { ProductVisual } from '@/features/catalog/components/ProductVisual';
 import { cn } from '@/lib/cn';
 import { ANSWERS, PAGE_SCRIPTS, TOPICS } from './content';
 import { useGathriChat } from './store';
@@ -59,7 +59,7 @@ export function GathriDrawer() {
                 <p className="text-[15px] leading-relaxed">{entry.answer}</p>
                 {entry.card && (
                   <div className="flex items-center gap-3 rounded-md bg-chalk p-2.5">
-                    <BagIllustration size={56} colour={entry.card.colour} />
+                    <ProductVisual size={56} visual={entry.card.visual} />
                     <div className="flex flex-col">
                       <span className="text-sm font-semibold">{entry.card.name}</span>
                       <span className="tabular-nums text-xs text-muted">{entry.card.meta}</span>

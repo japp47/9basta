@@ -1,5 +1,4 @@
 import { Link } from 'react-router';
-import { EmptyState } from '@/components/feedback/EmptyState';
 import { QueryError } from '@/components/feedback/QueryError';
 import { Button } from '@/components/ui/Button';
 import { ProgressBar } from '@/components/ui/ProgressBar';
@@ -11,6 +10,7 @@ import { formatMeetupTime } from '@/lib/format';
 import { MEETUP_FORMATS } from '../constants';
 import { useMe, useMeetups, useRsvpMeetup } from '../hooks';
 import type { Meetup } from '../schemas';
+import { MeetupFormats } from './MeetupFormats';
 
 const SKELETON_IDS = ['a', 'b', 'c'] as const;
 
@@ -71,7 +71,7 @@ function MeetupCard(props: MeetupCardProps) {
       </div>
       <p className="text-[15px] leading-relaxed text-body">{format.summary}</p>
       <p className="text-sm">
-        Earns the <span className="font-semibold">{format.phidget}</span>
+        Earns the <span className="font-semibold">{format.charm}</span>
       </p>
       <div className="mt-auto flex flex-col gap-3">
         <ProgressBar value={meetup.going} max={meetup.spots} label={`${meetup.title}: ${meetup.going} of ${meetup.spots} spots taken`} tone="mitti" track="line" size="sm" />
@@ -103,7 +103,7 @@ export function Meetups() {
   }
   if (meetups.isError) return <QueryError error={meetups.error} onRetry={() => void meetups.refetch()} title="Meetups did not load" />;
   if (meetups.data.meetups.length === 0) {
-    return <EmptyState title="No meetups this month" body="Chapter leads post the next ones here. Back a city or start a Baithak in yours." />;
+    return <MeetupFormats />;
   }
 
   return (

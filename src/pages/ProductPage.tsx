@@ -4,13 +4,14 @@ import { CityTag } from '@/components/brand/CityTag';
 import { Gathri } from '@/components/brand/Gathri';
 import { BRAND } from '@/constants/colours';
 import { CITIES } from '@/constants/catalog';
-import { CORE_22L_SLUG, ROUTES } from '@/constants/routes';
+import { CORE_22L_SLUG, JAALI_20L_SLUG, ROUTES } from '@/constants/routes';
 import { useBuildConfig } from '@/features/builder/useBuildConfig';
 import { shopHref } from '@/features/catalog/filters';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { NotFoundPage } from './NotFoundPage';
 import { BuilderPanel } from './product/BuilderPanel';
 import { BuilderStage } from './product/BuilderStage';
+import { JaaliPage } from './product/JaaliPage';
 
 const FEATURES = [
   { id: 'laptop', mark: '16"', title: 'College to office', body: 'A padded sleeve for a 16-inch laptop. Opens flat at airport security, no drama.' },
@@ -87,6 +88,7 @@ function Core22LPage() {
 
 export function ProductPage() {
   const { slug } = useParams();
-  if (slug !== CORE_22L_SLUG) return <NotFoundPage />;
-  return <Core22LPage />;
+  if (slug === JAALI_20L_SLUG) return <JaaliPage />;
+  if (slug === CORE_22L_SLUG) return <Core22LPage />;
+  return <NotFoundPage />;
 }

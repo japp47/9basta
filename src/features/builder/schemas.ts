@@ -17,4 +17,5 @@ export const BuildConfigSchema = z.object({
 
 export type BuildConfig = z.infer<typeof BuildConfigSchema>;
 
-export const DEFAULT_BUILD: BuildConfig = { colour: 'ink', patch: 'lko', name: '', addons: ['tech'] };
+/** Nothing paid is picked for you: the page opens at the shop price and only goes up when you add something. */
+export const DEFAULT_BUILD: BuildConfig = { colour: 'ink', patch: 'none', name: '', addons: [] };

@@ -6,6 +6,7 @@ import { CITIES, CITY_IDS, type CityId } from '@/constants/catalog';
 import { cn } from '@/lib/cn';
 import { formatCount, formatMemberNumber } from '@/lib/format';
 import { useJoinKlub, useKlubStats, useMe } from '../hooks';
+import { nextMemberNumber } from '../nextMemberNumber';
 import { JoinRequestSchema, NAME_MAX } from '../schemas';
 import { MemberCard } from './MemberCard';
 
@@ -32,7 +33,7 @@ export function JoinPanel() {
     });
   }
 
-  const nextNumber = stats ? stats.members + 1 : null;
+  const nextNumber = nextMemberNumber(stats);
 
   return (
     <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-14">
@@ -75,7 +76,7 @@ export function JoinPanel() {
               <Button type="submit" variant="ink" size="md" isLoading={join.isPending}>
                 Get my number
               </Button>
-              {stats && (
+              {stats && stats.members > 0 && (
                 <span className="tabular-nums text-xs">
                   {formatCount(stats.members)} members, {formatCount(stats.foundingLeft)} founding spots left
                 </span>

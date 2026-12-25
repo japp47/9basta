@@ -61,7 +61,7 @@ export function Chapters() {
             return (
               <li key={chapter.city} className="flex flex-col items-center gap-2.5">
                 <CityTag city={city} width={96} string={STRING_LENGTHS[index % STRING_LENGTHS.length]} swing={SWING[index % SWING.length]} showMotif showDev />
-                <span className="tabular-nums text-[11px]">{formatCount(chapter.members)} members</span>
+                {chapter.members > 0 && <span className="tabular-nums text-[11px]">{formatCount(chapter.members)} members</span>}
                 {chapter.nextMeetup && <span className="text-center text-xs text-muted">{chapter.nextMeetup}</span>}
               </li>
             );

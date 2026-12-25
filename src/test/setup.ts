@@ -1,6 +1,8 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
 import { afterAll, afterEach, beforeAll, beforeEach, vi } from 'vitest';
+import { useCart } from '@/features/cart/store';
+import { useGathriChat } from '@/features/gathri-chat/store';
 import { createDb } from '@/mocks/db';
 import { createHandlers } from '@/mocks/handlers';
 import { server } from '@/mocks/server';
@@ -13,6 +15,9 @@ beforeAll(() => {
 beforeEach(() => {
   // A fresh in-memory backend per test, so votes and upvotes never leak between tests.
   server.resetHandlers(...createHandlers(createDb()));
+  // These stores outlive a render. A drawer left open by one test would hide the page from the next.
+  useCart.setState(useCart.getInitialState());
+  useGathriChat.setState(useGathriChat.getInitialState());
 
   // jsdom has no layout, observers or WebGL. The app treats these as an older browser: no 3D, SVG fallback.
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);

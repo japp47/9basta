@@ -1,6 +1,7 @@
 import { BagIllustration } from '@/components/brand/BagIllustration';
 import { CityTag } from '@/components/brand/CityTag';
 import { Gathri } from '@/components/brand/Gathri';
+import { JaaliIllustration } from '@/components/brand/JaaliIllustration';
 import { BRAND } from '@/constants/colours';
 import { CITIES } from '@/constants/catalog';
 import { cn } from '@/lib/cn';
@@ -14,6 +15,8 @@ export function ProductVisual({ visual, size }: { visual: Visual; size: number }
   switch (visual.kind) {
     case 'bag':
       return <BagIllustration size={size} colour={visual.colour} patch={visual.patch} showTag={visual.showTag} />;
+    case 'jaali':
+      return <JaaliIllustration size={size} colour={visual.colour} charms={visual.charms} />;
     case 'pod':
       return (
         <div className={cn('relative h-[140px] w-[210px] -rotate-6 rounded-[34px] shadow-[inset_0_-10px_0_rgb(0_0_0/0.12)]', POD_TONE[visual.tone])}>

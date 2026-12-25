@@ -1,5 +1,4 @@
 import { ProgressBar } from '@/components/ui/ProgressBar';
-import { Skeleton } from '@/components/ui/Skeleton';
 import { formatCount } from '@/lib/format';
 import { cn } from '@/lib/cn';
 import { useCurrentDrop } from './useCurrentDrop';
@@ -9,12 +8,11 @@ interface DropProgressProps {
   className?: string;
 }
 
-/** Live stock for the current numbered drop. Fails quiet: the page still works without it. */
+/** Live stock for the current numbered drop. Shows nothing until the drop is live, and fails quiet: the page still works without it. */
 export function DropProgress({ variant = 'full', className }: DropProgressProps) {
-  const { data: drop, isPending, isError } = useCurrentDrop();
+  const { data: drop } = useCurrentDrop();
 
-  if (isPending) return <Skeleton className={cn('h-10 max-w-[470px]', className)} />;
-  if (isError) return null;
+  if (drop?.stage !== 'live') return null;
 
   const left = drop.size - drop.sold;
   const label = `Drop ${drop.number}: ${formatCount(left)} of ${formatCount(drop.size)} left`;

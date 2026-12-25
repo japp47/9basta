@@ -1,15 +1,13 @@
 import { ContactShadows, Environment, Float, Lightformer } from '@react-three/drei';
 import { Canvas } from '@react-three/fiber';
-import type { BagColourId, PatchId } from '@/constants/catalog';
 import { BagModel } from './BagModel';
 import { BAG, CAMERA, LIGHT_COLOUR } from './constants';
+import { JaaliModel } from './JaaliModel';
+import type { BagModelSpec } from './model';
 import type { Turntable } from './turntable';
 
 export interface BagSceneProps {
-  colour: BagColourId;
-  patch: PatchId;
-  name: string;
-  showTag: boolean;
+  model: BagModelSpec;
   turntable: Turntable;
   mode: 'hero' | 'builder';
   ambient: boolean;
@@ -17,8 +15,9 @@ export interface BagSceneProps {
 }
 
 /** WebGL scene for the bag. Lazy-loaded: three.js only downloads on pages that show it. */
-export default function BagScene({ colour, patch, name, showTag, turntable, mode, ambient, isActive }: BagSceneProps) {
+export default function BagScene({ model, turntable, mode, ambient, isActive }: BagSceneProps) {
   const isHero = mode === 'hero';
+  const motion = { turntable, animateEntrance: isHero && ambient, ambient };
   return (
     <Canvas
       frameloop={isActive ? 'always' : 'never'}
@@ -38,7 +37,11 @@ export default function BagScene({ colour, patch, name, showTag, turntable, mode
       </Environment>
 
       <Float enabled={isHero && ambient} speed={1.6} rotationIntensity={0.12} floatIntensity={0.35} floatingRange={[-0.05, 0.05]}>
-        <BagModel colour={colour} patch={patch} name={name} showTag={showTag} turntable={turntable} animateEntrance={isHero && ambient} ambient={ambient} />
+        {model.kind === 'jaali' ? (
+          <JaaliModel colour={model.colour} charms={model.charms} {...motion} />
+        ) : (
+          <BagModel colour={model.colour} patch={model.patch} name={model.name} showTag={model.showTag} {...motion} />
+        )}
       </Float>
 
       <ContactShadows position={[0, -BAG.HEIGHT / 2 - 0.05, 0]} opacity={0.38} scale={5} blur={2.6} far={2.5} resolution={512} frames={isHero && ambient ? Infinity : 40} />

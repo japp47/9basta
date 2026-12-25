@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { BAG_COLOUR_IDS, CITY_IDS } from '@/constants/catalog';
+import { ContactSchema } from '@/lib/contact';
 
 export const NAME_MIN = 2;
 export const NAME_MAX = 16;
@@ -78,7 +79,7 @@ export const ChaptersSchema = z.object({
 export type Chapters = z.infer<typeof ChaptersSchema>;
 export type FormingCity = z.infer<typeof FormingCitySchema>;
 
-/** The six Klub formats. Each one earns its own phidget, which can only be earned by turning up. */
+/** The six Klub formats. Each one earns its own charm, which can only be earned by turning up. */
 export const MEETUP_FORMAT_IDS = ['baithak', 'quest', 'mistri', 'walk', 'raat', 'campus'] as const;
 export type MeetupFormat = (typeof MEETUP_FORMAT_IDS)[number];
 
@@ -100,16 +101,7 @@ export type Meetup = z.infer<typeof MeetupSchema>;
 export const MeetupsSchema = z.object({ meetups: z.array(MeetupSchema) });
 export type Meetups = z.infer<typeof MeetupsSchema>;
 
-const PHONE_PATTERN = /^(\+91[\s-]?)?[6-9]\d{9}$/;
-
-export const SubscribeRequestSchema = z.object({
-  contact: z
-    .string()
-    .trim()
-    .refine((value) => z.email().safeParse(value).success || PHONE_PATTERN.test(value.replace(/\s/g, '')), {
-      message: 'Enter an email, or a 10-digit WhatsApp number.',
-    }),
-});
+export const SubscribeRequestSchema = z.object({ contact: ContactSchema });
 export type SubscribeRequest = z.infer<typeof SubscribeRequestSchema>;
 
 export const OkSchema = z.object({ ok: z.literal(true) });

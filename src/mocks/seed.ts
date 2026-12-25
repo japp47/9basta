@@ -1,68 +1,66 @@
+import { DROP_SIZE, FOUNDING_MEMBER_LIMIT, PRICES, CHAPTER_THRESHOLD } from '@/constants/catalog';
+import { DEFAULT_CHARMS, DEFAULT_JAALI_COLOUR, JAALI_NAME } from '@/constants/jaali';
+import { CORE_22L_SLUG, JAALI_20L_SLUG } from '@/constants/routes';
 import type { Product } from '@/features/catalog/schemas';
 import type { CommunityBuild } from '@/features/community/schemas';
-import type { Chapters, Meetup, Vote } from '@/features/klub/schemas';
+import type { Drop } from '@/features/drop/schemas';
+import type { Chapters, KlubStats, Meetup, Vote } from '@/features/klub/schemas';
 
-/** Seed data for the mock API. Figures come from the design reference and are placeholders. */
+export interface MockSeed {
+  products: Product[];
+  drop: Drop;
+  stats: KlubStats;
+  vote: Omit<Vote, 'myBallot'>;
+  chapters: Chapters;
+  meetups: Meetup[];
+  builds: CommunityBuild[];
+}
 
-export const SEED_PRODUCTS: Product[] = [
+const PRODUCTS: Product[] = [
   {
-    id: 'core-22l-ink',
-    slug: 'core-22l',
+    id: 'jaali-20l-ink',
+    slug: JAALI_20L_SLUG,
     category: 'bags',
-    name: 'Core 22L in Ink',
-    description: 'Drop 001. Fits a 16" laptop.',
-    price: 3499,
-    status: 'available',
-    badge: { label: 'No. 001–300', tone: 'ink' },
-    ground: 'chalk',
-    visual: { kind: 'bag', colour: 'ink', patch: 'none', showTag: false },
-    size: '22L',
+    name: JAALI_NAME,
+    description: 'Slots on the front take charms. A set of three is ₹500.',
+    price: PRICES.JAALI_20L,
+    status: 'waitlist',
+    badge: { label: 'Drop 001', tone: 'ink' },
+    ground: 'haldi',
+    visual: { kind: 'jaali', colour: DEFAULT_JAALI_COLOUR, charms: [...DEFAULT_CHARMS] },
+    size: '20L',
     colour: 'ink',
     cities: [],
   },
   {
-    id: 'core-22l-stone',
-    slug: 'core-22l',
+    id: 'core-22l',
+    slug: CORE_22L_SLUG,
     category: 'bags',
-    name: 'Core 22L in Stone',
-    description: 'Shown with the Lucknow patch',
-    price: 3499,
-    status: 'available',
-    badge: { label: '41 left', tone: 'mitti' },
+    name: 'Core 22L',
+    description: 'No drop date yet. Design one for the Klub to vote on.',
+    price: PRICES.CORE_22L,
+    status: 'upcoming',
+    badge: { label: 'Design yours', tone: 'line' },
     ground: 'chalk',
-    visual: { kind: 'bag', colour: 'stone', patch: 'lko', showTag: true },
+    visual: { kind: 'bag', colour: 'stone', patch: 'none', showTag: false },
     size: '22L',
     colour: 'stone',
-    cities: ['lko'],
+    cities: [],
   },
   {
-    id: 'core-22l-neem',
-    slug: 'core-22l',
+    id: 'commute-18l',
+    slug: null,
     category: 'bags',
-    name: 'Core 22L in Neem',
-    description: 'Klub members first',
-    price: 3499,
-    status: 'available',
-    badge: { label: 'Klub early', tone: 'haldi' },
+    name: 'Commute 18L',
+    description: 'Drop 002. The Klub is voting on its colour.',
+    price: null,
+    priceLabel: 'Soon',
+    status: 'upcoming',
+    badge: { label: 'Drop 002', tone: 'line' },
     ground: 'chalk',
-    visual: { kind: 'bag', colour: 'neem', patch: 'blr', showTag: false },
-    size: '22L',
-    colour: 'neem',
-    cities: ['blr'],
-  },
-  {
-    id: 'core-22l-mitti',
-    slug: 'core-22l',
-    category: 'bags',
-    name: 'Core 22L in Mitti',
-    description: 'Terracotta. Picked by a Klub vote.',
-    price: 3499,
-    status: 'available',
-    badge: { label: 'New', tone: 'paper' },
-    ground: 'chalk',
-    visual: { kind: 'bag', colour: 'terra', patch: 'none', showTag: false },
-    size: '22L',
-    colour: 'terra',
+    visual: { kind: 'bag', colour: 'neel', patch: 'none', showTag: false },
+    size: '18L',
+    colour: 'neel',
     cities: [],
   },
   {
@@ -72,7 +70,7 @@ export const SEED_PRODUCTS: Product[] = [
     name: 'Tech Pod',
     description: 'Chargers, cables, mouse. Clips inside.',
     price: 899,
-    status: 'available',
+    status: 'waitlist',
     badge: null,
     ground: 'sand',
     visual: { kind: 'pod', label: 'Tech Pod', tone: 'ink' },
@@ -87,7 +85,7 @@ export const SEED_PRODUCTS: Product[] = [
     name: 'Shift Pod',
     description: 'Gym kit or a change of clothes',
     price: 699,
-    status: 'available',
+    status: 'waitlist',
     badge: null,
     ground: 'chalk',
     visual: { kind: 'pod', label: 'Shift Pod', tone: 'mitti' },
@@ -96,19 +94,49 @@ export const SEED_PRODUCTS: Product[] = [
     cities: [],
   },
   {
+    id: 'gathri-pulls',
+    slug: null,
+    category: 'acc',
+    name: 'Gathri zipper pulls, pair',
+    description: 'Brass or matte black',
+    price: 199,
+    status: 'waitlist',
+    badge: null,
+    ground: 'chalk',
+    visual: { kind: 'pull' },
+    size: null,
+    colour: null,
+    cities: [],
+  },
+  {
     id: 'patch-lko',
     slug: null,
     category: 'yours',
     name: 'Lucknow city patch',
     description: 'Velcro back. Swap it any day.',
-    price: 299,
-    status: 'available',
+    price: PRICES.CITY_PATCH,
+    status: 'waitlist',
     badge: { label: 'LKO', tone: 'ink' },
     ground: 'haldi',
     visual: { kind: 'patch', city: 'lko' },
     size: null,
     colour: null,
     cities: ['lko'],
+  },
+  {
+    id: 'patch-blr',
+    slug: null,
+    category: 'yours',
+    name: 'Bengaluru city patch',
+    description: 'Velcro back. Swap it any day.',
+    price: PRICES.CITY_PATCH,
+    status: 'waitlist',
+    badge: { label: 'BLR', tone: 'ink' },
+    ground: 'chalk',
+    visual: { kind: 'patch', city: 'blr' },
+    size: null,
+    colour: null,
+    cities: ['blr'],
   },
   {
     id: 'chapter-tags',
@@ -126,115 +154,35 @@ export const SEED_PRODUCTS: Product[] = [
     colour: null,
     cities: ['lko', 'jpr', 'knp'],
   },
-  {
-    id: 'gathri-pulls',
-    slug: null,
-    category: 'acc',
-    name: 'Gathri zipper pulls, pair',
-    description: 'Brass or matte black',
-    price: 199,
-    status: 'available',
-    badge: null,
-    ground: 'chalk',
-    visual: { kind: 'pull' },
-    size: null,
-    colour: null,
-    cities: [],
-  },
-  {
-    id: 'patch-blr',
-    slug: null,
-    category: 'yours',
-    name: 'Bengaluru city patch',
-    description: 'Velcro back. Swap it any day.',
-    price: 299,
-    status: 'available',
-    badge: { label: 'BLR', tone: 'ink' },
-    ground: 'chalk',
-    visual: { kind: 'patch', city: 'blr' },
-    size: null,
-    colour: null,
-    cities: ['blr'],
-  },
-  {
-    id: 'core-22l-haldi',
-    slug: null,
-    category: 'archive',
-    name: 'Core 22L in Haldi',
-    description: 'Drop 000. Founders only.',
-    price: 3299,
-    status: 'soldOut',
-    badge: { label: 'Drop 000', tone: 'ink' },
-    ground: 'chalk',
-    visual: { kind: 'bag', colour: 'mustard', patch: 'none', showTag: false },
-    size: '22L',
-    colour: 'mustard',
-    cities: [],
-  },
-  {
-    id: 'commute-18l',
-    slug: null,
-    category: 'bags',
-    name: 'Commute 18L',
-    description: 'Drop 002. The Klub is voting on its colour.',
-    price: null,
-    priceLabel: 'Soon',
-    status: 'upcoming',
-    badge: { label: 'Drop 002', tone: 'line' },
-    ground: 'chalk',
-    visual: { kind: 'bag', colour: 'stone', patch: 'none', showTag: false },
-    size: '18L',
-    colour: 'stone',
-    cities: [],
-  },
 ];
 
-export const SEED_DROP = { id: 'drop-001', number: '001', productName: 'Core 22L', size: 300, sold: 153, klubEarlyHours: 24, nextNumber: 154 };
-
-export const SEED_STATS = { members: 642, chapters: 6, foundingLeft: 358 };
-
-export const SEED_VOTE: Omit<Vote, 'myBallot'> = {
-  id: 'drop-002-colour',
-  title: 'Drop 002: Commute 18L',
-  question: 'Which colour?',
-  closesLabel: 'Closes Sunday, 9 PM',
-  options: [
-    { id: 'neel', label: 'Neel', dev: 'नील', colour: 'ink', bar: 'neel', votes: 612 },
-    { id: 'kesar', label: 'Kesar', dev: 'केसर', colour: 'terra', bar: 'mitti', votes: 498 },
-  ],
+/**
+ * What the site starts with: nothing sold, no members, no votes, no builds and no meetups, because that is
+ * the truth today. Counts appear on the page by themselves once the API returns real ones.
+ * To open the drop, the API returns `stage: 'live'` and the products as `available`.
+ */
+export const LAUNCH_SEED: MockSeed = {
+  products: PRODUCTS,
+  drop: { id: 'drop-001', number: '001', stage: 'waitlist', productSlug: JAALI_20L_SLUG, productName: JAALI_NAME, size: DROP_SIZE, sold: 0, klubEarlyHours: 24, nextNumber: 1 },
+  stats: { members: 0, chapters: 0, foundingLeft: FOUNDING_MEMBER_LIMIT },
+  vote: {
+    id: 'drop-002-colour',
+    title: 'Drop 002: Commute 18L',
+    question: 'Which colour?',
+    closesLabel: 'No closing date yet',
+    options: [
+      { id: 'neel', label: 'Neel', dev: 'नील', colour: 'neel', bar: 'neel', votes: 0 },
+      { id: 'kesar', label: 'Kesar', dev: 'केसर', colour: 'terra', bar: 'mitti', votes: 0 },
+    ],
+  },
+  chapters: {
+    chapters: (['lko', 'jpr', 'knp', 'del', 'bom', 'blr'] as const).map((city) => ({ city, members: 0, nextMeetup: null })),
+    forming: [
+      { id: 'hyd', name: 'Hyderabad', dev: 'हैदराबाद', members: 0, target: CHAPTER_THRESHOLD, hasBacked: false },
+      { id: 'pnq', name: 'Pune', dev: 'पुणे', members: 0, target: CHAPTER_THRESHOLD, hasBacked: false },
+      { id: 'idr', name: 'Indore', dev: 'इंदौर', members: 0, target: CHAPTER_THRESHOLD, hasBacked: false },
+    ],
+  },
+  meetups: [],
+  builds: [],
 };
-
-export const SEED_CHAPTERS: Chapters = {
-  chapters: [
-    { city: 'lko', members: 156, nextMeetup: 'Sat 9 Jan, Hazratganj' },
-    { city: 'jpr', members: 94, nextMeetup: 'Sun 17 Jan, Walled City' },
-    { city: 'knp', members: 120, nextMeetup: 'Sun 10 Jan, Swaroop Nagar' },
-    { city: 'del', members: 103, nextMeetup: 'Sat 16 Jan, Lodhi Road' },
-    { city: 'bom', members: 63, nextMeetup: null },
-    { city: 'blr', members: 106, nextMeetup: 'Thu 14 Jan, Indiranagar' },
-  ],
-  forming: [
-    { id: 'hyd', name: 'Hyderabad', dev: 'हैदराबाद', members: 41, target: 50, hasBacked: false },
-    { id: 'pnq', name: 'Pune', dev: 'पुणे', members: 34, target: 50, hasBacked: false },
-    { id: 'idr', name: 'Indore', dev: 'इंदौर', members: 21, target: 50, hasBacked: false },
-  ],
-};
-
-/** Placeholder events for the mock API. Dates are in IST; areas are district-level on purpose. */
-export const SEED_MEETUPS: Meetup[] = [
-  { id: 'm-101', format: 'baithak', title: 'Baithak: pick the Drop 002 colour together', city: 'lko', startsAt: '2027-01-09T18:30:00+05:30', area: 'Hazratganj', spots: 40, going: 31, isGoing: false },
-  { id: 'm-102', format: 'mistri', title: 'Mistri day: free fixes, live embroidery', city: 'knp', startsAt: '2027-01-10T11:00:00+05:30', area: 'Swaroop Nagar', spots: 60, going: 22, isGoing: false },
-  { id: 'm-103', format: 'campus', title: 'First week of term, first Baithak', city: 'blr', startsAt: '2027-01-14T16:00:00+05:30', area: 'Indiranagar', spots: 30, going: 9, isGoing: false },
-  { id: 'm-104', format: 'raat', title: 'Raat walk, co-hosted with a local run club', city: 'del', startsAt: '2027-01-16T19:30:00+05:30', area: 'Lodhi Road', spots: 80, going: 57, isGoing: false },
-  { id: 'm-105', format: 'quest', title: 'Basta Quest: the walled city in a day', city: 'jpr', startsAt: '2027-01-17T08:00:00+05:30', area: 'Walled City', spots: 50, going: 50, isGoing: false },
-  { id: 'm-106', format: 'walk', title: 'Chowk at sunrise, then kachori', city: 'lko', startsAt: '2027-01-24T07:00:00+05:30', area: 'Chowk', spots: 35, going: 12, isGoing: false },
-];
-
-export const SEED_BUILDS: CommunityBuild[] = [
-  { id: 'b-101', title: 'Monsoon commuter', author: { name: 'Aarti', number: 214 }, city: 'bom', colour: 'neem', patch: 'bom', name: 'AARTI', upvotes: 388, hasUpvoted: false, madeInDrop: null },
-  { id: 'b-102', title: 'Ganj walk', author: { name: 'Faiz', number: 31 }, city: 'lko', colour: 'stone', patch: 'lko', name: 'FAIZ', upvotes: 352, hasUpvoted: false, madeInDrop: null },
-  { id: 'b-103', title: 'Pink city stone', author: { name: 'Meher', number: 602 }, city: 'jpr', colour: 'stone', patch: 'jpr', name: '', upvotes: 297, hasUpvoted: false, madeInDrop: null },
-  { id: 'b-104', title: 'Mitti, first', author: { name: 'Rohit', number: 9 }, city: 'knp', colour: 'terra', patch: 'knp', name: 'ROHIT', upvotes: 1042, hasUpvoted: false, madeInDrop: '001' },
-  { id: 'b-105', title: 'Silk board survivor', author: { name: 'Kavya', number: 877 }, city: 'blr', colour: 'ink', patch: 'blr', name: 'KAVYA', upvotes: 214, hasUpvoted: false, madeInDrop: null },
-  { id: 'b-106', title: 'Metro to Chandni Chowk', author: { name: 'Sana', number: 1120 }, city: 'del', colour: 'ink', patch: 'del', name: 'SANA', upvotes: 176, hasUpvoted: false, madeInDrop: null },
-];

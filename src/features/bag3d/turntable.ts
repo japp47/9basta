@@ -21,24 +21,30 @@ export class Turntable {
   yaw: number;
   target: number;
   private dragging = false;
-  private idleSpin: boolean;
+  private sway: boolean;
+  private readonly home: number;
+  private swayTime = 0;
 
-  constructor(view: ViewId, idleSpin: boolean) {
+  constructor(view: ViewId, sway: boolean) {
     this.yaw = VIEW_YAW[view];
     this.target = VIEW_YAW[view];
-    this.idleSpin = idleSpin;
+    this.home = VIEW_YAW[view];
+    this.sway = sway;
   }
 
   /** Eases toward the target; call once per frame. Returns the new yaw. */
   step(delta: number, ambient: boolean): number {
-    if (ambient && !this.dragging && this.idleSpin) this.target += MOTION.IDLE_SPIN * delta;
+    if (ambient && !this.dragging && this.sway) {
+      this.swayTime += delta;
+      this.target = this.home + Math.sin(this.swayTime * MOTION.SWAY_SPEED) * MOTION.SWAY_ANGLE;
+    }
     this.yaw += (this.target - this.yaw) * (1 - Math.exp(-MOTION.TURN_DAMPING * delta));
     return this.yaw;
   }
 
   startDrag(): void {
     this.dragging = true;
-    this.idleSpin = false;
+    this.sway = false;
   }
 
   dragBy(pixels: number, width: number): void {
@@ -51,12 +57,12 @@ export class Turntable {
   }
 
   turnBy(angle: number): void {
-    this.idleSpin = false;
+    this.sway = false;
     this.target += angle;
   }
 
   turnTo(view: ViewId): void {
-    this.idleSpin = false;
+    this.sway = false;
     this.target = nearestAngle(this.yaw, VIEW_YAW[view]);
   }
 }
@@ -106,5 +112,21 @@ export class Entrance {
       return { offset: 0, landed: true };
     }
     return { offset: (1 - back) * MOTION.ENTRANCE_DROP, landed: false };
+  }
+}
+
+/** A charm pressed into the bag: it comes from in front, grows, and lands with a small overshoot. */
+export class Pop {
+  private progress: number;
+
+  constructor(animate: boolean) {
+    this.progress = animate ? 0 : 1;
+  }
+
+  step(delta: number): { scale: number; away: number } {
+    this.progress = Math.min(1, this.progress + delta / MOTION.POP_SECONDS);
+    const left = this.progress - 1;
+    const back = 1 + 2.7 * left ** 3 + 1.7 * left ** 2;
+    return { scale: Math.max(0.001, back), away: left ** 2 * MOTION.POP_DISTANCE };
   }
 }

@@ -5,21 +5,25 @@ import { ROUTES } from '@/constants/routes';
 import { ProductCard } from '@/features/catalog/components/ProductCard';
 import { shopHref } from '@/features/catalog/filters';
 import { useProducts } from '@/features/catalog/useProducts';
+import { useDropStage } from '@/features/drop/useCurrentDrop';
 
 const SKELETONS = ['a', 'b', 'c', 'd'] as const;
 
+/** The bags on sale. Before a drop opens there are none, so the section stays out of the way. */
 export function DropProducts() {
+  const stage = useDropStage();
   const products = useProducts();
   const bags = products.data?.filter((product) => product.category === 'bags' && product.status === 'available') ?? [];
 
+  if (stage !== 'live' || (products.isSuccess && bags.length === 0)) return null;
   return (
     <section aria-labelledby="drop-title" className="wrap pb-24">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div className="flex max-w-2xl flex-col gap-3">
           <h2 id="drop-title" className="font-display text-display-md font-bold">
-            Four colours. Pick your mood.
+            On sale now.
           </h2>
-          <p className="text-lg text-body">Every Core 22L is numbered 001 to 300. When the last one goes, that colour goes into the archive.</p>
+          <p className="text-lg text-body">Every bag is numbered. When the last one goes, it goes into the archive.</p>
         </div>
         <TextLink to={shopHref(ROUTES.SHOP, { category: 'bags' })}>See every bag</TextLink>
       </div>

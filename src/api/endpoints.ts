@@ -1,6 +1,7 @@
 export const ENDPOINTS = {
   PRODUCTS: '/products',
   CURRENT_DROP: '/drops/current',
+  DROP_WAITLIST: '/drops/current/waitlist',
   KLUB_STATS: '/klub/stats',
   KLUB_MEMBERS: '/klub/members',
   KLUB_ME: '/klub/members/me',
