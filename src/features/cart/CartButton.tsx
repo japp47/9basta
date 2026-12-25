@@ -9,7 +9,7 @@ export function CartButton() {
   if (stage !== 'live' && count === 0) return null;
   const label = count === 1 ? 'Bag, 1 item' : `Bag, ${count} items`;
   return (
-    <button type="button" onClick={() => setOpen(true)} className="relative flex size-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-chalk" aria-label={label}>
+    <button type="button" onClick={() => setOpen(true)} className="relative flex size-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-ink/5" aria-label={label}>
       <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
         <path d="M4 8 H18 L17 20 H5 Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
         <path d="M8 8 V6 Q8 2.5 11 2.5 Q14 2.5 14 6 V8" fill="none" stroke="currentColor" strokeWidth="1.8" />

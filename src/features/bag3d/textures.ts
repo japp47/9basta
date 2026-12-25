@@ -1,10 +1,10 @@
-import { createElement, type ReactElement } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createElement } from 'react';
 import { CanvasTexture, RepeatWrapping, SRGBColorSpace } from 'three';
 import { Charm } from '@/components/brand/Charm';
 import { Gathri } from '@/components/brand/Gathri';
 import { BAG_COLOURS, patchLook, type BagColourId, type PatchId } from '@/constants/catalog';
 import type { CharmId } from '@/constants/jaali';
+import { loadSvg, svgMarkup } from '@/lib/rasterSvg';
 import { TEXTURE } from './constants';
 
 const NAME_ON_LIGHT = '#3C3934';
@@ -20,32 +20,6 @@ function canvas(width: number, height: number): [HTMLCanvasElement, CanvasRender
   const context = element.getContext('2d');
   if (!context) throw new Error('2D canvas unavailable');
   return [element, context];
-}
-
-/**
- * Renders an SVG component off-DOM and serialises it, reusing the react-dom already on the page.
- * Waits for React's commit (the ref callback) because callers run inside effects, where flushSync cannot flush.
- */
-function svgMarkup(element: ReactElement): Promise<string> {
-  return new Promise((resolve) => {
-    const root = createRoot(document.createElement('div'));
-    const capture = (node: HTMLDivElement | null): void => {
-      if (!node) return;
-      const svg = node.firstElementChild;
-      resolve(svg ? new XMLSerializer().serializeToString(svg) : '');
-      setTimeout(() => root.unmount());
-    };
-    root.render(createElement('div', { ref: capture }, element));
-  });
-}
-
-function loadSvg(markup: string): Promise<HTMLImageElement> {
-  return new Promise((resolve, reject) => {
-    const image = new Image();
-    image.onload = () => resolve(image);
-    image.onerror = () => reject(new Error('Motif image failed to load'));
-    image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(markup)}`;
-  });
 }
 
 async function fontsReady(spec: string): Promise<void> {

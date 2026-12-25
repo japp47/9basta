@@ -2,6 +2,7 @@ import { Gathri } from '@/components/brand/Gathri';
 import { BRAND } from '@/constants/colours';
 import { FOUNDING_MEMBER_LIMIT } from '@/constants/catalog';
 import { SECTION_IDS } from '@/constants/routes';
+import { ChhuttiBanner } from '@/features/chhutti/components/ChhuttiBanner';
 import { BuildGallery } from '@/features/community/components/BuildGallery';
 import { Chapters } from '@/features/klub/components/Chapters';
 import { JoinPanel } from '@/features/klub/components/JoinPanel';
@@ -56,7 +57,9 @@ export function KlubPage() {
         </ul>
       </section>
 
-      <section id={SECTION_IDS.KLUB_MEETUPS} aria-labelledby="meetups-title" className="wrap scroll-mt-4 pb-20">
+      <ChhuttiBanner />
+
+      <section id={SECTION_IDS.KLUB_MEETUPS} aria-labelledby="meetups-title" className="wrap scroll-mt-4 pt-20 pb-20">
         <div className="mb-8 flex max-w-2xl flex-col gap-3">
           <h2 id="meetups-title" className="font-display text-display-md font-bold">
             Milte hain: how the Klub meets

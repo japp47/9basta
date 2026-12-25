@@ -7,6 +7,7 @@ import { CartSheet } from '@/features/cart/CartSheet';
 import { GathriDrawer } from '@/features/gathri-chat/GathriDrawer';
 import { GathriLauncher } from '@/features/gathri-chat/GathriLauncher';
 import { useMotionAttribute } from '@/hooks/useMotionPreference';
+import { usePageGround } from './pageGround';
 
 /** Scrolls to #section links (the router does not), once the section has rendered. */
 function useHashScroll(): void {
@@ -21,20 +22,22 @@ function useHashScroll(): void {
 export function RootLayout() {
   useMotionAttribute();
   useHashScroll();
+  const ground = usePageGround();
   return (
     <>
       <a href="#main" className="sr-only z-[80] rounded-full bg-ink px-5 py-3 text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
         Skip to content
       </a>
-      <Nav />
+      <Nav ground={ground} />
       <main id="main" tabIndex={-1} className="outline-none">
         <Outlet />
       </main>
-      <Footer />
+      <Footer ground={ground} />
       <ErrorBoundary fallback={null} name="overlays">
         <CartSheet />
         <GathriDrawer />
-        <GathriLauncher />
+        {/* On the dark page the floating button would sit on the drum pads. The footer still opens the chat. */}
+        {ground !== 'night' && <GathriLauncher />}
       </ErrorBoundary>
       <ScrollRestoration />
     </>

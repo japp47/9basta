@@ -1,0 +1,73 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Build the skin pictures</title>
+<!--
+  Cuts the hand and the arm out of three MakeHuman skin pictures (all CC0) and packs them side by side, the way
+  scripts/build-hand.mjs lays out the model. Serve this page next to the pictures, open it, and it downloads
+  skin-light.webp, skin-dark.webp and skin-normal.webp for src/features/chhutti/scene/assets.
+
+  ?dir=     folder with the pictures: young_lightskinned_male_diffuse3.png and young_darkskinned_male_diffuse.png
+            (MakeHuman system assets) and Aksel_Skin_NRM.png (skins02 pack, by Mindfront)
+  ?stay=1   keeps the results on window.result and downloads nothing
+-->
+<script type="module">
+  /** Printed by build-hand.mjs. u, then v, measured from the bottom left. */
+  const PIECES = [[[0.36141, 0.55414], [0.01154, 0.19683]], [[0.00921, 0.24783], [0.7289, 0.89542]]];
+  const MARGIN = 0.02;
+  const SIZE = { width: 2048, height: 1024 };
+  const FILES = { 'skin-light': 'young_lightskinned_male_diffuse3.png', 'skin-dark': 'young_darkskinned_male_diffuse.png', 'skin-normal': 'Aksel_Skin_NRM.png' };
+  const QUALITY = { 'skin-light': 0.72, 'skin-dark': 0.72, 'skin-normal': 0.7 };
+
+  const params = new URLSearchParams(location.search);
+  const dir = params.get('dir') ?? '.';
+  const load = (src) => new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = reject;
+    image.src = `${dir}/${src}`;
+  });
+  const sheet = () => Object.assign(document.createElement('canvas'), SIZE);
+
+  function pack(image) {
+    const canvas = sheet();
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.imageSmoothingQuality = 'high';
+    PIECES.forEach(([u, v], i) => {
+      // A little more than the piece itself, so the edges of the skin never show a seam.
+      const grow = ([from, to]) => [from - ((to - from) * MARGIN) / (1 - 2 * MARGIN), to + ((to - from) * MARGIN) / (1 - 2 * MARGIN)];
+      const [u0, u1] = grow(u);
+      const [v0, v1] = grow(v);
+      ctx.drawImage(image, u0 * image.width, (1 - v1) * image.height, (u1 - u0) * image.width, (v1 - v0) * image.height, (i * SIZE.width) / 2, 0, SIZE.width / 2, SIZE.height);
+    });
+    return { canvas, ctx };
+  }
+
+  /** The originals are soft this close, so pores are added: fine grain that is the same on every run. */
+  function addPores(ctx, amount) {
+    const image = ctx.getImageData(0, 0, SIZE.width, SIZE.height);
+    let seed = 7;
+    const random = () => ((seed = (seed * 16_807) % 2_147_483_647) / 2_147_483_647) - 0.5;
+    const grain = new Float32Array(SIZE.width * SIZE.height).map(random);
+    for (let y = 1; y < SIZE.height - 1; y++) {
+      for (let x = 1; x < SIZE.width - 1; x++) {
+        const at = y * SIZE.width + x;
+        const soft = (grain[at] * 2 + grain[at - 1] + grain[at + 1] + grain[at - SIZE.width] + grain[at + SIZE.width]) / 3;
+        for (let c = 0; c < 3; c++) image.data[at * 4 + c] += soft * amount[c];
+      }
+    }
+    ctx.putImageData(image, 0, 0);
+  }
+
+  const result = {};
+  for (const [name, file] of Object.entries(FILES)) {
+    const { canvas, ctx } = pack(await load(file));
+    addPores(ctx, name === 'skin-normal' ? [26, 26, 0] : [9, 8, 7]);
+    // Light hides the difference in the normal map, so it can be half the size.
+    const out = name === 'skin-normal' ? Object.assign(document.createElement('canvas'), { width: SIZE.width / 2, height: SIZE.height / 2 }) : canvas;
+    if (out !== canvas) out.getContext('2d').drawImage(canvas, 0, 0, out.width, out.height);
+    result[name] = out.toDataURL('image/webp', QUALITY[name]);
+    document.body.append(canvas);
+    if (!params.has('stay')) Object.assign(document.createElement('a'), { href: result[name], download: `${name}.webp` }).click();
+  }
+  window.result = result;
+</script>

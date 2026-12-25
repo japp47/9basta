@@ -6,6 +6,7 @@ export const ENDPOINTS = {
   KLUB_MEMBERS: '/klub/members',
   KLUB_ME: '/klub/members/me',
   KLUB_SUBSCRIBE: '/klub/subscribe',
+  CHHUTTI_REGISTER: '/klub/chhutti/register',
   CURRENT_VOTE: '/votes/current',
   VOTE_BALLOTS: '/votes/:voteId/ballots',
   BUILDS: '/community/builds',

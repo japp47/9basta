@@ -6,7 +6,7 @@ import { cn } from '@/lib/cn';
 import { BagFallback } from './BagFallback';
 import { MOTION, VIEW_YAW, type ViewId } from './constants';
 import { describeBag, type BagModelSpec } from './model';
-import { supportsWebGL } from './supportsWebGL';
+import { supportsWebGL } from '@/lib/supportsWebGL';
 import { toDegrees, Turntable } from './turntable';
 
 const BagScene = lazy(() => import('./BagScene'));

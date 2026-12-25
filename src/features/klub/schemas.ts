@@ -4,8 +4,8 @@ import { ContactSchema } from '@/lib/contact';
 
 export const NAME_MIN = 2;
 export const NAME_MAX = 16;
-/** Letters (any script), numbers, spaces and . _ @ - only. */
-const NAME_PATTERN = /^[\p{L}\p{N} ._@-]+$/u;
+/** Letters (any script, with the vowel signs Hindi needs), numbers, spaces and . _ @ - only. */
+const NAME_PATTERN = /^[\p{L}\p{M}\p{N} ._@-]+$/u;
 
 export const JoinRequestSchema = z.object({
   name: z

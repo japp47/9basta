@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import { Bag3D } from '@/features/bag3d/Bag3D';
 import { VIEW_IDS, VIEW_LABEL, type ViewId } from '@/features/bag3d/constants';
 import type { BagModelSpec } from '@/features/bag3d/model';
-import { supportsWebGL } from '@/features/bag3d/supportsWebGL';
+import { supportsWebGL } from '@/lib/supportsWebGL';
 import { cn } from '@/lib/cn';
 import { moveRadio } from '@/lib/moveRadio';
 

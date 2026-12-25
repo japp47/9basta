@@ -1,4 +1,5 @@
 import { FOUNDING_MEMBER_LIMIT, type CityId } from '@/constants/catalog';
+import type { RegisterRequest } from '@/features/chhutti/schemas';
 import type { Member } from '@/features/klub/schemas';
 import type { WaitlistRequest } from '@/features/waitlist/schemas';
 import { LAUNCH_SEED, type MockSeed } from './seed';
@@ -10,6 +11,8 @@ import { LAUNCH_SEED, type MockSeed } from './seed';
 export interface MockDb extends MockSeed {
   /** One entry per contact, so joining twice changes the choice and never adds a second place. */
   waitlist: Map<string, WaitlistRequest>;
+  /** The Chhutti register, one entry per contact for the same reason. */
+  register: Map<string, RegisterRequest>;
   /** The member behind the session cookie. A real server reads an HttpOnly cookie. */
   session: Member | null;
   ballots: Map<number, string>;
@@ -24,6 +27,7 @@ export function createDb(seed: MockSeed = LAUNCH_SEED): MockDb {
   return {
     ...structuredClone(seed),
     waitlist: new Map(),
+    register: new Map(),
     session: null,
     ballots: new Map(),
     upvotes: new Map(),

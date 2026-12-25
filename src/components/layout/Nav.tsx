@@ -2,7 +2,6 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router';
 import { Gathri } from '@/components/brand/Gathri';
 import { Wordmark } from '@/components/brand/Wordmark';
-import { BRAND } from '@/constants/colours';
 import { MENU_CLOSE_DELAY_MS, MENU_OPEN_DELAY_MS } from '@/constants/motion';
 import { ROUTES } from '@/constants/routes';
 import { CartButton } from '@/features/cart/CartButton';
@@ -12,6 +11,7 @@ import { AnnouncementBar } from './AnnouncementBar';
 import { MegaMenu } from './MegaMenu';
 import { MobileMenu } from './MobileMenu';
 import { PRIMARY_LINKS } from './navigation';
+import { useNavHeight } from './useNavHeight';
 
 const LINK = cn(
   'relative flex items-center gap-1.5 py-2 text-[15px] font-semibold text-ink no-underline',
@@ -19,12 +19,18 @@ const LINK = cn(
   'hover:after:scale-x-100 aria-[current=page]:after:scale-x-100',
 );
 
-export function Nav() {
+interface NavProps {
+  /** The page's ground. On night the bar goes dark; the menus it opens stay light. */
+  ground?: 'cream' | 'night';
+}
+
+export function Nav({ ground = 'cream' }: NavProps) {
   const menuId = useId();
   const [isMenuOpen, setMenuOpen] = useState(false);
   const [isMobileOpen, setMobileOpen] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   const header = useRef<HTMLElement>(null);
+  useNavHeight(header);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
@@ -63,7 +69,7 @@ export function Nav() {
   return (
     <header ref={header} className="sticky top-0 z-40 lg:relative">
       <AnnouncementBar />
-      <div className="relative border-b border-ink/10 bg-cream/80 backdrop-blur-md" onMouseLeave={() => schedule(false)}>
+      <div data-ground={ground} className={cn('relative border-b border-ink/10', ground === 'night' ? 'bg-night' : 'bg-cream/80 backdrop-blur-md')} onMouseLeave={() => schedule(false)}>
         <div className="wrap flex h-[58px] items-center gap-4 lg:h-[76px] lg:gap-10">
           <button type="button" className="flex size-11 flex-col justify-center gap-[5px] pl-2 lg:hidden" aria-label="Open menu" onClick={() => setMobileOpen(true)}>
             <span className="h-0.5 w-[22px] bg-ink" />
@@ -72,8 +78,8 @@ export function Nav() {
           </button>
 
           <Link to={ROUTES.HOME} className="flex flex-1 items-center justify-center gap-3 no-underline lg:flex-none" aria-label="9Basta home">
-            <Gathri size={34} color={BRAND.INK} bg={BRAND.PAPER} blink />
-            <Wordmark size={24} />
+            <Gathri size={34} color="var(--color-ink)" bg="var(--color-paper)" blink />
+            <Wordmark size={24} color="var(--color-ink)" bg="var(--color-cream)" />
           </Link>
 
           <nav aria-label="Main" className="hidden items-center gap-7 lg:ml-6 lg:flex">
@@ -103,7 +109,11 @@ export function Nav() {
             <CartButton />
           </div>
         </div>
-        {isMenuOpen && <MegaMenu id={menuId} onNavigate={closeNow} />}
+        {isMenuOpen && (
+          <div data-ground="cream">
+            <MegaMenu id={menuId} onNavigate={closeNow} />
+          </div>
+        )}
       </div>
       <MobileMenu open={isMobileOpen} onOpenChange={setMobileOpen} />
     </header>

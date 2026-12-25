@@ -5,10 +5,12 @@
  * Bricolage Grotesque for English: variable weight, width and optical size, so big headings get character and small text stays readable.
  * Yatra One for Hindi: the bold, hand-painted-signboard voice.
  * Caveat for the handwritten notes that point at things. Two or three per screen at most.
+ * Mona Sans for Chhutti, the Klub's run club: one family, from its widest, heaviest cut for headings to a plain text weight.
  */
 @import '@fontsource-variable/bricolage-grotesque/standard.css';
 @import '@fontsource/yatra-one/400.css';
 @import '@fontsource-variable/caveat/wght.css';
+@import '@fontsource-variable/mona-sans/wdth.css';
 
 /*
  * 9Basta design tokens. Source of truth for colour, type, radius, shadow and motion.
@@ -40,12 +42,20 @@
   --color-rose: #c46a5a;
   --color-neel: #2f43e6;
   --color-pen: #24408e;
+  /* Chhutti only: black, off-white and one yellow light. Mirrored in features/chhutti/colours.ts for WebGL. */
+  --color-night: #0a0a0a;
+  --color-night-deep: #050505;
+  --color-night-raised: #181817;
+  --color-night-line: #30302e;
+  --color-dust: #aaa69e;
+  --color-lamp: #ffc52e;
   --color-transparent: transparent;
   --color-current: currentColor;
 
   --font-sans: 'Bricolage Grotesque Variable', 'Yatra One', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Bricolage Grotesque Variable', 'Yatra One', ui-sans-serif, system-ui, sans-serif;
   --font-dev: 'Yatra One', 'Bricolage Grotesque Variable', sans-serif;
+  --font-wide: 'Mona Sans Variable', 'Yatra One', ui-sans-serif, system-ui, sans-serif;
   --font-note: 'Caveat Variable', 'Bricolage Grotesque Variable', cursive;
 
   /*
@@ -88,7 +98,24 @@
   --animate-stamp: stamp 0.5s var(--ease-soft) both;
   --animate-blink: blink 4.5s infinite;
   --animate-bob: bag-bob 4s ease-in-out infinite;
+  /* Chhutti: the hand goes up, once. After that the light only breathes. */
+  --animate-hand-up: hand-up 1.5s var(--ease-soft) both;
+  --animate-breathe: breathe 9s ease-in-out infinite;
 
+  @keyframes hand-up {
+    from {
+      translate: 0 14%;
+    }
+  }
+  @keyframes breathe {
+    0%,
+    100% {
+      transform: translate(-0.8%, 0.5%) scale(1);
+    }
+    50% {
+      transform: translate(0.8%, -0.5%) scale(1.12);
+    }
+  }
   @keyframes sheet-right {
     from {
       transform: translateX(100%);
@@ -220,6 +247,14 @@
     radial-gradient(circle 6px at 6px 6px, transparent 98%, #000) -6px -6px / 16px 16px;
 }
 
+/* Chhutti's headings: the widest, heaviest cut, set tight. */
+@utility headline {
+  font-family: var(--font-wide);
+  font-weight: 850;
+  font-stretch: 125%;
+  letter-spacing: -0.035em;
+  line-height: 0.94;
+}
 @utility bg-dots {
   background-image: radial-gradient(rgb(28 23 20 / 0.08) 1.5px, transparent 1.5px);
   background-size: 24px 24px;
@@ -230,8 +265,36 @@
   clip-path: polygon(22% 0, 78% 0, 100% 16%, 100% 100%, 0 100%, 0 16%);
 }
 
+/*
+ * Chhutti is the one dark page. Its nav bar is the same component with these tokens swapped;
+ * the cream ground inside it puts them back for the shop panel.
+ */
+[data-ground='night'] {
+  --color-ink: #f4f1ea;
+  --color-cream: #0a0a0a;
+  --color-paper: #0a0a0a;
+  --color-muted: #aaa69e;
+  --color-mitti: #ff9a76;
+  color: var(--color-ink);
+  font-family: var(--font-wide);
+}
+[data-ground='night'] :focus-visible {
+  outline-color: var(--color-lamp);
+}
+[data-ground='night'] [data-ground='cream'] {
+  --color-ink: #1c1714;
+  --color-cream: #fbf4e3;
+  --color-paper: #ffffff;
+  --color-muted: #5e5a54;
+  --color-mitti: #b4532a;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
 @layer base {
   html {
+    /* Replaced by the header's measured height as soon as it renders (useNavHeight). */
+    --nav-height: 95px;
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
   }
