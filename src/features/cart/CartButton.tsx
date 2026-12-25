@@ -1,8 +1,12 @@
+import { useDropStage } from '@/features/drop/useCurrentDrop';
 import { cartCount, useCart } from './store';
 
+/** Hidden while there is nothing to buy: an empty bag that can't be filled is a dead end. */
 export function CartButton() {
+  const stage = useDropStage();
   const count = useCart((state) => cartCount(state.lines));
   const setOpen = useCart((state) => state.setOpen);
+  if (stage !== 'live' && count === 0) return null;
   const label = count === 1 ? 'Bag, 1 item' : `Bag, ${count} items`;
   return (
     <button type="button" onClick={() => setOpen(true)} className="relative flex size-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-chalk" aria-label={label}>

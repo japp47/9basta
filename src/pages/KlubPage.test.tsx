@@ -5,6 +5,7 @@ import { env } from '@/config/env';
 import { HTTP_STATUS } from '@/constants/http';
 import { server } from '@/mocks/server';
 import { renderRoute } from '@/test/renderRoute';
+import { loadSampleData } from '@/test/sampleData';
 
 async function join(user: ReturnType<typeof renderRoute>['user'], name = 'Jas') {
   await user.type(await screen.findByLabelText('Your name or @handle'), name);
@@ -14,6 +15,8 @@ async function join(user: ReturnType<typeof renderRoute>['user'], name = 'Jas') 
 }
 
 describe('The Klub', () => {
+  beforeEach(loadSampleData);
+
   it('asks visitors to join before voting', async () => {
     renderRoute('/klub');
     const neel = await screen.findByRole('button', { name: /Neel/ });

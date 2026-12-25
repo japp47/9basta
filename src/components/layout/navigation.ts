@@ -1,6 +1,7 @@
-import { CORE_22L_SLUG, klubSection, productPath, ROUTES, SECTION_IDS } from '@/constants/routes';
+import { DEFAULT_CHARMS, DEFAULT_JAALI_COLOUR, JAALI_NAME } from '@/constants/jaali';
+import { CORE_22L_SLUG, JAALI_20L_SLUG, klubSection, productPath, ROUTES, SECTION_IDS } from '@/constants/routes';
 import { shopHref } from '@/features/catalog/filters';
-
+import type { ProductVisual } from '@/features/catalog/schemas';
 
 export interface NavLink {
   label: string;
@@ -9,10 +10,25 @@ export interface NavLink {
 }
 
 export const PRIMARY_LINKS: readonly NavLink[] = [
+  { label: JAALI_NAME, to: productPath(JAALI_20L_SLUG), badge: 'Drop 001' },
   { label: 'Customise', to: productPath(CORE_22L_SLUG) },
-  { label: 'Drops', to: shopHref(ROUTES.SHOP, { category: 'bags' }), badge: 'Live' },
   { label: 'Klub', to: ROUTES.KLUB },
   { label: 'Community builds', to: klubSection(SECTION_IDS.KLUB_BUILDS) },
+];
+
+export interface MenuBag {
+  name: string;
+  line: string;
+  to: string;
+  ground: string;
+  visual: ProductVisual;
+}
+
+/** The bags, pictured, at the front of the shop panel. */
+export const MENU_BAGS: readonly MenuBag[] = [
+  { name: JAALI_NAME, line: 'Drop 001, waitlist open', to: productPath(JAALI_20L_SLUG), ground: 'bg-sun-tile text-ink', visual: { kind: 'jaali', colour: DEFAULT_JAALI_COLOUR, charms: [...DEFAULT_CHARMS] } },
+  { name: 'Core 22L', line: 'Your colour, patch and naam', to: productPath(CORE_22L_SLUG), ground: 'bg-grad-mitti text-paper', visual: { kind: 'bag', colour: 'stone', patch: 'lko', showTag: false } },
+  { name: 'Commute 18L', line: 'Vote on its colour', to: klubSection(SECTION_IDS.KLUB_VOTE), ground: 'bg-sand text-ink', visual: { kind: 'bag', colour: 'neel', patch: 'none', showTag: false } },
 ];
 
 export interface MenuColumn {
@@ -22,15 +38,6 @@ export interface MenuColumn {
 }
 
 export const SHOP_MENU: readonly MenuColumn[] = [
-  {
-    title: 'Bags',
-    to: shopHref(ROUTES.SHOP, { category: 'bags' }),
-    links: [
-      { label: 'Core 22L', to: productPath(CORE_22L_SLUG), badge: 'Drop 001' },
-      { label: 'Commute 18L', to: shopHref(ROUTES.SHOP, { size: '18L' }), badge: 'Soon' },
-      { label: 'Drop archive', to: shopHref(ROUTES.SHOP, { category: 'archive' }) },
-    ],
-  },
   {
     title: 'Accessories',
     to: shopHref(ROUTES.SHOP, { category: 'acc' }),
@@ -59,7 +66,6 @@ export const FOOTER_COLUMNS: readonly MenuColumn[] = [
       { label: 'Bags', to: shopHref(ROUTES.SHOP, { category: 'bags' }) },
       { label: 'Accessories', to: shopHref(ROUTES.SHOP, { category: 'acc' }) },
       { label: 'Make it yours', to: productPath(CORE_22L_SLUG) },
-      { label: 'Drop archive', to: shopHref(ROUTES.SHOP, { category: 'archive' }) },
     ],
   },
   {

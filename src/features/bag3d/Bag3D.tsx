@@ -1,12 +1,11 @@
 import { lazy, Suspense, useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
-import { BagIllustration } from '@/components/brand/BagIllustration';
 import { ErrorBoundary } from '@/components/feedback/ErrorBoundary';
-import type { BagColourId, PatchId } from '@/constants/catalog';
 import { useAmbientMotion } from '@/hooks/useMotionPreference';
 import { useInView } from '@/hooks/useInView';
 import { cn } from '@/lib/cn';
+import { BagFallback } from './BagFallback';
 import { MOTION, VIEW_YAW, type ViewId } from './constants';
-import { describeBag } from './describeBag';
+import { describeBag, type BagModelSpec } from './model';
 import { supportsWebGL } from './supportsWebGL';
 import { toDegrees, Turntable } from './turntable';
 
@@ -15,10 +14,7 @@ const FULL_TURN_DEGREES = 359;
 const KEY_STEPS: Partial<Record<string, number>> = { ArrowLeft: -MOTION.KEY_STEP, ArrowDown: -MOTION.KEY_STEP, ArrowRight: MOTION.KEY_STEP, ArrowUp: MOTION.KEY_STEP };
 
 export interface Bag3DProps {
-  colour: BagColourId;
-  patch: PatchId;
-  name?: string;
-  showTag?: boolean;
+  model: BagModelSpec;
   mode: 'hero' | 'builder';
   /** Builder: the preset to turn to. */
   view?: ViewId;
@@ -39,7 +35,7 @@ function facingText(degrees: number): string {
  * The 3D bag. A slider for screen readers and keyboards (arrow keys turn it), drag for pointers.
  * Falls back to the flat illustration when WebGL is missing or the scene fails, and stops rendering off screen.
  */
-export function Bag3D({ colour, patch, name = '', showTag = true, mode, view = 'front', fallbackSize, className, children }: Bag3DProps) {
+export function Bag3D({ model, mode, view = 'front', fallbackSize, className, children }: Bag3DProps) {
   const descriptionId = useId();
   const wrapper = useRef<HTMLDivElement>(null);
   const [turntable] = useState(() => new Turntable(view, mode === 'hero'));
@@ -56,12 +52,12 @@ export function Bag3D({ colour, patch, name = '', showTag = true, mode, view = '
   }
   useEffect(() => turntable.turnTo(view), [turntable, view]);
 
-  const fallback = <BagIllustration size={fallbackSize} colour={colour} patch={patch} name={name} showTag={showTag} />;
+  const fallback = <BagFallback model={model} size={fallbackSize} />;
 
   if (!canRender3D) {
     return (
       <div className={cn('relative', className)}>
-        <div className="flex size-full items-center justify-center" role="img" aria-label={describeBag(colour, patch, name)}>
+        <div className="flex size-full items-center justify-center" role="img" aria-label={describeBag(model)}>
           {fallback}
         </div>
         {children}
@@ -100,7 +96,7 @@ export function Bag3D({ colour, patch, name = '', showTag = true, mode, view = '
   return (
     <div className={cn('relative', className)}>
       <p id={descriptionId} className="sr-only">
-        {describeBag(colour, patch, name)}.
+        {describeBag(model)}.
       </p>
       <div
         ref={wrapper}
@@ -121,7 +117,7 @@ export function Bag3D({ colour, patch, name = '', showTag = true, mode, view = '
       >
         <ErrorBoundary fallback={<div className="flex size-full items-center justify-center">{fallback}</div>} name="bag-3d">
           <Suspense fallback={<div className="flex size-full items-center justify-center opacity-60">{fallback}</div>}>
-            <BagScene colour={colour} patch={patch} name={name} showTag={showTag} turntable={turntable} mode={mode} ambient={ambient} isActive={isInView} />
+            <BagScene model={model} turntable={turntable} mode={mode} ambient={ambient} isActive={isInView} />
           </Suspense>
         </ErrorBoundary>
       </div>

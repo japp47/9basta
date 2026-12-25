@@ -16,7 +16,7 @@ import { PRIMARY_LINKS } from './navigation';
 const LINK = cn(
   'relative flex items-center gap-1.5 py-2 text-[15px] font-semibold text-ink no-underline',
   'after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-mitti after:transition-transform after:duration-200',
-  'hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 aria-expanded:after:scale-x-100',
+  'hover:after:scale-x-100 aria-[current=page]:after:scale-x-100',
 );
 
 export function Nav() {
@@ -24,6 +24,7 @@ export function Nav() {
   const [isMenuOpen, setMenuOpen] = useState(false);
   const [isMobileOpen, setMobileOpen] = useState(false);
   const timer = useRef<number | undefined>(undefined);
+  const header = useRef<HTMLElement>(null);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
@@ -32,8 +33,18 @@ export function Nav() {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setMenuOpen(false);
     };
+    /** A tap or a Tab press that lands outside the header closes the panel. */
+    const onLeave = (event: Event) => {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) setMenuOpen(false);
+    };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onLeave);
+    document.addEventListener('focusin', onLeave);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onLeave);
+      document.removeEventListener('focusin', onLeave);
+    };
   }, [isMenuOpen]);
 
   const schedule = (open: boolean) => {
@@ -44,9 +55,13 @@ export function Nav() {
     window.clearTimeout(timer.current);
     setMenuOpen(false);
   };
+  const toggleNow = () => {
+    window.clearTimeout(timer.current);
+    setMenuOpen((open) => !open);
+  };
 
   return (
-    <header className="sticky top-0 z-40 lg:static">
+    <header ref={header} className="sticky top-0 z-40 lg:relative">
       <AnnouncementBar />
       <div className="relative border-b border-ink/10 bg-cream/80 backdrop-blur-md" onMouseLeave={() => schedule(false)}>
         <div className="wrap flex h-[58px] items-center gap-4 lg:h-[76px] lg:gap-10">
@@ -62,21 +77,19 @@ export function Nav() {
           </Link>
 
           <nav aria-label="Main" className="hidden items-center gap-7 lg:ml-6 lg:flex">
-            <button
-              type="button"
-              className={LINK}
-              aria-expanded={isMenuOpen}
-              aria-controls={menuId}
-              onClick={() => setMenuOpen((open) => !open)}
-              onMouseEnter={() => schedule(true)}
-            >
-              Shop
-              <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" className={cn('transition-transform', isMenuOpen && 'rotate-180')}>
-                <path d="M2 3.5 L5 6.5 L8 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-              </svg>
-            </button>
+            <div className="flex items-center" onMouseEnter={() => schedule(true)}>
+              <NavLink to={ROUTES.SHOP} end className={cn(LINK, isMenuOpen && 'after:scale-x-100')} onClick={closeNow}>
+                Shop
+              </NavLink>
+              <button type="button" className="flex size-7 items-center justify-center rounded-full hover:bg-ink/5" aria-label="Shop menu" aria-expanded={isMenuOpen} aria-controls={menuId} onClick={toggleNow}>
+                <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" className={cn('transition-transform', isMenuOpen && 'rotate-180')}>
+                  <path d="M2 3.5 L5 6.5 L8 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                </svg>
+              </button>
+            </div>
             {PRIMARY_LINKS.map((link) => (
-              <NavLink key={link.label} to={link.to} end className={LINK} onMouseEnter={() => schedule(false)}>
+              // A link to a section is never the current page: its page has a link of its own.
+              <NavLink key={link.label} to={link.to} end aria-current={link.to.includes('#') ? 'false' : 'page'} className={LINK} onMouseEnter={() => schedule(false)}>
                 {link.label}
                 {link.badge && <span className="rounded-full bg-mitti px-1.5 py-0.5 text-[10px] text-paper">{link.badge}</span>}
               </NavLink>

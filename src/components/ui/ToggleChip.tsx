@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
+import { moveRadio } from '@/lib/moveRadio';
 
 interface ToggleChipProps {
   isSelected: boolean;
@@ -17,6 +18,7 @@ export function ToggleChip({ isSelected, onToggle, children, role = 'checkbox', 
       role={role}
       aria-checked={isSelected}
       onClick={onToggle}
+      onKeyDown={role === 'radio' ? moveRadio : undefined}
       className={cn(
         'inline-flex h-11 items-center gap-2 rounded-full border-[1.5px] bg-paper px-3.5 text-sm transition-[border-color,box-shadow,transform] duration-150',
         'hover:-translate-y-px active:translate-y-0',

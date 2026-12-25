@@ -5,8 +5,10 @@ import { Sheet, SheetClose } from '@/components/ui/Sheet';
 import { BRAND } from '@/constants/colours';
 import { CITIES, CITY_IDS } from '@/constants/catalog';
 import { ROUTES } from '@/constants/routes';
+import { ProductVisual } from '@/features/catalog/components/ProductVisual';
 import { shopHref } from '@/features/catalog/filters';
-import { PRIMARY_LINKS, SHOP_MENU } from './navigation';
+import { cn } from '@/lib/cn';
+import { MENU_BAGS, PRIMARY_LINKS, SHOP_MENU } from './navigation';
 
 interface MobileMenuProps {
   open: boolean;
@@ -26,16 +28,28 @@ export function MobileMenu({ open, onOpenChange }: MobileMenuProps) {
           <span aria-hidden="true" className="text-3xl leading-none">×</span>
         </SheetClose>
       </header>
-      <nav aria-label="Mobile" className="flex flex-1 flex-col gap-8 overflow-y-auto px-5 py-6">
+      <nav aria-label="Mobile" className="flex flex-1 flex-col gap-8 overflow-y-auto bg-cream px-5 py-6">
+        <ul className="grid grid-cols-3 gap-2.5">
+          {MENU_BAGS.map((bag) => (
+            <li key={bag.name}>
+              <Link to={bag.to} onClick={close} className={cn('relative flex h-[150px] flex-col overflow-hidden rounded-card p-3 no-underline sm:h-[190px]', bag.ground)}>
+                <span className="font-display text-[15px] leading-tight font-bold sm:text-xl">{bag.name}</span>
+                <span className="absolute inset-x-0 -bottom-3 flex justify-center">
+                  <ProductVisual visual={bag.visual} size={118} />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
         <ul className="flex flex-col">
           <li>
-            <Link to={ROUTES.SHOP} onClick={close} className="block border-b border-line py-3 font-display tracking-tight text-4xl font-semibold text-ink no-underline">
+            <Link to={ROUTES.SHOP} onClick={close} className="block border-b border-ink/10 py-2.5 font-display tracking-tight text-3xl font-semibold text-ink no-underline">
               Shop
             </Link>
           </li>
           {PRIMARY_LINKS.map((link) => (
             <li key={link.label}>
-              <Link to={link.to} onClick={close} className="flex items-center gap-3 border-b border-line py-3 font-display tracking-tight text-4xl font-semibold text-ink no-underline">
+              <Link to={link.to} onClick={close} className="flex items-center gap-3 border-b border-ink/10 py-2.5 font-display tracking-tight text-3xl font-semibold text-ink no-underline">
                 {link.label}
                 {link.badge && <span className="rounded-full bg-mitti px-2 py-0.5 font-sans text-[11px] font-semibold text-paper normal-case">{link.badge}</span>}
               </Link>

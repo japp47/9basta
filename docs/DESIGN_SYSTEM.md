@@ -68,15 +68,22 @@ All in `src/components/ui/`. Reuse them. Don't restyle a copy.
 |---|---|
 | `Button`, `ButtonLink` | Variants `primary` (mitti), `ink`, `haldi`, `outline`, `ghost`. Sizes `sm` 40px, `md` 52px, `lg` 60px. `isLoading` disables the button and announces it. One primary action per view |
 | `Field` | Label, hint and error, wired with `aria-describedby` and `aria-invalid` |
-| `Swatch`, `ToggleChip` | Radio and checkbox semantics for the colour, patch and add-on pickers |
+| `Swatch`, `ToggleChip` | Radio and checkbox semantics for the colour, patch and add-on pickers. Inside a `radiogroup`, arrow keys move the choice (`lib/moveRadio.ts`) |
 | `ProgressBar` | The drop counter and vote bars. Always labelled |
 | `Sheet` | Radix Dialog: right drawer, bottom sheet or full screen. Traps and restores focus |
 | `Skeleton`, `EmptyState`, `QueryError` | The loading, empty and error states every async view needs |
 
+## Layers
+
+The header is `z-40` at every width and must stay positioned (`sticky` or `relative`, never `static`). Its bar has a
+backdrop blur, which traps the shop panel's own z-index inside it, so the header's level is what keeps the panel above
+the page. Floating controls are `z-50`, the sheet overlay `z-60` and sheets `z-70`. Page content sets no z-index
+above 10.
+
 ## Brand art
 
-`Gathri` (the mascot, with moods and a motif per city), `BagIllustration` (the SVG Core 22L, also the 3D
-fallback), `CityTag` and `Wordmark` live in `src/components/brand/`. The Gathri motif for each city is drawn in
+`Gathri` (the mascot, with moods and a motif per city), `JaaliIllustration` and `BagIllustration` (the SVG Jaali
+20L and Core 22L, also the 3D fallbacks), `Charm` (the six Jaali charms, one line weight on a 64px grid), `CityTag` and `Wordmark` live in `src/components/brand/`. The Gathri motif for each city is drawn in
 `gathriParts.tsx`. `HandNote` is a Caveat note with a drawn arrow (`down-left`, `down-right`, `up-left`,
 `up-right`), placed only over a light ground. `TaglineStrip` is the Hinglish marquee above the footer: two copies,
 the second hidden from screen readers, paused on hover and focus and by reduced motion.

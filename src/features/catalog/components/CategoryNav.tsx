@@ -1,13 +1,14 @@
 import type { ReactNode } from 'react';
-import { BagIllustration } from '@/components/brand/BagIllustration';
 import { Gathri } from '@/components/brand/Gathri';
+import { JaaliIllustration } from '@/components/brand/JaaliIllustration';
 import { BRAND } from '@/constants/colours';
+import { DEFAULT_JAALI_COLOUR } from '@/constants/jaali';
 import { cn } from '@/lib/cn';
 import { CATEGORIES, CATEGORY_IDS, type CategoryId } from '../constants';
 
 const THUMB: Record<CategoryId, { bg: string; art: ReactNode }> = {
   all: { bg: 'bg-haldi', art: <Gathri size={56} mood="happy" color={BRAND.INK} bg={BRAND.HALDI} /> },
-  bags: { bg: 'bg-chalk', art: <BagIllustration size={70} colour="ink" /> },
+  bags: { bg: 'bg-chalk', art: <JaaliIllustration size={70} colour={DEFAULT_JAALI_COLOUR} /> },
   acc: { bg: 'bg-ink', art: <Gathri size={56} color={BRAND.HALDI} bg={BRAND.INK} /> },
   yours: { bg: 'bg-chalk', art: <Gathri size={56} color={BRAND.MITTI} bg={BRAND.CHALK} motif="lko" /> },
   tags: { bg: 'bg-mitti', art: <Gathri size={56} mood="wink" color={BRAND.PAPER} bg={BRAND.MITTI} /> },

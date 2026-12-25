@@ -1,5 +1,5 @@
 import type { GathriMood } from '@/components/brand/gathriParts';
-import type { BagColourId } from '@/constants/catalog';
+import type { ProductVisual } from '@/features/catalog/schemas';
 
 /**
  * Gathri's scripted answers. Copy from the design reference; every answer names the next step.
@@ -15,19 +15,19 @@ export interface Answer {
   question: string;
   answer: string;
   mood: GathriMood;
-  card?: { colour: BagColourId; name: string; meta: string };
+  card?: { visual: ProductVisual; name: string; meta: string };
 }
 
 export const ANSWERS: Record<QuestionId, Answer> = {
   pick: {
     question: 'College + gym, 16" laptop, Mumbai rain. Kaunsa lun?',
-    answer: 'Core 22L in Neem. The 16-inch sleeve fits, the 600D shell handles Mumbai rain, and Neem hides daily dust. Add a Shift Pod so gym kit stays away from your laptop.',
+    answer: 'Jaali 20L, our first drop. The sleeve takes your 16-inch laptop, and black hides daily dust. The shell is water-resistant, not monsoon-proof. It is not on sale yet, so join the waitlist and I will message you when it opens.',
     mood: 'happy',
-    card: { colour: 'neem', name: 'Core 22L in Neem', meta: '₹3,499, 41 left' },
+    card: { visual: { kind: 'jaali', colour: 'midnight', charms: ['chai', 'train'] }, name: 'Jaali 20L', meta: '₹2,499, waitlist open' },
   },
   order: {
-    question: 'Mera order kahan hai?',
-    answer: 'Once you order, I can track it here with your order number. Every bag ships within two days.',
+    question: 'Kab milega? When can I buy?',
+    answer: 'Not yet. Drop 001 is the Jaali 20L, and the waitlist is open on its page. We message you once, when it opens. The Klub gets in 24 hours early.',
     mood: 'happy',
   },
   zip: {
@@ -36,10 +36,10 @@ export const ANSWERS: Record<QuestionId, Answer> = {
     mood: 'wide',
   },
   compare: {
-    question: 'Core 22L vs Commute 18L, difference?',
-    answer: 'Core 22L takes a 16-inch laptop and a day’s kit, and it is live now in Drop 001. Commute 18L is slimmer, for a 14-inch laptop and a light day; it is Drop 002 and still in the Klub vote.',
+    question: 'Jaali 20L vs Core 22L, difference?',
+    answer: 'Jaali 20L is Drop 001: slots on the front take rubber charms, like chai, an auto or a patang. Core 22L takes a city patch and your name. It has no drop date yet, but you can design one for the Klub to vote on.',
     mood: 'calm',
-    card: { colour: 'ink', name: 'Core 22L in Ink', meta: '₹3,499, in stock' },
+    card: { visual: { kind: 'jaali', colour: 'midnight', charms: ['chai', 'patang', 'auto'] }, name: 'Jaali 20L', meta: '₹2,499, waitlist open' },
   },
   dirt: {
     question: 'Which colour hides dirt best?',
@@ -48,7 +48,7 @@ export const ANSWERS: Record<QuestionId, Answer> = {
   },
   fit: {
     question: 'Will my 16" laptop fit?',
-    answer: 'Yes. The padded sleeve takes laptops up to 16 inches and 36 cm wide, like a 16-inch MacBook Pro. A 17-inch gaming laptop will not fit.',
+    answer: 'Yes. The Jaali and the Core both have a padded sleeve for laptops up to 16 inches. A 17-inch gaming laptop will not fit.',
     mood: 'happy',
   },
   monsoon: {
@@ -58,7 +58,7 @@ export const ANSWERS: Record<QuestionId, Answer> = {
   },
   patch: {
     question: 'Can I change the patch later?',
-    answer: 'Yes. Patches are velcro-backed. Buy any city patch for ₹299 and swap it in seconds, say when you move from Lucknow to Bengaluru.',
+    answer: 'Yes. Patches are velcro-backed, so you can swap one in seconds, say when you move from Lucknow to Bengaluru. The planned price is ₹299 each.',
     mood: 'wink',
   },
   tag: {
@@ -68,7 +68,7 @@ export const ANSWERS: Record<QuestionId, Answer> = {
   },
   vote: {
     question: 'When does the Drop 002 vote close?',
-    answer: 'Sunday at 9 PM. One vote per member number, and you see live results after you vote.',
+    answer: 'There is no closing date yet. It is one vote per member number, and you see the count as votes come in.',
     mood: 'wide',
   },
   chapter: {
@@ -80,34 +80,24 @@ export const ANSWERS: Record<QuestionId, Answer> = {
 
 export interface PageScript {
   greeting: string;
-  nudgeTitle: string;
-  nudgeBody: string;
   starters: readonly QuestionId[];
 }
 
 export const PAGE_SCRIPTS: Record<ChatPage, PageScript> = {
   home: {
     greeting: 'Namaste! Main Gathri hoon. I know every bag, size and drop.',
-    nudgeTitle: 'Bag chunne mein help chahiye?',
-    nudgeBody: 'Size, laptop fit, repairs. Ask me.',
     starters: ['pick', 'fit', 'zip'],
   },
   shop: {
     greeting: 'Namaste! Comparing bags? Tell me how you will use it and I will narrow it down.',
-    nudgeTitle: 'Compare karna hai?',
-    nudgeBody: 'Tell me your day, I’ll narrow it to one bag.',
     starters: ['compare', 'dirt', 'pick'],
   },
   product: {
-    greeting: 'Namaste! Questions about the Core 22L? Size, fit, colours, patches: poochho.',
-    nudgeTitle: 'Will your laptop fit?',
-    nudgeBody: 'Ask me anything about the Core 22L.',
+    greeting: 'Namaste! Questions about this bag? Size, fit, colours: poochho.',
     starters: ['fit', 'monsoon', 'patch'],
   },
   klub: {
     greeting: 'Namaste! I can help with tags, votes, meetups and your number.',
-    nudgeTitle: 'Klub sawaal?',
-    nudgeBody: 'Tags, votes, meetups. Main hoon na.',
     starters: ['tag', 'vote', 'chapter'],
   },
 };
@@ -116,7 +106,7 @@ export const PAGE_SCRIPTS: Record<ChatPage, PageScript> = {
 export const TOPICS: ReadonlyArray<{ id: QuestionId; title: string; hint: string; tone: string }> = [
   { id: 'pick', title: 'Pick a bag', hint: 'for your days', tone: 'bg-haldi text-ink' },
   { id: 'fit', title: 'Size and fit', hint: 'laptop, bottle, kit', tone: 'bg-ink text-paper' },
-  { id: 'order', title: 'Track order', hint: 'where is my bag', tone: 'bg-mitti text-paper' },
+  { id: 'order', title: 'When can I buy?', hint: 'Drop 001 waitlist', tone: 'bg-mitti text-paper' },
   { id: 'zip', title: 'Repairs', hint: 'free zip and strap fixes', tone: 'bg-sand text-ink' },
   { id: 'vote', title: 'Klub and drops', hint: 'votes, tags, dates', tone: 'bg-forest text-paper' },
   { id: 'patch', title: 'Make it yours', hint: 'patch, name, tag', tone: 'bg-paper text-mitti border-[1.5px] border-line' },

@@ -6,7 +6,7 @@
  * See CONTRIBUTING.md, "Add a city".
  */
 
-export const BAG_COLOUR_IDS = ['ink', 'stone', 'neem', 'terra', 'mustard'] as const;
+export const BAG_COLOUR_IDS = ['ink', 'stone', 'neem', 'terra', 'mustard', 'neel'] as const;
 export type BagColourId = (typeof BAG_COLOUR_IDS)[number];
 
 export interface BagPalette {
@@ -76,9 +76,18 @@ export const BAG_COLOURS: Record<BagColourId, BagColour> = {
     isLight: true,
     palette: { body: '#E3A21A', shade: '#CF9112', strap: '#8A5E08', stitch: '#F7DC9A', teeth: '#8A5E08', metal: '#1C1714' },
   },
+  neel: {
+    id: 'neel',
+    label: 'Neel',
+    dev: 'नील',
+    swatch: '#2F3E9E',
+    stage: '#F1E6CF',
+    isLight: false,
+    palette: { body: '#2F3E9E', shade: '#28368C', strap: '#1A2460', stitch: '#8E9AE0', teeth: '#1A2460', metal: '#C9C3B6' },
+  },
 };
 
-/** Colours on sale in the current drop (Haldi was Drop 000 and is archived). */
+/** Colours offered in the Core 22L builder. */
 export const BUILDER_COLOUR_IDS = ['ink', 'stone', 'neem', 'terra'] as const satisfies readonly BagColourId[];
 
 export const CITY_IDS = ['lko', 'jpr', 'knp', 'del', 'bom', 'blr'] as const;
@@ -151,6 +160,9 @@ export const ADDONS: Record<AddonId, Addon> = {
  * Display prices in rupees. The server prices the real order; these only drive the preview.
  */
 export const PRICES = {
+  JAALI_20L: 2499,
+  /** A set of three charms for the Jaali's holes. */
+  JAALI_CHARMS: 500,
   CORE_22L: 3499,
   CITY_PATCH: 299,
   NAME_EMBROIDERY: 199,

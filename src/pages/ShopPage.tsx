@@ -8,14 +8,16 @@ import { Sheet, SheetClose } from '@/components/ui/Sheet';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { BRAND } from '@/constants/colours';
 import { BAG_COLOURS, CITIES } from '@/constants/catalog';
-import { CORE_22L_SLUG, klubSection, productPath, ROUTES, SECTION_IDS } from '@/constants/routes';
+import { CORE_22L_SLUG, klubSection, productPath, ROUTES, SECTION_IDS, WAITLIST_PATH } from '@/constants/routes';
 import { CategoryNav } from '@/features/catalog/components/CategoryNav';
 import { ProductCard } from '@/features/catalog/components/ProductCard';
 import { ShopFiltersPanel } from '@/features/catalog/components/ShopFiltersPanel';
 import { CATEGORIES } from '@/features/catalog/constants';
 import { filterProducts, hasActiveFilters, parseShopFilters, toShopParams, type ShopFilters } from '@/features/catalog/filters';
 import { useProducts } from '@/features/catalog/useProducts';
+import { DROP_COPY } from '@/features/drop/copy';
 import { DropProgress } from '@/features/drop/DropProgress';
+import { useDropStage } from '@/features/drop/useCurrentDrop';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 
 const SKELETONS = ['a', 'b', 'c', 'd', 'e', 'f'] as const;
@@ -33,6 +35,7 @@ export function ShopPage() {
   const [params, setParams] = useSearchParams();
   const filters = parseShopFilters(params);
   const products = useProducts();
+  const stage = useDropStage();
   const [isFilterOpen, setFilterOpen] = useState(false);
   const category = CATEGORIES[filters.category];
   useDocumentTitle(`${category.title} · 9Basta`);
@@ -67,10 +70,15 @@ export function ShopPage() {
       <div className="mt-3 bg-ink text-paper">
         <div className="wrap flex min-h-16 flex-wrap items-center gap-x-6 gap-y-2 py-3">
           <Gathri size={34} mood="wide" color={BRAND.HALDI} bg={BRAND.INK} />
-          <span className="text-sm font-semibold">Drop 001 is live</span>
+          <span className="text-sm font-semibold">{DROP_COPY[stage].status}</span>
+          {stage === 'waitlist' && (
+            <Link to={WAITLIST_PATH} className="text-sm font-semibold text-haldi underline">
+              Join the waitlist
+            </Link>
+          )}
           <DropProgress variant="dark" className="min-w-[220px] flex-1 lg:max-w-[360px]" />
           <Link to={klubSection(SECTION_IDS.KLUB_VOTE)} className="text-sm text-stone lg:ml-auto">
-            The Drop 002 vote closes Sunday. <span className="font-semibold text-haldi underline">Vote</span>
+            Pick the Drop 002 colour. <span className="font-semibold text-haldi underline">Vote</span>
           </Link>
         </div>
       </div>
@@ -113,7 +121,7 @@ export function ShopPage() {
           {products.isSuccess && visible.length === 0 && (
             <EmptyState
               title="Nothing matches"
-              body={hasActiveFilters(filters) ? 'No items match these filters. Clear one to see more.' : 'Nothing in this category yet. The next drop is being voted on now.'}
+              body={hasActiveFilters(filters) ? 'No items match these filters. Clear one to see more.' : 'Nothing here yet.'}
               action={
                 hasActiveFilters(filters) ? (
                   <Button variant="ink" onClick={clear}>

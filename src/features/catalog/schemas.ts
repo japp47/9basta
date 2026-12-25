@@ -1,9 +1,11 @@
 import { z } from 'zod';
 import { BAG_COLOUR_IDS, CITY_IDS, PATCH_IDS } from '@/constants/catalog';
+import { CHARM_IDS, JAALI_COLOUR_IDS } from '@/constants/jaali';
 import { BADGE_TONES, CARD_GROUNDS, PRODUCT_CATEGORY_IDS, PRODUCT_STATUS, SIZE_IDS } from './constants';
 
 export const ProductVisualSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('bag'), colour: z.enum(BAG_COLOUR_IDS), patch: z.enum(PATCH_IDS), showTag: z.boolean() }),
+  z.object({ kind: z.literal('jaali'), colour: z.enum(JAALI_COLOUR_IDS), charms: z.array(z.enum(CHARM_IDS)) }),
   z.object({ kind: z.literal('pod'), label: z.string(), tone: z.enum(['ink', 'mitti']) }),
   z.object({ kind: z.literal('patch'), city: z.enum(CITY_IDS) }),
   z.object({ kind: z.literal('tags'), cities: z.array(z.enum(CITY_IDS)).min(1) }),

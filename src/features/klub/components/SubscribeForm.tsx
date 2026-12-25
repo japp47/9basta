@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { isAppError, toUserMessage } from '@/api/errors';
 import { Button } from '@/components/ui/Button';
+import { env } from '@/config/env';
+import { PREVIEW_NOT_SAVED } from '@/constants/copy';
 import { useSubscribe } from '../hooks';
 import { SubscribeRequestSchema } from '../schemas';
 
@@ -26,7 +28,7 @@ export function SubscribeForm() {
   if (subscription.isSuccess) {
     return (
       <p role="status" className="rounded-full border-[1.5px] border-haldi px-5 py-3 text-sm text-paper">
-        You're on the list. Drop alerts only, nothing else.
+        {env.isPreview ? PREVIEW_NOT_SAVED : "You're on the list. Drop alerts only, nothing else."}
       </p>
     );
   }

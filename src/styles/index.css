@@ -199,6 +199,9 @@
 @utility bg-grad-neem {
   background: linear-gradient(160deg, #5d8566 0%, var(--color-forest) 100%);
 }
+@utility bg-grad-neel {
+  background: linear-gradient(160deg, #6f7ff0 0%, #2a3bb8 100%);
+}
 /* A school notebook page: blue rules and the red margin. */
 @utility bg-ruled {
   background:

@@ -4,8 +4,6 @@
  */
 export const BRAND_LINE_HI = 'बस्ता, बड़ा हो गया।';
 
-export const ANNOUNCEMENT = "Drop 001 is live: 300 numbered bags, then khatam. Klub gets in 24 hours early.";
-
 /** The running strip above the footer. Each line stands on its own. */
 export const TAGLINES = [
   { id: 'bas', text: 'Bas, ek basta.' },
@@ -16,5 +14,9 @@ export const TAGLINES = [
   { id: 'zip', text: 'Zip toota? Free mein theek.' },
   { id: 'klub', text: 'Designed by the Klub, not a boardroom.' },
 ] as const;
+
+/** Shown on a public build that still runs on the mock API. */
+export const PREVIEW_ANNOUNCEMENT = 'Preview site. Nothing you type here is saved yet.';
+export const PREVIEW_NOT_SAVED = "This is a preview site, so your details weren't saved.";
 
 export const FOOTER_LINE = 'One bag for every scene, designed with the Klub.';

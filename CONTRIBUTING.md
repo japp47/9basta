@@ -20,7 +20,7 @@ in `CITY_IDS`. It joins `CITY_IDS` once it reaches 50 backers.
 ## Add a product
 
 Products come from the API (`GET /products`), validated by `ProductSchema` in `src/features/catalog/schemas.ts`.
-While the backend does not exist, add the product to `SEED_PRODUCTS` in `src/mocks/seed.ts`. A new category,
+While the backend does not exist, add the product to `LAUNCH_SEED` in `src/mocks/seed.ts`. A new category,
 status or badge colour goes in the lookup maps in `src/features/catalog/constants.ts`. Those maps are
 `Record<Union, …>` types, so the compiler shows you anything you missed.
 
@@ -42,7 +42,7 @@ Add the path to `ROUTES` in `src/constants/routes.ts` and a lazy entry in `src/a
 - **Motion.** Keep animation for the 3D bag and small hover and press feedback. Anything that loops must stop for
   `prefers-reduced-motion` and for the footer's "Pause animations" toggle (`data-motion="paused"` on `<html>`).
 - **Tests.** Test what a person sees and does: query by role or label, click with `user-event`, and run against
-  the mock API. `src/test/renderRoute.tsx` renders any route.
+  the mock API. `src/test/renderRoute.tsx` renders any route, and `loadSampleData()` fills the mock API with a busy, live site.
 
 ## Community content
 

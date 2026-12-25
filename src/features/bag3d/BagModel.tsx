@@ -1,17 +1,17 @@
-import { RoundedBox } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { CatmullRomCurve3, ExtrudeGeometry, Shape, Vector3, type Group } from 'three';
+import { ExtrudeGeometry, PlaneGeometry, Shape, TubeGeometry, type Group } from 'three';
 import { BRAND } from '@/constants/colours';
 import { logger } from '@/lib/logger';
 import { BAG_COLOURS, CITIES, type BagColourId, type CityId, type PatchId } from '@/constants/catalog';
-import { BAG, MOTION, TAG } from './constants';
-import { createPocketTexture, createTagTexture, createWeaveTexture, preparePocket, prepareTagFace } from './textures';
+import { BagBody } from './BagBody';
+import { drapeOnFront, frontZ } from './bodyShape';
+import { BAG, MATERIAL, MOTION, TAG } from './constants';
+import { curveThrough } from './curve';
+import { createPocketTexture, createTagTexture, preparePocket, prepareTagFace } from './textures';
 import { Entrance, Pendulum, type Turntable } from './turntable';
+import { useGeometries } from './useGeometries';
 
-const FABRIC_ROUGHNESS = 0.92;
-const WEBBING_ROUGHNESS = 0.75;
-const BUMP_SCALE = 0.35;
 const TAG_BG = BRAND.HALDI;
 const TAG_INK = BRAND.INK;
 
@@ -67,32 +67,43 @@ function useTagTexture(code: string) {
   return texture;
 }
 
-function tube(points: Array<[number, number, number]>): CatmullRomCurve3 {
-  return new CatmullRomCurve3(points.map(([x, y, z]) => new Vector3(x, y, z)));
+const POCKET_FRONT = BAG.POCKET_DEPTH + BAG.POCKET_BEVEL;
+const POCKET_MIDDLE = (BAG.POCKET_TOP + BAG.POCKET_BOTTOM) / 2;
+
+/** A zip line across the front, `lift` off the fabric. */
+function zipAcross(halfLength: number, y: number, lift: number): TubeGeometry {
+  const points = Array.from({ length: 13 }, (_, i) => -halfLength + (i / 12) * halfLength * 2).map((x): [number, number, number] => [x, y, frontZ(x, y) + lift]);
+  return new TubeGeometry(curveThrough(points), 48, 0.015, 8, false);
 }
 
-const FRONT_Z = BAG.DEPTH / 2;
-const MAIN_ZIP = tube([
-  [-0.47, 0.62, FRONT_Z - 0.02],
-  [-0.25, 0.86, FRONT_Z],
-  [0, 0.93, FRONT_Z + 0.005],
-  [0.25, 0.86, FRONT_Z],
-  [0.47, 0.62, FRONT_Z - 0.02],
-]);
-const POCKET_FRONT = FRONT_Z + BAG.POCKET_DEPTH;
-const POCKET_ZIP = tube([
-  [-0.4, BAG.POCKET_Y + BAG.POCKET_HEIGHT / 2 - 0.08, POCKET_FRONT - 0.005],
-  [0.4, BAG.POCKET_Y + BAG.POCKET_HEIGHT / 2 - 0.08, POCKET_FRONT - 0.005],
-]);
-const strapCurve = (side: 1 | -1) =>
-  tube([
-    [side * 0.42, 1.0, -FRONT_Z + 0.02],
-    [side * 0.55, 0.45, -FRONT_Z - 0.2],
-    [side * 0.56, -0.3, -FRONT_Z - 0.18],
-    [side * 0.5, -0.92, -FRONT_Z + 0.02],
-  ]);
-const LEFT_STRAP = strapCurve(-1);
-const RIGHT_STRAP = strapCurve(1);
+function createPocket(): ExtrudeGeometry {
+  const w = BAG.POCKET_WIDTH / 2;
+  const { POCKET_TOP: top, POCKET_BOTTOM: bottom } = BAG;
+  const r = 0.15;
+  const outline = new Shape();
+  outline.moveTo(-w + r, bottom);
+  outline.lineTo(w - r, bottom);
+  outline.quadraticCurveTo(w, bottom, w, bottom + r);
+  outline.lineTo(w, top - r);
+  outline.quadraticCurveTo(w, top, w - r, top);
+  outline.lineTo(-w + r, top);
+  outline.quadraticCurveTo(-w, top, -w, top - r);
+  outline.lineTo(-w, bottom + r);
+  outline.quadraticCurveTo(-w, bottom, -w + r, bottom);
+  // Even points along the edge, so the long sides can bend with the bag.
+  const shape = new Shape(outline.getSpacedPoints(120).slice(0, -1));
+  return drapeOnFront(new ExtrudeGeometry(shape, { depth: BAG.POCKET_DEPTH, bevelEnabled: true, bevelThickness: BAG.POCKET_BEVEL, bevelSize: BAG.POCKET_BEVEL, bevelSegments: 5 }));
+}
+
+function createParts() {
+  const face = BAG.POCKET_WIDTH * 0.92;
+  return {
+    pocket: createPocket(),
+    pocketFace: drapeOnFront(new PlaneGeometry(face, face, 20, 20).translate(0, POCKET_MIDDLE - 0.02, 0), POCKET_FRONT + 0.004),
+    pocketZip: zipAcross(0.4, BAG.POCKET_TOP - 0.09, POCKET_FRONT + 0.004),
+    topZip: zipAcross(0.48, 0.42, 0.004),
+  };
+}
 
 function useTagGeometry(): ExtrudeGeometry {
   const geometry = useMemo(() => {
@@ -141,7 +152,7 @@ function HangingTag({ city, strap, turntable, pendulum, ambient }: HangingTagPro
       <group ref={swing}>
         <mesh position={[0, -TAG.STRING / 2, 0]}>
           <cylinderGeometry args={[0.008, 0.008, TAG.STRING, 6]} />
-          <meshStandardMaterial color={strap} roughness={WEBBING_ROUGHNESS} />
+          <meshStandardMaterial color={strap} {...MATERIAL.WEBBING} />
         </mesh>
         <group position={[0, -TAG.STRING, 0]}>
           <mesh geometry={geometry}>
@@ -161,8 +172,7 @@ function HangingTag({ city, strap, turntable, pendulum, ambient }: HangingTagPro
 export function BagModel({ colour, patch, name, showTag, turntable, animateEntrance, ambient }: BagModelProps) {
   const palette = BAG_COLOURS[colour].palette;
   const pocket = usePocketTexture(colour, patch, name);
-  const [weave] = useState(createWeaveTexture);
-  useEffect(() => () => weave.dispose(), [weave]);
+  const parts = useGeometries(createParts);
 
   const root = useRef<Group>(null);
   const [entrance] = useState(() => new Entrance(animateEntrance));
@@ -178,59 +188,20 @@ export function BagModel({ colour, patch, name, showTag, turntable, animateEntra
   });
 
   const city = patch !== 'none' && patch !== 'plain' ? patch : null;
-  const fabric = { roughness: FABRIC_ROUGHNESS, bumpMap: weave, bumpScale: BUMP_SCALE } as const;
 
   return (
     <group ref={root} position={[0, animateEntrance ? MOTION.ENTRANCE_DROP : 0, 0]}>
-      <RoundedBox args={[BAG.WIDTH, BAG.HEIGHT, BAG.DEPTH]} radius={BAG.RADIUS} smoothness={6}>
-        <meshStandardMaterial color={palette.body} {...fabric} />
-      </RoundedBox>
-
-      <RoundedBox args={[BAG.WIDTH + 0.02, BAG.BASE_HEIGHT, BAG.DEPTH + 0.02]} radius={0.1} smoothness={4} position={[0, -BAG.HEIGHT / 2 + BAG.BASE_HEIGHT / 2, 0]}>
-        <meshStandardMaterial color={palette.strap} roughness={WEBBING_ROUGHNESS} />
-      </RoundedBox>
-
-      <RoundedBox
-        args={[BAG.POCKET_WIDTH, BAG.POCKET_HEIGHT, BAG.POCKET_DEPTH]}
-        radius={0.07}
-        smoothness={4}
-        position={[0, BAG.POCKET_Y, FRONT_Z + BAG.POCKET_DEPTH / 2 - 0.02]}
-      >
-        <meshStandardMaterial color={palette.shade} {...fabric} />
-      </RoundedBox>
-      <mesh position={[0, BAG.POCKET_Y - 0.03, POCKET_FRONT - 0.019]}>
-        <planeGeometry args={[BAG.POCKET_WIDTH * 0.92, BAG.POCKET_WIDTH * 0.92]} />
-        <meshStandardMaterial map={pocket} transparent roughness={0.8} polygonOffset polygonOffsetFactor={-2} />
+      <BagBody palette={palette} />
+      <mesh geometry={parts.pocket}>
+        <meshStandardMaterial color={palette.shade} {...MATERIAL.MOULDED} />
       </mesh>
-
-      <mesh>
-        <tubeGeometry args={[MAIN_ZIP, 48, 0.02, 6, false]} />
-        <meshStandardMaterial color={palette.teeth} roughness={0.6} />
+      <mesh geometry={parts.pocketFace}>
+        <meshStandardMaterial map={pocket} transparent roughness={0.8} />
       </mesh>
-      <mesh>
-        <tubeGeometry args={[POCKET_ZIP, 8, 0.016, 6, false]} />
-        <meshStandardMaterial color={palette.teeth} roughness={0.6} />
-      </mesh>
-      <RoundedBox args={[0.07, 0.17, 0.025]} radius={0.012} position={[0.36, 0.66, FRONT_Z + 0.03]} rotation={[0, 0, 0.5]}>
-        <meshStandardMaterial color={palette.metal} metalness={0.7} roughness={0.35} />
-      </RoundedBox>
-
-      <mesh position={[0, BAG.HEIGHT / 2 - 0.02, 0]}>
-        <torusGeometry args={[0.2, 0.035, 10, 32, Math.PI]} />
-        <meshStandardMaterial color={palette.strap} roughness={WEBBING_ROUGHNESS} />
-      </mesh>
-
-      {[LEFT_STRAP, RIGHT_STRAP].map((curve, index) => (
-        <mesh key={index === 0 ? 'left' : 'right'}>
-          <tubeGeometry args={[curve, 40, 0.06, 10, false]} />
-          <meshStandardMaterial color={palette.strap} roughness={WEBBING_ROUGHNESS} />
+      {[parts.pocketZip, parts.topZip].map((geometry) => (
+        <mesh key={geometry.uuid} geometry={geometry}>
+          <meshStandardMaterial color={palette.teeth} roughness={0.5} metalness={0.25} />
         </mesh>
-      ))}
-
-      {[-1, 1].map((side) => (
-        <RoundedBox key={side} args={[0.06, 0.12, 0.22]} radius={0.02} position={[side * (BAG.WIDTH / 2 + 0.01), 0.15, 0]}>
-          <meshStandardMaterial color={palette.strap} roughness={WEBBING_ROUGHNESS} />
-        </RoundedBox>
       ))}
 
       {showTag && city && <HangingTag city={city} strap={palette.strap} turntable={turntable} pendulum={pendulum} ambient={ambient} />}

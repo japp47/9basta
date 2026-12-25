@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 import { toast } from 'sonner';
 import { Gathri } from '@/components/brand/Gathri';
 import { BRAND } from '@/constants/colours';
-import { klubSection, productPath, SECTION_IDS } from '@/constants/routes';
+import { klubSection, productPath, SECTION_IDS, WAITLIST_PATH } from '@/constants/routes';
 import { useCart } from '@/features/cart/store';
 import { cn } from '@/lib/cn';
 import { formatInr } from '@/lib/format';
@@ -88,10 +88,17 @@ function CardAction({ product, href, onAction }: { product: Product; href: strin
       </Link>
     );
   }
-  if (href && product.status === 'available') {
+  if (href && product.status !== 'soldOut') {
     return (
       <Link to={href} className={ACTION_CLASS}>
-        Make it yours
+        {product.status === 'waitlist' ? STATUS_ACTION.waitlist : 'Make it yours'}
+      </Link>
+    );
+  }
+  if (product.status === 'waitlist' || product.status === 'upcoming') {
+    return (
+      <Link to={WAITLIST_PATH} className={ACTION_CLASS}>
+        {STATUS_ACTION[product.status]}
       </Link>
     );
   }

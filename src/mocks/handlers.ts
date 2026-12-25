@@ -4,6 +4,7 @@ import { HTTP_STATUS } from '@/constants/http';
 import { ENDPOINTS } from '@/api/endpoints';
 import { BUILD_SORTS, ShareBuildRequestSchema, type CommunityBuild } from '@/features/community/schemas';
 import { JoinRequestSchema, SubscribeRequestSchema, type Chapters, type Meetup, type Vote } from '@/features/klub/schemas';
+import { WaitlistRequestSchema } from '@/features/waitlist/schemas';
 import { addMember, createDb, type MockDb } from './db';
 
 const MOCK_LATENCY_MS = 450;
@@ -51,6 +52,14 @@ export function createHandlers(db: MockDb = createDb()) {
     http.get(url(ENDPOINTS.CURRENT_DROP), async () => {
       await latency();
       return HttpResponse.json(db.drop);
+    }),
+
+    http.post(url(ENDPOINTS.DROP_WAITLIST), async ({ request }) => {
+      await latency();
+      const parsed = WaitlistRequestSchema.safeParse(await request.json());
+      if (!parsed.success) return HttpResponse.json({ fieldErrors: fieldErrors(parsed.error.issues) }, { status: HTTP_STATUS.UNPROCESSABLE });
+      db.waitlist.set(parsed.data.contact.toLowerCase(), parsed.data);
+      return HttpResponse.json({ ok: true });
     }),
 
     http.get(url(ENDPOINTS.KLUB_STATS), async () => {

@@ -1,4 +1,5 @@
 import { cn } from '@/lib/cn';
+import { moveRadio } from '@/lib/moveRadio';
 
 interface SwatchProps {
   colour: string;
@@ -20,6 +21,7 @@ export function Swatch({ colour, label, isSelected, onSelect, size = 'md', showL
       aria-checked={isSelected}
       aria-label={showLabel ? undefined : label}
       onClick={onSelect}
+      onKeyDown={moveRadio}
       className="group flex flex-col items-center gap-1.5 text-xs"
     >
       <span

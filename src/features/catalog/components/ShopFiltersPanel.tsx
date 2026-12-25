@@ -11,7 +11,8 @@ interface ShopFiltersPanelProps {
 }
 
 const GROUP = 'flex flex-col gap-3 border-b border-line py-5';
-const GROUP_TITLE = 'text-sm font-semibold';
+/** Floated, so the browser lays the legend out inside the group instead of on its top border. */
+const GROUP_TITLE = 'float-left text-sm font-semibold';
 
 export function ShopFiltersPanel({ filters, onChange, onClear }: ShopFiltersPanelProps) {
   const toggleCity = (city: (typeof CITY_IDS)[number]) =>
@@ -27,7 +28,7 @@ export function ShopFiltersPanel({ filters, onChange, onClear }: ShopFiltersPane
       </div>
 
       <fieldset className={GROUP}>
-        <legend className={cn(GROUP_TITLE, 'mb-3')}>Colour</legend>
+        <legend className={GROUP_TITLE}>Colour</legend>
         <div role="radiogroup" aria-label="Colour" className="flex flex-wrap gap-2.5">
           {BAG_COLOUR_IDS.map((id) => (
             <Swatch key={id} size="sm" colour={BAG_COLOURS[id].swatch} label={BAG_COLOURS[id].label} isSelected={filters.colour === id} onSelect={() => onChange({ ...filters, colour: filters.colour === id ? null : id })} />
@@ -36,7 +37,7 @@ export function ShopFiltersPanel({ filters, onChange, onClear }: ShopFiltersPane
       </fieldset>
 
       <fieldset className={GROUP}>
-        <legend className={cn(GROUP_TITLE, 'mb-3')}>Size</legend>
+        <legend className={GROUP_TITLE}>Size</legend>
         <div role="radiogroup" aria-label="Size" className="flex gap-2">
           {SIZE_IDS.map((size) => (
             <button
@@ -54,7 +55,7 @@ export function ShopFiltersPanel({ filters, onChange, onClear }: ShopFiltersPane
       </fieldset>
 
       <fieldset className={GROUP}>
-        <legend className={cn(GROUP_TITLE, 'mb-3')}>City edition</legend>
+        <legend className={GROUP_TITLE}>City edition</legend>
         {CITY_IDS.map((id) => (
           <label key={id} className="flex cursor-pointer items-center gap-2.5 text-sm">
             <input type="checkbox" checked={filters.cities.includes(id)} onChange={() => toggleCity(id)} className="size-[18px] accent-ink" />
@@ -67,7 +68,7 @@ export function ShopFiltersPanel({ filters, onChange, onClear }: ShopFiltersPane
       </fieldset>
 
       <fieldset className={cn(GROUP, 'border-b-0')}>
-        <legend className={cn(GROUP_TITLE, 'mb-3')}>Availability</legend>
+        <legend className={GROUP_TITLE}>Availability</legend>
         <label className="flex cursor-pointer items-center justify-between text-sm">
           Hide sold out
           <input type="checkbox" role="switch" checked={filters.hideSoldOut} onChange={() => onChange({ ...filters, hideSoldOut: !filters.hideSoldOut })} className="peer sr-only" />
