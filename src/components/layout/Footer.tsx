@@ -1,0 +1,65 @@
+import { Link } from 'react-router';
+import { Gathri } from '@/components/brand/Gathri';
+import { Wordmark } from '@/components/brand/Wordmark';
+import { BRAND } from '@/constants/colours';
+import { BRAND_LINE_HI, FOOTER_LINE } from '@/constants/copy';
+import { TaglineStrip } from '@/components/brand/TaglineStrip';
+import { useGathriChat } from '@/features/gathri-chat/store';
+import { SubscribeForm } from '@/features/klub/components/SubscribeForm';
+import { useMotionStore } from '@/hooks/useMotionPreference';
+import { FOOTER_COLUMNS } from './navigation';
+
+const COPYRIGHT_YEAR = 2026;
+
+export function Footer() {
+  const openChat = useGathriChat((state) => state.open);
+  const { isPaused, toggle } = useMotionStore();
+
+  return (
+    <footer className="bg-ink text-chalk">
+      <TaglineStrip tone="haldi" />
+      <div className="wrap flex flex-col gap-11 pt-14 pb-7">
+        <div className="flex flex-col gap-12 lg:flex-row">
+          <div className="flex w-full max-w-[380px] flex-col gap-4">
+            <div className="flex items-center gap-3.5">
+              <Gathri size={52} color={BRAND.HALDI} bg={BRAND.INK} blink />
+              <Wordmark size={36} color={BRAND.CHALK} bg={BRAND.INK} label="9Basta" />
+            </div>
+            <p className="text-[15px] leading-relaxed text-stone">{FOOTER_LINE}</p>
+            <SubscribeForm />
+          </div>
+          <div className="grid flex-1 grid-cols-2 gap-8 md:grid-cols-3">
+            {FOOTER_COLUMNS.map((column) => (
+              <div key={column.title} className="flex flex-col gap-2.5">
+                <Link to={column.to} className="mb-1 text-sm font-semibold text-haldi no-underline hover:underline">
+                  {column.title}
+                </Link>
+                {column.links.map((link) => (
+                  <Link key={link.label} to={link.to} className="text-sm text-line no-underline hover:text-paper hover:underline">
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            ))}
+            <div className="flex flex-col items-start gap-2.5">
+              <span className="mb-1 text-sm font-semibold text-haldi">Help</span>
+              <button type="button" onClick={openChat} className="text-left text-sm text-line hover:text-paper hover:underline">
+                Ask Gathri about sizes, fit and repairs
+              </button>
+              <span className="text-sm text-stone">Free repairs on zips, buckles and straps.</span>
+              <button type="button" onClick={toggle} aria-pressed={isPaused} className="text-left text-sm text-line hover:text-paper hover:underline">
+                {isPaused ? 'Play animations' : 'Pause animations'}
+              </button>
+            </div>
+          </div>
+        </div>
+        <div className="flex flex-col gap-3 border-t border-ink-line pt-5 sm:flex-row sm:items-end sm:justify-between">
+          <span className="font-dev text-[clamp(1.75rem,1.2rem+2vw,3rem)] leading-tight text-haldi" lang="hi">
+            {BRAND_LINE_HI}
+          </span>
+          <span className="text-xs text-stone">© {COPYRIGHT_YEAR} 9Basta. Bas, ek basta.</span>
+        </div>
+      </div>
+    </footer>
+  );
+}

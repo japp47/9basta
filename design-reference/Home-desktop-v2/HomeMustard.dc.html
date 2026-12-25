@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>9Basta — Home (mustard gradient)</title>
+<script>/* 9basta: phones open the mobile view */(function(){var v=null;try{var q=location.search;if(q.indexOf('view=desktop')>-1)sessionStorage.setItem('9b-view','desktop');if(q.indexOf('view=mobile')>-1)sessionStorage.setItem('9b-view','mobile');v=sessionStorage.getItem('9b-view')}catch(e){}var phone=(screen.width<=820)||(window.matchMedia&&matchMedia('(max-width: 820px)').matches);if(v==='desktop')return;if(v==='mobile'||phone){location.replace('../mobile/Home.dc.html')}})();</script>
+<script>window.NB_INTRO = { once: true };</script>
+<script src="../9basta_intro.js"></script>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Tiro+Devanagari+Hindi&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.sun-card{background:radial-gradient(420px 360px at 70% 22%, rgba(255,233,170,.7) 0%, rgba(255,233,170,0) 65%), linear-gradient(158deg,#F5C651 0%,#E3A21A 50%,#C98A10 100%)}
+.sun-tile{background:linear-gradient(160deg,#F3C04A 0%,#E3A21A 55%,#D3940F 100%)}
+.glow{position:absolute;border-radius:50%;pointer-events:none}
+.wrap{max-width:1344px;margin:0 auto;padding:0 48px;box-sizing:border-box}
+.mono{font-family:'IBM Plex Mono',monospace}
+.teko{font-family:'Teko',sans-serif;font-weight:600}
+.dev{font-family:'Tiro Devanagari Hindi',serif}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;letter-spacing:.06em;text-decoration:none;transition:transform .2s ease, box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 #1C1714}
+.btn-terra{background:#B4532A;color:#FFFFFF}
+.btn-ink{background:#1C1714;color:#FFFFFF}
+.btn-line{border:1.5px solid #1C1714;color:#1C1714}
+@keyframes fill-bar{from{width:0}}
+.bar-fill{animation:fill-bar 1.6s cubic-bezier(.2,.8,.2,1) both .3s}
+@keyframes swing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(5deg)}}
+.swing{animation:swing 3s ease-in-out infinite;transform-origin:50% 0}
+.swing-2{animation:swing 3.6s ease-in-out infinite reverse;transform-origin:50% 0}
+.tile{border-radius:18px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:24px;text-decoration:none;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.tile:hover{transform:translateY(-6px) rotate(-0.6deg)}
+.tile .arrow{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .3s}
+.tile:hover .arrow{transform:rotate(-45deg)}
+.card{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:#1C1714}
+.card .img{height:340px;border-radius:16px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(199,136,13,.12);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;transition:background .3s}
+.card:hover .img{background:#FFFFFF}
+.card .quick{position:absolute;left:16px;right:16px;bottom:16px;height:44px;border-radius:999px;background:#1C1714;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;opacity:0;transform:translateY(10px);transition:all .25s}
+.card:hover .quick{opacity:1;transform:none}
+.chip{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px 0 6px;border-radius:999px;border:1.5px solid #D9D3C7;background:#FFFFFF;cursor:pointer;font-size:14px;transition:border-color .15s}
+.chip:hover{border-color:#1C1714}
+.kcard{transition:transform .5s cubic-bezier(.2,.8,.2,1);transform:perspective(900px) rotateY(-12deg) rotateX(4deg) rotate(-3deg)}
+.kcard:hover{transform:perspective(900px) rotateY(0) rotateX(0) rotate(0)}
+.story{border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:#1C1714;background:#FFFFFF;border:1px solid #E7E2D8;transition:transform .3s}
+.story:hover{transform:translateY(-4px)}
+@keyframes say-in{0%{opacity:0;transform:translateY(8px) scale(.96)}100%{opacity:1;transform:none}}
+.say{animation:say-in .5s cubic-bezier(.2,.8,.2,1) both 1.2s}
+.gbtn{transition:transform .2s}
+.gbtn:hover{transform:translateY(-3px) rotate(-6deg)}
+@keyframes drawer-in{from{transform:translateX(100%)}to{transform:none}}
+.drawer{animation:drawer-in .35s cubic-bezier(.2,.8,.2,1) both}
+@supports (animation-timeline: view()){
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 25%}
+}
+</style>
+</helmet>
+<div style="width: 100%; min-width: 1280px; position: relative; isolation: isolate; background: linear-gradient(180deg, #FFFFFF 0px, #FFFFFF 40px, #FFFFFF 80px, #FFFFFF 120px, #FFFFFF 160px, #FFFFFE 200px, #FFFFFE 240px, #FFFEFD 280px, #FFFEFC 320px, #FFFEFB 360px, #FFFEFA 400px, #FFFDF9 440px, #FFFDF8 480px, #FFFDF7 520px, #FFFCF6 560px, #FFFCF5 600px, #FFFCF4 640px, #FFFBF3 680px, #FFFBF2 720px, #FFFBF1 760px, #FFFAF1 800px, #FFFAF0 840px, #FFFAEF 880px, #FFF9EE 920px, #FFF9ED 960px, #FFF9EC 1000px, #FFF8EB 1040px, #FFF8E9 1080px, #FFF7E8 1120px, #FFF7E7 1160px, #FFF6E5 1200px, #FFF6E4 1240px, #FFF6E2 1280px, #FFF5E0 1320px, #FFF5DF 1360px, #FFF4DD 1400px, #FFF3DB 1440px, #FFF3DA 1480px, #FFF2D9 1520px, #FFF2D7 1560px, #FFF1D6 1600px, #FFF1D5 1640px, #FFF0D3 1680px, #FFF0D2 1720px, #FEEFD1 1760px, #FEEFD0 1800px, #FEEECF 1840px, #FEEECD 1880px, #FEEDCC 1920px, #FEEDCA 1960px, #FDECC9 2000px, #FDEBC7 2040px, #FDEBC5 2080px, #FDEAC3 2120px, #FDE9C2 2160px, #FCE9BF 2200px, #FCE8BD 2240px, #FCE7BB 2280px, #FBE6B9 2320px, #FBE5B6 2360px, #FBE5B3 2400px, #FBE4B0 2440px, #FAE3AD 2480px, #FAE1AA 2520px, #F9E0A7 2560px, #F9DFA3 2600px, #F9DE9F 2640px, #F8DC9B 2680px, #F8DA96 2720px, #F7D890 2760px, #F7D68A 2800px, #F6D382 2840px, #F5D07A 2880px, #F3CB6E 2920px, #F1C35D 2960px, #EEBB4B 3000px, #EBB43C 3040px, #E8AE2F 3080px, #E5A723 3120px, #E3A31B 3160px, #E3A21A 3200px, #E3A11A 3240px, #E3A11A 3280px, #E2A11A 3320px, #E2A01A 3360px, #E2A01A 3400px, #E2A01A 3440px, #E2A01A 3480px, #E2A01A 3520px, #E2A01A 3560px, #E3A31F 3600px, #E6A92D 3640px, #E9B23E 3680px, #EDBB4F 3720px, #F0C666 3760px, #F4D17F 3800px, #F6DA92 3840px, #F8E0A3 3880px, #FAE5B2 3920px, #FBE9C0 3960px, #FCEDCB 4000px, #FDF0D5 4040px, #FEF4DE 4080px, #FEF7E6 4120px, #FFF9ED 4160px, #FFFBF3 4200px, #FFFDF8 4240px, #FFFEFD 4280px, #FFFFFF 4318px, #FFFFFF 100%); color: #1C1714; font-family: 'Instrument Sans', sans-serif">
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none">
+<div class="glow" style="left: 473px; top: 132px; width: 1100px; height: 900px; background: radial-gradient(closest-side, rgba(227,162,26,.30) 0%, rgba(227,162,26,.13) 45%, rgba(227,162,26,0) 100%)"></div>
+<div class="glow" style="left: -220px; top: 1900px; width: 1300px; height: 1100px; background: radial-gradient(closest-side, rgba(227,162,26,.17) 0%, rgba(227,162,26,.06) 55%, rgba(227,162,26,0) 100%)"></div>
+<div class="glow" style="left: 700px; top: 2780px; width: 1000px; height: 760px; background: radial-gradient(closest-side, rgba(255,238,184,.55) 0%, rgba(255,238,184,.2) 50%, rgba(255,238,184,0) 100%)"></div>
+</div>
+
+<dc-import name="Nav" active="home" hint-size="100%,112px"></dc-import>
+
+<section id="s-hero" class="wrap" style="display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; padding-top: 48px; padding-bottom: 56px; align-items: center">
+<div data-nb-reveal style="display: flex; flex-direction: column; gap: 22px">
+<span class="mono" style="font-size: 12px; letter-spacing: 0.1em; color: #B4532A">DROP 001 · CORE 22L · LIVE NOW</span>
+<h1 class="teko" style="margin: 0; font-size: 118px; line-height: 0.82; letter-spacing: -0.01em">THE SCHOOL BAG, GROWN UP.</h1>
+<span class="dev" style="font-size: 30px; color: #B4532A; line-height: 1">बस्ता, बड़ा हो गया।</span>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3C3934; max-width: 470px">One bag for college, office and the trip back home. Made in India in numbered drops of 300. When they're gone, they're gone.</p>
+<div style="display: flex; gap: 12px; margin-top: 4px">
+<a class="btn btn-terra" href="../Product%20%2B%20builder%20%E2%80%94%20Core%2022L-html/Product.dc.html">SHOP DROP 001 →</a>
+<a class="btn btn-line" href="../Product%20%2B%20builder%20%E2%80%94%20Core%2022L-html/Product.dc.html">MAKE IT YOURS</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 470px; margin-top: 10px">
+<div style="display: flex; justify-content: space-between" class="mono"><span style="font-size: 12px">153 SOLD</span><span style="font-size: 12px; font-weight: 500; color: #B4532A">147 OF 300 LEFT</span></div>
+<div style="height: 10px; border-radius: 999px; background: rgba(199,136,13,.16); overflow: hidden"><div class="bar-fill" style="width: 51%; height: 100%; background: #1C1714; border-radius: 999px"></div></div>
+<span class="mono" style="font-size: 11px; color: #5E5A54">No restock. Numbered 001–300. Klub members got it 24 hours early.</span>
+</div>
+</div>
+
+<div data-nb-reveal class="sun-card" style="height: 620px; border-radius: 28px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<span class="teko" style="position: absolute; left: -10px; bottom: -70px; font-size: 380px; line-height: 1; color: #1C1714; opacity: 0.07; white-space: nowrap">बस्ता</span>
+<div style="position: relative; margin-top: 30px"><dc-import name="Bag" size="470" colour="ink" patch="lko" tag="LKO" embroid="Aapka naam" bob="true" hint-size="371px,470px"></dc-import></div>
+<div style="position: absolute; top: 28px; right: 28px; background: #FFFFFF; border-radius: 12px; padding: 12px 16px; transform: rotate(4deg); display: flex; flex-direction: column; gap: 2px; box-shadow: 0 4px 0 #1C1714">
+<span class="mono" style="font-size: 10px; color: #5E5A54">YOUR BASTA</span>
+<span class="teko" style="font-size: 34px; line-height: 0.85">No. 147<span style="color: #B4532A">/300</span></span>
+</div>
+<div style="position: absolute; left: 28px; top: 28px; display: flex; flex-direction: column; gap: 8px">
+<span class="mono" style="background: #1C1714; color: #FFFFFF; font-size: 11px; padding: 6px 10px; border-radius: 999px; letter-spacing: 0.06em">● LUCKNOW PATCH</span>
+<span class="mono" style="background: #FFFFFF; color: #1C1714; font-size: 11px; padding: 6px 10px; border-radius: 999px; letter-spacing: 0.06em">✎ NAME EMBROIDERED</span>
+</div>
+<div style="position: absolute; left: 34px; bottom: -34px; transform: rotate(8deg); cursor: pointer" onClick="{{openChat}}"><dc-import name="Gathri" size="150" mood="wink" color="#1C1714" bg="#D3940F" hint-size="129px,150px"></dc-import></div>
+<div class="say" onClick="{{openChat}}" style="position: absolute; left: 168px; bottom: 96px; background: #FFFFFF; border-radius: 16px 16px 16px 4px; padding: 10px 14px; box-shadow: 0 3px 0 #1C1714; cursor: pointer; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 600">Kaunsa basta lun?</span>
+<span class="mono" style="font-size: 11px; color: #B4532A; letter-spacing: 0.04em">ASK GATHRI →</span>
+</div>
+</div>
+</section>
+
+<section id="s-tiles" class="wrap rv" style="padding-bottom: 72px">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
+<a class="tile" href="../Shop%20%E2%80%94%20category%20%26%20filters-html/Shop.dc.html" style="height: 300px; background: rgba(255,255,255,.78); box-shadow: inset 0 0 0 1px rgba(199,136,13,.16); color: #1C1714">
+<div style="display: flex; justify-content: space-between; align-items: flex-start"><span class="teko" style="font-size: 40px; line-height: 0.85">BAGS</span><span class="arrow" style="background: #1C1714; color: #FFFFFF">→</span></div>
+<div style="position: absolute; right: 18px; bottom: -20px"><dc-import name="Bag" size="210" colour="stone" hint-size="166px,210px"></dc-import></div>
+<span class="mono" style="font-size: 11px; color: #5E5A54; position: relative">3 SHAPES · 18L TO 30L</span>
+</a>
+<a class="tile sun-tile" href="../Product%20%2B%20builder%20%E2%80%94%20Core%2022L-html/Product.dc.html" style="height: 300px; color: #1C1714">
+<div style="display: flex; justify-content: space-between; align-items: flex-start"><span class="teko" style="font-size: 40px; line-height: 0.85">MAKE IT<br>YOURS</span><span class="arrow" style="background: #1C1714; color: #FFFFFF">→</span></div>
+<div style="position: absolute; right: 26px; bottom: 54px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<div style="width: 96px; height: 96px; border-radius: 16px; background: #F7F4EE; display: flex; align-items: center; justify-content: center; transform: rotate(6deg)"><dc-import name="Gathri" size="76" color="#B4532A" bg="#F7F4EE" motif="lko" hint-size="65px,76px"></dc-import></div>
+<span class="mono" style="font-size: 11px; background: #FFFFFF; padding: 4px 10px; border-radius: 6px; border: 1.5px dashed #1C1714">— YOUR NAME —</span>
+</div>
+<span class="mono" style="font-size: 11px; position: relative">PATCH · NAME · TAG</span>
+</a>
+<a class="tile" href="../Shop%20%E2%80%94%20category%20%26%20filters-html/Shop.dc.html" style="height: 300px; background: #1C1714; color: #FFFFFF">
+<div style="display: flex; justify-content: space-between; align-items: flex-start"><span class="teko" style="font-size: 40px; line-height: 0.85">TAGS &amp;<br>ACCESSORIES</span><span class="arrow" style="background: #E3A21A; color: #1C1714">→</span></div>
+<div style="position: absolute; right: 30px; top: 104px; display: flex; gap: 14px">
+<div class="swing"><div style="width: 2px; height: 30px; background: #CFC9BE; margin: 0 auto"></div><div style="width: 58px; height: 92px; background: #E3A21A; color: #1C1714; clip-path: polygon(22% 0,78% 0,100% 16%,100% 100%,0 100%,0 16%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><div style="width: 9px; height: 9px; border-radius: 50%; background: #1C1714"></div><span class="teko" style="font-size: 24px; line-height: 0.9">LKO</span></div></div>
+<div class="swing-2"><div style="width: 2px; height: 48px; background: #CFC9BE; margin: 0 auto"></div><div style="width: 58px; height: 92px; background: #B4532A; color: #FFFFFF; clip-path: polygon(22% 0,78% 0,100% 16%,100% 100%,0 100%,0 16%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><div style="width: 9px; height: 9px; border-radius: 50%; background: #FFFFFF"></div><span class="teko" style="font-size: 24px; line-height: 0.9">BLR</span></div></div>
+</div>
+<span class="mono" style="font-size: 11px; color: #CFC9BE; position: relative">TECH POD · SHIFT POD · PULLS</span>
+</a>
+<a class="tile" href="../Shop%20%E2%80%94%20category%20%26%20filters-html/Shop.dc.html" style="height: 300px; background: #B4532A; color: #FFFFFF">
+<div style="display: flex; justify-content: space-between; align-items: flex-start"><span class="teko" style="font-size: 40px; line-height: 0.85">CITY<br>EDITIONS</span><span class="arrow" style="background: #FFFFFF; color: #1C1714">→</span></div>
+<div style="position: absolute; right: 22px; bottom: -14px"><dc-import name="Gathri" size="170" color="#F7F4EE" bg="#B4532A" motif="jpr" hint-size="146px,170px"></dc-import></div>
+<span class="mono" style="font-size: 11px; position: relative">LKO · JPR · KNP · DEL · BOM · BLR</span>
+</a>
+</div>
+</section>
+
+<section id="s-products" class="wrap rv" style="padding-bottom: 88px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span class="mono" style="font-size: 12px; letter-spacing: 0.08em; color: #B4532A">DROP 001 · 147 LEFT</span>
+<h2 class="teko" style="margin: 0; font-size: 64px; line-height: 0.85">THE CORE, IN THREE MOODS.</h2>
+</div>
+<a href="../Shop%20%E2%80%94%20category%20%26%20filters-html/Shop.dc.html" class="mono" style="font-size: 13px; color: #1C1714; letter-spacing: 0.06em; border-bottom: 1.5px solid #1C1714; padding-bottom: 4px; text-decoration: none">VIEW ALL →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
+<sc-for list="{{products}}" as="p" hint-placeholder-count="4">
+<a class="card" href="../Product%20%2B%20builder%20%E2%80%94%20Core%2022L-html/Product.dc.html">
+<div class="img">
+<span class="mono" style="position: absolute; top: 14px; left: 14px; font-size: 10px; letter-spacing: 0.06em; background: {{p.badgeBg}}; color: {{p.badgeFg}}; padding: 5px 9px; border-radius: 999px">{{p.badge}}</span>
+<dc-import name="Bag" size="{{p.size}}" colour="{{p.colour}}" patch="{{p.patch}}" hint-size="190px,240px"></dc-import>
+<span class="quick">QUICK ADD +</span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<span style="font-size: 17px; font-weight: 600">{{p.name}}</span>
+<span class="mono" style="font-size: 15px; font-weight: 500">{{p.price}}</span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-size: 14px; color: #5E5A54">{{p.sub}}</span>
+<div style="display: flex; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 50%; background: #24201C"></span><span style="width: 14px; height: 14px; border-radius: 50%; background: #D5CFC4"></span><span style="width: 14px; height: 14px; border-radius: 50%; background: #3B5A41"></span></div>
+</div>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section id="s-make" style="padding: 72px 0">
+<div class="wrap rv" style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center">
+<div style="height: 560px; border-radius: 28px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden">
+<div style="position: absolute; inset: 0; background-image: radial-gradient(#E7E2D8 1.5px, transparent 1.5px); background-size: 22px 22px"></div>
+<div style="position: relative"><dc-import name="Bag" size="460" colour="{{colour}}" patch="{{patch}}" tag="{{tagCode}}" embroid="{{name}}" hint-size="363px,460px"></dc-import></div>
+<span class="mono" style="position: absolute; left: 22px; bottom: 20px; font-size: 11px; color: #5E5A54">LIVE PREVIEW · TRY IT</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="mono" style="font-size: 12px; letter-spacing: 0.08em; color: #B4532A">MAKE IT YOURS</span>
+<h2 class="teko" style="margin: 0; font-size: 72px; line-height: 0.82">YOUR CITY. YOUR NAME. YOUR BASTA.</h2>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; background: #FFFFFF; border: 1.5px dashed #1C1714; border-radius: 16px; padding: 14px 16px">
+<div style="display: flex; align-items: center; gap: 10px">
+<dc-import name="Gathri" size="34" mood="{{pickMood}}" color="#1C1714" bg="#FFFFFF" hint-size="29px,34px"></dc-import>
+<span style="font-size: 15px; font-weight: 600">Not sure? Tell Gathri your week.</span>
+</div>
+<div style="display: flex; gap: 8px">
+<input value="{{week}}" onChange="{{onWeek}}" placeholder="College, gym, trips home to Kanpur…" style="flex: 1; height: 46px; border-radius: 999px; border: 1.5px solid #D9D3C7; padding: 0 16px; font-family: 'Instrument Sans', sans-serif; font-size: 15px; outline: none">
+<span class="btn btn-ink" onClick="{{pickForMe}}" style="height: 46px; cursor: pointer">PICK FOR ME</span>
+</div>
+<sc-if value="{{picked}}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 14px; line-height: 1.5; color: #3C3934"><strong style="color: #1C1714">Gathri picked:</strong> Neem, because it hides daily dust · Kanpur patch, for home · add a Shift Pod for gym kit. Change anything below.</span>
+</sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="mono" style="font-size: 11px; letter-spacing: 0.08em">01 · COLOUR</span>
+<div style="display: flex; gap: 10px">
+<sc-for list="{{colours}}" as="c" hint-placeholder-count="4">
+<span onClick="{{c.pick}}" title="{{c.label}}" style="width: 44px; height: 44px; border-radius: 50%; background: {{c.hex}}; cursor: pointer; box-shadow: {{c.ring}}"></span>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="mono" style="font-size: 11px; letter-spacing: 0.08em">02 · CITY PATCH <span style="color: #5E5A54">+₹299</span></span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{patches}}" as="c" hint-placeholder-count="6">
+<span class="chip" onClick="{{c.pick}}" style="border-color: {{c.border}}; background: {{c.bg}}"><span style="width: 32px; height: 32px; border-radius: 50%; background: {{c.pbg}}; display: flex; align-items: center; justify-content: center"><dc-import name="Gathri" size="22" color="{{c.pfg}}" bg="{{c.pbg}}" motif="{{c.motif}}" hint-size="19px,22px"></dc-import></span>{{c.label}}</span>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="mono" style="font-size: 11px; letter-spacing: 0.08em">03 · NAME, EMBROIDERED <span style="color: #5E5A54">+₹199</span></span>
+<input value="{{name}}" onChange="{{onName}}" maxlength="14" placeholder="Type your name" style="height: 52px; border-radius: 12px; border: 1.5px solid #1C1714; padding: 0 18px; font-family: 'IBM Plex Mono', monospace; font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase; background: #FFFFFF; outline: none; max-width: 420px">
+</div>
+<div style="display: flex; align-items: center; gap: 20px">
+<a class="btn btn-ink" href="../Product%20%2B%20builder%20%E2%80%94%20Core%2022L-html/Product.dc.html">CONTINUE IN THE BUILDER →</a>
+<span class="mono" style="font-size: 14px">{{total}}</span>
+</div>
+</div>
+</div>
+</section>
+
+<section id="s-klub" style="overflow: hidden">
+<div class="wrap rv" style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; padding-top: 80px; padding-bottom: 80px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<span class="mono" style="font-size: 12px; letter-spacing: 0.08em">THE KLUB · <span class="dev" style="font-size: 15px; letter-spacing: 0">क्लब</span> · FREE TO JOIN</span>
+<h2 class="teko" style="margin: 0; font-size: 84px; line-height: 0.82">YOUR NAME ON YOUR BASTA. YOUR NUMBER IN THE KLUB.</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; max-width: 600px">
+<div style="display: flex; gap: 12px"><span class="teko" style="font-size: 30px; line-height: 0.9">24H</span><span style="font-size: 15px; line-height: 1.4">Early access to every drop, before it goes public.</span></div>
+<div style="display: flex; gap: 12px"><span class="teko" style="font-size: 30px; line-height: 0.9">VOTE</span><span style="font-size: 15px; line-height: 1.4">Pick the next colour, city and bag we make.</span></div>
+<div style="display: flex; gap: 12px"><span class="teko" style="font-size: 30px; line-height: 0.9">MEET</span><span style="font-size: 15px; line-height: 1.4">City chapters, meetups and the tags you can only earn there.</span></div>
+<div style="display: flex; gap: 12px"><span class="teko" style="font-size: 30px; line-height: 0.9">#0001</span><span style="font-size: 15px; line-height: 1.4">First 2,000 members get a founding badge, forever.</span></div>
+</div>
+<div style="display: flex; align-items: center; gap: 20px">
+<a class="btn btn-ink" href="../Klub%20%E2%80%94%20join%2C%20vote%2C%20chapters-html/Klub.dc.html">JOIN FREE · GET YOUR NUMBER →</a>
+<span class="mono" style="font-size: 12px">1,284 MEMBERS · 6 CHAPTERS</span>
+</div>
+</div>
+<div style="position: relative; height: 420px; display: flex; align-items: center; justify-content: center">
+<div style="position: absolute; top: -80px; right: 10px; display: flex; gap: 16px">
+<div class="swing"><div style="width: 2px; height: 90px; background: #1C1714; margin: 0 auto"></div><div style="width: 70px; height: 112px; background: #1C1714; color: #FFFFFF; clip-path: polygon(22% 0,78% 0,100% 16%,100% 100%,0 100%,0 16%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><div style="width: 10px; height: 10px; border-radius: 50%; background: #E3A21A"></div><dc-import name="Gathri" size="34" color="#FFFFFF" bg="#1C1714" motif="lko" hint-size="29px,34px"></dc-import><span class="teko" style="font-size: 24px; line-height: 0.85">LKO</span></div></div>
+<div class="swing-2"><div style="width: 2px; height: 60px; background: #1C1714; margin: 0 auto"></div><div style="width: 70px; height: 112px; background: #B4532A; color: #FFFFFF; clip-path: polygon(22% 0,78% 0,100% 16%,100% 100%,0 100%,0 16%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><div style="width: 10px; height: 10px; border-radius: 50%; background: #E3A21A"></div><dc-import name="Gathri" size="34" color="#FFFFFF" bg="#B4532A" motif="blr" hint-size="29px,34px"></dc-import><span class="teko" style="font-size: 24px; line-height: 0.85">BLR</span></div></div>
+</div>
+<div class="kcard" style="width: 440px; height: 277px; background: #FFFFFF; border-radius: 16px; padding: 12px; box-sizing: border-box; position: relative; overflow: hidden; box-shadow: 0 10px 0 #1C1714">
+<div style="position: absolute; right: -24px; bottom: -54px; transform: rotate(-10deg)"><dc-import name="Gathri" size="210" mood="wink" color="#E3A21A" bg="#FFFFFF" hint-size="180px,210px"></dc-import></div>
+<div style="height: 100%; border: 1.5px dashed #1C1714; border-radius: 10px; box-sizing: border-box; padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; position: relative">
+<div style="display: flex; align-items: center; gap: 10px"><dc-import name="Wordmark" size="22" color="#1C1714" bg="#FFFFFF" hint-size="74px,22px"></dc-import><span class="dev" style="font-size: 17px">क्लब</span><span class="mono" style="font-size: 10px; letter-spacing: 0.06em">· KLUB</span></div>
+<span class="teko" style="font-size: 100px; line-height: 0.78; color: #B4532A">#1285</span>
+<div style="display: flex; gap: 28px" class="mono"><div><div style="font-size: 9px; opacity: 0.7">MEMBER</div><span style="font-size: 12px">THIS COULD BE YOU</span></div><div><div style="font-size: 9px; opacity: 0.7">CHAPTER</div><span style="font-size: 12px">YOUR CITY</span></div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="s-stories" class="wrap rv" style="padding-top: 80px; padding-bottom: 88px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span class="mono" style="font-size: 12px; letter-spacing: 0.08em; color: #B4532A">FROM THE GULLY</span>
+<h2 class="teko" style="margin: 0; font-size: 64px; line-height: 0.85">STORIES, NOT ADS.</h2>
+</div>
+<a href="HomeMustard.dc.html" class="mono" style="font-size: 13px; color: #1C1714; letter-spacing: 0.06em; border-bottom: 1.5px solid #1C1714; padding-bottom: 4px; text-decoration: none">ALL STORIES →</a>
+</div>
+<div style="display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 20px">
+<a class="story" href="HomeMustard.dc.html">
+<div style="height: 240px; background: #1C1714; position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 22px; box-sizing: border-box">
+<div style="position: absolute; inset: 0; background-image: repeating-linear-gradient(90deg, #24201C 0 24px, #1C1714 24px 48px)"></div>
+<span class="teko" style="position: relative; color: #E3A21A; font-size: 46px; line-height: 0.85">WHO MAKES<br>YOUR BAG</span>
+<div style="position: absolute; right: 24px; bottom: -20px"><dc-import name="Gathri" size="150" color="#E3A21A" bg="#1C1714" motif="knp" hint-size="129px,150px"></dc-import></div>
+</div>
+<div style="padding: 18px 20px; display: flex; justify-content: space-between"><span style="font-size: 15px">Inside the Kanpur workshop that stitches Drop 001.</span><span class="mono" style="font-size: 11px; color: #5E5A54">6 MIN</span></div>
+</a>
+<a class="story" href="../Klub%20%E2%80%94%20join%2C%20vote%2C%20chapters-html/Klub.dc.html">
+<div class="sun-tile" style="height: 240px; display: flex; align-items: center; justify-content: center; position: relative">
+<dc-import name="Gathri" size="110" mood="happy" color="#1C1714" bg="#E3A21A" hint-size="94px,110px"></dc-import>
+<dc-import name="Gathri" size="130" mood="wide" color="#B4532A" bg="#E3A21A" hint-size="111px,130px"></dc-import>
+<dc-import name="Gathri" size="110" mood="happy" color="#1C1714" bg="#E3A21A" hint-size="94px,110px"></dc-import>
+</div>
+<div style="padding: 18px 20px; display: flex; justify-content: space-between"><span style="font-size: 15px">Lucknow chapter, meetup #1.</span><span class="mono" style="font-size: 11px; color: #5E5A54">PHOTOS</span></div>
+</a>
+<a class="story" href="HomeMustard.dc.html">
+<div style="height: 240px; background: linear-gradient(180deg,#FFFBF2 0%,#F8E8C6 100%); display: flex; align-items: center; justify-content: center; position: relative">
+<span class="teko" style="font-size: 120px; line-height: 0.8; color: #B4532A">5:00</span>
+<span class="mono" style="position: absolute; bottom: 20px; font-size: 11px; color: #5E5A54">MINUTES · ONE ZIP · ZERO TAILORS</span>
+</div>
+<div style="padding: 18px 20px; display: flex; justify-content: space-between"><span style="font-size: 15px">Fix your own zip. We'll send the part free.</span><span class="mono" style="font-size: 11px; color: #5E5A54">VIDEO</span></div>
+</a>
+</div>
+</section>
+
+<div id="s-footer"></div>
+<dc-import name="Footer" hint-size="100%,380px"></dc-import>
+
+<dc-import name="GathriLauncher" page="home" is-open="{{chat}}" on-open="{{openChat}}" on-close="{{closeChat}}" hint-size="1px,1px"></dc-import>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { colour: 'ink', patch: 'lko', name: '', chat: false, nudge: true, picked: false, week: '' }; }
+  renderVals() {
+    const s = this.state;
+    const colours = [
+      { id: 'ink', hex: '#24201C', label: 'Ink' }, { id: 'stone', hex: '#D5CFC4', label: 'Stone' },
+      { id: 'neem', hex: '#3B5A41', label: 'Neem' }, { id: 'terra', hex: '#B4532A', label: 'Mitti' }
+    ].map((c) => Object.assign({}, c, {
+      ring: s.colour === c.id ? '0 0 0 3px #F7F4EE, 0 0 0 5px #1C1714' : 'inset 0 0 0 1px rgba(0,0,0,.12)',
+      pick: () => this.setState({ colour: c.id })
+    }));
+    const patches = [
+      { id: 'none', label: 'None', motif: 'none', pbg: '#F7F4EE', pfg: '#CFC9BE' },
+      { id: 'lko', label: 'Lucknow', motif: 'lko', pbg: '#F7F4EE', pfg: '#B4532A' },
+      { id: 'jpr', label: 'Jaipur', motif: 'jpr', pbg: '#F3E3DC', pfg: '#C46A5A' },
+      { id: 'knp', label: 'Kanpur', motif: 'knp', pbg: '#E3A21A', pfg: '#1C1714' },
+      { id: 'del', label: 'Delhi', motif: 'del', pbg: '#1C1714', pfg: '#F7F4EE' },
+      { id: 'bom', label: 'Mumbai', motif: 'bom', pbg: '#F7F4EE', pfg: '#1C1714' },
+      { id: 'blr', label: 'Bengaluru', motif: 'blr', pbg: '#2F4A35', pfg: '#F7F4EE' }
+    ].map((c) => Object.assign({}, c, {
+      border: s.patch === c.id ? '#1C1714' : '#D9D3C7',
+      bg: s.patch === c.id ? '#FFFFFF' : '#FFFFFF',
+      pick: () => this.setState({ patch: c.id })
+    }));
+    const codes = { lko: 'LKO', jpr: 'JPR', knp: 'KNP', del: 'DEL', bom: 'BOM', blr: 'BLR' };
+    const total = 3499 + (s.patch !== 'none' ? 299 : 0) + (s.name ? 199 : 0);
+    return {
+      chat: s.chat, nudge: s.nudge && !s.chat, picked: s.picked, week: s.week,
+      pickMood: s.picked ? 'happy' : 'calm',
+      openChat: () => this.setState({ chat: true, nudge: false }),
+      closeChat: () => this.setState({ chat: false }),
+      dismissNudge: () => this.setState({ nudge: false }),
+      onWeek: (e) => this.setState({ week: (e.target.value || '').slice(0, 120) }),
+      pickForMe: () => this.setState({ colour: 'neem', patch: 'knp', picked: true }),
+      colour: s.colour, patch: s.patch, name: s.name, tagCode: codes[s.patch] || '',
+      colours: colours, patches: patches,
+      onName: (e) => this.setState({ name: (e.target.value || '').slice(0, 14) }),
+      total: '₹' + total.toLocaleString('en-IN'),
+      products: [
+        { k: 1, name: 'Core 22L · Ink', sub: 'Laptop up to 16"', price: '₹3,499', colour: 'ink', patch: 'none', size: 250, badge: 'No. 001–300', badgeBg: '#1C1714', badgeFg: '#FFFFFF' },
+        { k: 2, name: 'Core 22L · Stone', sub: 'Laptop up to 16"', price: '₹3,499', colour: 'stone', patch: 'none', size: 250, badge: '41 LEFT', badgeBg: '#B4532A', badgeFg: '#FFFFFF' },
+        { k: 3, name: 'Core 22L · Neem', sub: 'Laptop up to 16"', price: '₹3,499', colour: 'neem', patch: 'blr', size: 250, badge: 'KLUB EARLY', badgeBg: '#E3A21A', badgeFg: '#1C1714' },
+        { k: 4, name: 'Core 22L · Mitti', sub: 'Terracotta, Klub vote winner', price: '₹3,499', colour: 'terra', patch: 'none', size: 250, badge: 'NEW', badgeBg: '#FFFFFF', badgeFg: '#1C1714' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

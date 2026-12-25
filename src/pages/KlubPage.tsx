@@ -1,0 +1,96 @@
+import { Gathri } from '@/components/brand/Gathri';
+import { BRAND } from '@/constants/colours';
+import { FOUNDING_MEMBER_LIMIT } from '@/constants/catalog';
+import { SECTION_IDS } from '@/constants/routes';
+import { BuildGallery } from '@/features/community/components/BuildGallery';
+import { Chapters } from '@/features/klub/components/Chapters';
+import { JoinPanel } from '@/features/klub/components/JoinPanel';
+import { Meetups } from '@/features/klub/components/Meetups';
+import { VotePanel } from '@/features/klub/components/VotePanel';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
+import { cn } from '@/lib/cn';
+import { formatCount } from '@/lib/format';
+
+const PERKS = [
+  { id: 'early', title: 'First dibs, always', body: 'Every drop opens to the Klub a day before everyone else. Drop 001 was 62% Klub.', tone: 'bg-grad-ink text-paper', muted: 'text-stone', gathri: { mood: 'wide', color: BRAND.HALDI, bg: BRAND.INK } },
+  { id: 'vote', title: "You pick what's next", body: 'Colours, cities, the next bag. Mitti won with 1,042 votes.', tone: 'bg-grad-mitti text-paper', muted: '', gathri: { mood: 'happy', color: BRAND.PAPER, bg: BRAND.MITTI } },
+  { id: 'tags', title: 'Milo, earn phidgets', body: "Meet your city's chapter. Meetup phidgets can't be bought, only earned by showing up.", tone: 'bg-grad-haldi text-ink', muted: 'text-body', gathri: { mood: 'wink', color: BRAND.INK, bg: BRAND.CHALK } },
+] as const;
+
+export function KlubPage() {
+  useDocumentTitle('The Klub: join, vote, build · 9Basta');
+  return (
+    <>
+      <section id={SECTION_IDS.KLUB_JOIN} aria-label="Join the Klub" className="scroll-mt-4 overflow-hidden bg-sun">
+        <div className="wrap py-16 lg:py-20">
+          <JoinPanel />
+        </div>
+      </section>
+
+      <section aria-labelledby="perks-title" className="wrap pt-20 pb-16">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+          <h2 id="perks-title" className="font-display text-display-md font-bold">
+            What your roll number gets you
+          </h2>
+          <p className="text-sm text-muted">No points. No tiers. You're in or you're not.</p>
+        </div>
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {PERKS.map((perk) => (
+            <li key={perk.id} className={cn('flex min-h-[250px] flex-col gap-3 rounded-[20px] p-6', perk.tone)}>
+              <Gathri size={64} mood={perk.gathri.mood} color={perk.gathri.color} bg={perk.gathri.bg} />
+              <h3 className="font-display tracking-tight text-5xl leading-none font-semibold">{perk.title}</h3>
+              <p className={cn('text-[15px] leading-relaxed', perk.muted)}>{perk.body}</p>
+            </li>
+          ))}
+          <li className="flex min-h-[250px] flex-col gap-3 rounded-[20px] border-2 border-ink bg-ruled p-6 pl-16">
+            <span className="font-display text-[64px] leading-none font-extrabold font-stretch-condensed text-mitti">#0001</span>
+            <h3 className="font-display tracking-tight text-5xl leading-none font-semibold">Founding badge</h3>
+            <p className="text-[15px] leading-relaxed text-body">
+              The first {formatCount(FOUNDING_MEMBER_LIMIT)} members get the{' '}
+              <span className="font-dev" lang="hi">
+                संस्थापक
+              </span>{' '}
+              stamp on their name slip. Forever.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section id={SECTION_IDS.KLUB_MEETUPS} aria-labelledby="meetups-title" className="wrap scroll-mt-4 pb-20">
+        <div className="mb-8 flex max-w-2xl flex-col gap-3">
+          <h2 id="meetups-title" className="font-display text-display-md font-bold">
+            Milte hain: meetups this month
+          </h2>
+          <p className="text-body">Six ways to meet the Klub, from a repair day to a city quest. Each one earns a phidget for your bag that you can only get by turning up. The exact meeting point goes to your chapter's WhatsApp group.</p>
+        </div>
+        <Meetups />
+      </section>
+
+      <section id={SECTION_IDS.KLUB_VOTE} aria-label="Live vote" className="scroll-mt-4 bg-paper/60 py-20">
+        <div className="wrap">
+          <VotePanel />
+        </div>
+      </section>
+
+      <section id={SECTION_IDS.KLUB_BUILDS} aria-labelledby="builds-title" className="wrap scroll-mt-4 py-20">
+        <div className="mb-8 flex max-w-2xl flex-col gap-3">
+          <h2 id="builds-title" className="font-display text-display-md font-bold">
+            Builds by the Klub
+          </h2>
+          <p className="text-body">Every member can post a build from the builder. Upvote the ones you would carry. Each season, the top build goes to a vote and can become the next drop.</p>
+        </div>
+        <BuildGallery />
+      </section>
+
+      <section id={SECTION_IDS.KLUB_CHAPTERS} aria-labelledby="chapters-title" className="wrap scroll-mt-4 pt-4 pb-24">
+        <div className="mb-10 flex max-w-2xl flex-col gap-3">
+          <h2 id="chapters-title" className="font-display text-display-md font-bold">
+            Six cities so far. Yours next?
+          </h2>
+          <p className="text-body">Chapters run their own meetups. Show up, check in with your Klub number, and take home a tag that money can't buy.</p>
+        </div>
+        <Chapters />
+      </section>
+    </>
+  );
+}

@@ -1,0 +1,14 @@
+node_modules
+dist
+coverage
+*.local
+.env
+.DS_Store
+.taste-skill
+shots
+
+# Local editor and AI-tool files
+.vscode
+.claude
+.agents
+skills-lock.json

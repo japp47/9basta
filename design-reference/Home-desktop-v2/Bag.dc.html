@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bag illustration</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes bag-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes bag-swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(6deg)}}
+.bag-bob{animation:bag-bob 4s ease-in-out infinite}
+.bag-swing{animation:bag-swing 2.8s ease-in-out infinite;transform-origin:50% 0}
+</style>
+</helmet>
+<div class="{{bobCls}}" style="width: {{w}}px; height: {{h}}px; position: relative; line-height: 0">
+<svg viewBox="0 0 300 380" width="{{w}}" height="{{h}}" role="img" aria-label="9Basta Core backpack, front view">
+<path d="M58 72 Q28 125 40 252" fill="none" stroke="{{strap}}" stroke-width="16" stroke-linecap="round"></path>
+<path d="M242 72 Q272 125 260 252" fill="none" stroke="{{strap}}" stroke-width="16" stroke-linecap="round"></path>
+<path d="M122 46 Q150 4 178 46" fill="none" stroke="{{strap}}" stroke-width="12" stroke-linecap="round"></path>
+<path d="M50 112 Q50 40 120 40 H180 Q250 40 250 112 V330 Q250 362 218 362 H82 Q50 362 50 330 Z" fill="{{body}}"></path>
+<path d="M50 322 H250 V330 Q250 362 218 362 H82 Q50 362 50 330 Z" fill="{{strap}}" opacity="0.55"></path>
+<path d="M62 116 V326 Q62 350 86 350 H214 Q238 350 238 326 V116" fill="none" stroke="{{stitch}}" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.6"></path>
+<path d="M60 102 Q150 56 240 102" fill="none" stroke="{{shade}}" stroke-width="3"></path>
+<path d="M66 114 Q150 72 234 114" fill="none" stroke="{{teeth}}" stroke-width="5" stroke-dasharray="2 2"></path>
+<g transform="rotate(14 200 99)"><rect x="193" y="94" width="14" height="9" rx="2" fill="{{metal}}"></rect><rect x="197" y="102" width="6" height="16" rx="3" fill="{{metal}}"></rect></g>
+<rect x="44" y="186" width="22" height="11" rx="3" fill="{{strap}}"></rect><rect x="234" y="186" width="22" height="11" rx="3" fill="{{strap}}"></rect>
+<path d="M84 222 Q84 200 106 200 H194 Q216 200 216 222 V316 Q216 338 194 338 H106 Q84 338 84 316 Z" fill="{{shade}}"></path>
+<path d="M92 222 Q92 208 106 208 H194 Q208 208 208 222 V316 Q208 330 194 330 H106 Q92 330 92 316 Z" fill="none" stroke="{{stitch}}" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.6"></path>
+<path d="M100 216 H200" stroke="{{teeth}}" stroke-width="4" stroke-dasharray="2 2"></path>
+<rect x="114" y="234" width="72" height="72" rx="10" fill="{{patchBg}}" opacity="{{patchOp}}"></rect>
+</svg>
+<div style="position: absolute; left: 38%; top: 61.6%; width: 24%; height: 18.9%; display: flex; align-items: center; justify-content: center; opacity: {{patchOp}}">
+<dc-import name="Gathri" size="{{pg}}" color="{{patchFg}}" bg="{{patchBg}}" motif="{{patch}}" hint-size="40px,46px"></dc-import>
+</div>
+<div style="position: absolute; left: 0; right: 0; top: 83.4%; text-align: center; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: {{nameSize}}px; letter-spacing: 0.12em; color: {{nameColor}}; line-height: 1; opacity: {{nameOp}}">{{nameText}}</div>
+<div class="bag-swing" style="position: absolute; left: 63%; top: 6.5%; width: 15%; opacity: {{tagOp}}">
+<div style="width: 2px; height: {{tagStr}}px; background: {{strap}}; margin: 0 auto"></div>
+<div style="height: {{tagH}}px; background: {{tagBg}}; color: {{tagFg}}; clip-path: polygon(22% 0, 78% 0, 100% 16%, 100% 100%, 0 100%, 0 16%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+<div style="width: 18%; aspect-ratio: 1; border-radius: 50%; background: #FFFFFF"></div>
+<span style="font-family: 'Teko', sans-serif; font-weight: 600; font-size: {{tagFont}}px; line-height: 0.9">{{tag}}</span>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"size":{"editor":"int","default":380,"min":60,"max":1000,"unit":"px"},"colour":{"editor":"enum","default":"ink","options":["ink","stone","neem","mustard","terra"]},"patch":{"editor":"enum","default":"none","options":["none","plain","lko","jpr","knp","del","bom","blr"]},"tag":{"editor":"text","default":""},"embroid":{"editor":"text","default":""},"bob":{"editor":"boolean","default":false},"$preview":{"width":300,"height":380}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const h = Number(this.props.size ?? 380) || 380;
+    const C = {
+      ink:     { body: '#24201C', shade: '#302B26', strap: '#141110', stitch: '#5A534B', teeth: '#4A443D', metal: '#8E8880' },
+      stone:   { body: '#D5CFC4', shade: '#C4BDB0', strap: '#8E877B', stitch: '#F4F1EA', teeth: '#8E877B', metal: '#5E5A54' },
+      neem:    { body: '#3B5A41', shade: '#33503A', strap: '#22362A', stitch: '#7E9A80', teeth: '#22362A', metal: '#C9C3B6' },
+      mustard: { body: '#E3A21A', shade: '#CF9112', strap: '#8A5E08', stitch: '#F7DC9A', teeth: '#8A5E08', metal: '#1C1714' },
+      terra:   { body: '#B4532A', shade: '#A04823', strap: '#6E2F15', stitch: '#E3A58A', teeth: '#6E2F15', metal: '#F7F4EE' }
+    };
+    const c = C[this.props.colour] || C.ink;
+    const patch = this.props.patch || 'none';
+    const isLight = this.props.colour === 'stone' || this.props.colour === 'mustard';
+    const PB = { plain: '#E3A21A', lko: '#F7F4EE', jpr: '#F3E3DC', knp: '#E3A21A', del: '#1C1714', bom: '#F7F4EE', blr: '#2F4A35' };
+    const PF = { plain: '#1C1714', lko: '#B4532A', jpr: '#C46A5A', knp: '#1C1714', del: '#F7F4EE', bom: '#1C1714', blr: '#F7F4EE' };
+    const tag = (this.props.tag || '').toString();
+    const name = (this.props.embroid || '').toString().toUpperCase().slice(0, 14);
+    return {
+      h: h, w: Math.round(h * 300 / 380),
+      bobCls: (this.props.bob === true || this.props.bob === 'true') ? 'bag-bob' : '',
+      body: c.body, shade: c.shade, strap: c.strap, stitch: c.stitch, teeth: c.teeth, metal: c.metal,
+      patch: patch === 'plain' ? 'none' : patch,
+      patchOp: patch === 'none' ? 0 : 1,
+      patchBg: PB[patch] || '#E3A21A', patchFg: PF[patch] || '#1C1714',
+      pg: Math.round(h * 58 / 380),
+      tag: tag, tagOp: tag ? 1 : 0,
+      tagBg: '#E3A21A', tagFg: '#1C1714',
+      tagStr: Math.round(h * 0.05), tagH: Math.round(h * 0.17), tagFont: Math.round(h * 0.06),
+      nameText: name ? '— ' + name + ' —' : '', nameOp: name ? 1 : 0,
+      nameSize: Math.max(7, Math.round(h * 0.03)), nameColor: isLight ? '#3C3934' : '#E3A21A'
+    };
+  }
+}
+</script>
+</body>
+</html>

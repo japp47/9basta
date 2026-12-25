@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gathri mark</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@keyframes g-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(0.1)}}
+.g-blink{animation:g-blink 4.5s infinite;transform-box:fill-box;transform-origin:center}
+</style>
+</helmet>
+<div style="width: {{w}}px; height: {{h}}px; line-height: 0">
+<svg viewBox="0 0 120 140" width="{{w}}" height="{{h}}" role="img" aria-label="9Basta Gathri mark">
+<defs><clipPath id="{{cid}}"><path d="M22 64 C22 46 40 42 60 42 C80 42 98 46 98 64 L103 112 C105 128 90 136 60 136 C30 136 15 128 17 112 Z"></path></clipPath></defs>
+<path d="M22 64 C22 46 40 42 60 42 C80 42 98 46 98 64 L103 112 C105 128 90 136 60 136 C30 136 15 128 17 112 Z" fill="{{color}}"></path>
+<path d="M47 36 C36 26 26 12 30 6 C36 2 50 16 56 34 Z" fill="{{color}}"></path>
+<path d="M73 36 C84 26 94 12 90 6 C84 2 70 16 64 34 Z" fill="{{color}}"></path>
+<rect x="44" y="32" width="32" height="14" rx="7" fill="{{color}}"></rect>
+<rect x="40" y="46" width="40" height="3" rx="1.5" fill="{{bg}}"></rect>
+
+<g clip-path="{{cref}}">
+<g opacity="{{oLko}}" fill="{{accent}}">
+<path d="M30 136 V112 Q30 100 40 98 Q50 86 60 84 Q70 86 80 98 Q90 100 90 112 V136 Z"></path>
+<path d="M46 136 V116 Q46 104 60 100 Q74 104 74 116 V136 Z" fill="{{color}}"></path>
+<rect x="59" y="78" width="2" height="7"></rect><circle cx="60" cy="77" r="2.5"></circle>
+<rect x="22" y="104" width="5" height="32"></rect><rect x="93" y="104" width="5" height="32"></rect>
+</g>
+<g opacity="{{oJpr}}">
+<path d="M24 136 V120 H32 V112 H40 V104 H48 V96 H72 V104 H80 V112 H88 V120 H96 V136 Z" fill="{{accent}}"></path>
+<g fill="{{color}}">
+<rect x="52" y="99" width="4" height="6" rx="2"></rect><rect x="58" y="99" width="4" height="6" rx="2"></rect><rect x="64" y="99" width="4" height="6" rx="2"></rect>
+<rect x="43" y="107" width="4" height="6" rx="2"></rect><rect x="49" y="107" width="4" height="6" rx="2"></rect><rect x="55" y="107" width="4" height="6" rx="2"></rect><rect x="61" y="107" width="4" height="6" rx="2"></rect><rect x="67" y="107" width="4" height="6" rx="2"></rect><rect x="73" y="107" width="4" height="6" rx="2"></rect>
+<rect x="35" y="115" width="4" height="6" rx="2"></rect><rect x="41" y="115" width="4" height="6" rx="2"></rect><rect x="47" y="115" width="4" height="6" rx="2"></rect><rect x="53" y="115" width="4" height="6" rx="2"></rect><rect x="59" y="115" width="4" height="6" rx="2"></rect><rect x="65" y="115" width="4" height="6" rx="2"></rect><rect x="71" y="115" width="4" height="6" rx="2"></rect><rect x="77" y="115" width="4" height="6" rx="2"></rect><rect x="83" y="115" width="4" height="6" rx="2"></rect>
+<rect x="28" y="124" width="4" height="6" rx="2"></rect><rect x="34" y="124" width="4" height="6" rx="2"></rect><rect x="40" y="124" width="4" height="6" rx="2"></rect><rect x="46" y="124" width="4" height="6" rx="2"></rect><rect x="52" y="124" width="4" height="6" rx="2"></rect><rect x="58" y="124" width="4" height="6" rx="2"></rect><rect x="64" y="124" width="4" height="6" rx="2"></rect><rect x="70" y="124" width="4" height="6" rx="2"></rect><rect x="76" y="124" width="4" height="6" rx="2"></rect><rect x="82" y="124" width="4" height="6" rx="2"></rect><rect x="88" y="124" width="4" height="6" rx="2"></rect>
+</g>
+</g>
+<g opacity="{{oKnp}}">
+<g fill="{{accent}}">
+<path d="M18 136 V118 L30 109 V118 L42 109 V118 L54 109 V118 L66 109 V136 Z"></path>
+<rect x="73" y="97" width="9" height="39"></rect><rect x="87" y="105" width="7" height="31"></rect>
+<circle cx="78" cy="91" r="3.5"></circle><circle cx="85" cy="87" r="2.5"></circle><circle cx="91" cy="99" r="2.5"></circle>
+</g>
+<g fill="{{color}}"><rect x="24" y="124" width="5" height="6"></rect><rect x="35" y="124" width="5" height="6"></rect><rect x="46" y="124" width="5" height="6"></rect><rect x="57" y="124" width="5" height="6"></rect></g>
+</g>
+<g opacity="{{oDel}}" fill="{{accent}}">
+<path d="M38 136 V102 H82 V136 H70 V119 Q60 107 50 119 V136 Z"></path>
+<rect x="34" y="96" width="52" height="6"></rect><rect x="46" y="91" width="28" height="5"></rect>
+<path d="M53 91 Q60 84 67 91 Z"></path>
+<rect x="14" y="132" width="92" height="4"></rect>
+</g>
+<g opacity="{{oBom}}">
+<g fill="{{accent}}"><path d="M57 95 H63 L66 126 H54 Z"></path><rect x="12" y="126" width="96" height="3"></rect></g>
+<g stroke="{{accent}}" stroke-width="1.4" fill="none">
+<path d="M60 99 L22 126 M60 102 L33 126 M60 105 L44 126 M60 99 L98 126 M60 102 L87 126 M60 105 L76 126"></path>
+<path d="M12 133 Q18 130 24 133 T36 133 T48 133 T60 133 T72 133 T84 133 T96 133 T108 133" stroke-width="2.2"></path>
+</g>
+</g>
+<g opacity="{{oBlr}}">
+<g fill="{{accent}}">
+<path d="M47 108 Q47 94 60 92 Q73 94 73 108 Z"></path><rect x="59" y="85" width="2" height="8"></rect>
+<rect x="24" y="108" width="72" height="28"></rect>
+</g>
+<g fill="{{color}}"><rect x="31" y="114" width="4" height="22"></rect><rect x="40" y="114" width="4" height="22"></rect><rect x="49" y="114" width="4" height="22"></rect><rect x="58" y="114" width="4" height="22"></rect><rect x="67" y="114" width="4" height="22"></rect><rect x="76" y="114" width="4" height="22"></rect><rect x="85" y="114" width="4" height="22"></rect></g>
+</g>
+</g>
+
+<g transform="translate(0 {{eyeDy}})"><g class="{{blinkCls}}">
+<g opacity="{{oCalm}}" fill="{{bg}}"><ellipse cx="47" cy="86" rx="6" ry="8"></ellipse><ellipse cx="73" cy="86" rx="6" ry="8"></ellipse></g>
+<g opacity="{{oHappy}}" fill="none" stroke="{{bg}}" stroke-width="4.5" stroke-linecap="round"><path d="M41 89 Q47 79 53 89"></path><path d="M67 89 Q73 79 79 89"></path></g>
+<g opacity="{{oWink}}"><ellipse cx="47" cy="86" rx="6" ry="8" fill="{{bg}}"></ellipse><path d="M67 88 Q73 82 79 88" fill="none" stroke="{{bg}}" stroke-width="4.5" stroke-linecap="round"></path></g>
+<g opacity="{{oWide}}"><ellipse cx="47" cy="86" rx="8.5" ry="10.5" fill="{{bg}}"></ellipse><ellipse cx="73" cy="86" rx="8.5" ry="10.5" fill="{{bg}}"></ellipse><circle cx="49" cy="89" r="3.6" fill="{{color}}"></circle><circle cx="75" cy="89" r="3.6" fill="{{color}}"></circle></g>
+<g opacity="{{oSleepy}}" fill="none" stroke="{{bg}}" stroke-width="4.5" stroke-linecap="round"><path d="M41 86 Q47 92 53 86"></path><path d="M67 86 Q73 92 79 86"></path></g>
+<g opacity="{{oOut}}" fill="none" stroke="{{bg}}" stroke-width="4.5" stroke-linecap="round"><path d="M42 81 L52 91 M52 81 L42 91"></path><path d="M68 81 L78 91 M78 81 L68 91"></path></g>
+</g></g>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"size":{"editor":"int","default":280,"min":12,"max":900,"unit":"px"},"color":{"editor":"color","default":"#151412","options":["#151412","#C8341C","#F4F3EF","#E8A317"]},"bg":{"editor":"color","default":"#E8A317"},"accent":{"editor":"color","default":""},"mood":{"editor":"enum","default":"calm","options":["calm","happy","wink","wide","sleepy","out"]},"blink":{"editor":"boolean","default":false},"motif":{"editor":"enum","default":"none","options":["none","lko","jpr","knp","del","bom","blr"]},"$preview":{"width":240,"height":280}}'>
+class Component extends DCLogic {
+  renderVals() {
+    if (!this._cid) this._cid = 'gathri-' + Math.random().toString(36).slice(2, 9);
+    const h = Number(this.props.size ?? 280) || 280;
+    const mood = this.props.mood || 'calm';
+    const motif = this.props.motif || 'none';
+    const bg = this.props.bg || '#E8A317';
+    const on = (a, b) => (a === b ? 1 : 0);
+    return {
+      h: h,
+      w: Math.round(h * 120 / 140 * 100) / 100,
+      color: this.props.color || '#151412',
+      bg: bg,
+      accent: this.props.accent || bg,
+      cid: this._cid,
+      cref: 'url(#' + this._cid + ')',
+      blinkCls: (this.props.blink === true || this.props.blink === 'true') ? 'g-blink' : '',
+      eyeDy: motif === 'none' ? 0 : -14,
+      oCalm: on(mood, 'calm'), oHappy: on(mood, 'happy'), oWink: on(mood, 'wink'),
+      oWide: on(mood, 'wide'), oSleepy: on(mood, 'sleepy'), oOut: on(mood, 'out'),
+      oLko: on(motif, 'lko'), oJpr: on(motif, 'jpr'), oKnp: on(motif, 'knp'),
+      oDel: on(motif, 'del'), oBom: on(motif, 'bom'), oBlr: on(motif, 'blr')
+    };
+  }
+}
+</script>
+</body>
+</html>

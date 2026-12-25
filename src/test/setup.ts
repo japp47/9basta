@@ -1,0 +1,34 @@
+import '@testing-library/jest-dom/vitest';
+import { cleanup } from '@testing-library/react';
+import { afterAll, afterEach, beforeAll, beforeEach, vi } from 'vitest';
+import { createDb } from '@/mocks/db';
+import { createHandlers } from '@/mocks/handlers';
+import { server } from '@/mocks/server';
+
+beforeAll(() => {
+  // An unmocked request is a bug in the test or a missing handler, never a real network call.
+  server.listen({ onUnhandledFrame: 'error' });
+});
+
+beforeEach(() => {
+  // A fresh in-memory backend per test, so votes and upvotes never leak between tests.
+  server.resetHandlers(...createHandlers(createDb()));
+
+  // jsdom has no layout, observers or WebGL. The app treats these as an older browser: no 3D, SVG fallback.
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+  vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+  Element.prototype.scrollIntoView = vi.fn();
+  window.matchMedia = vi.fn((query: string) => ({
+    matches: false,
+    media: query,
+    onchange: null,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+    addListener: vi.fn(),
+    removeListener: vi.fn(),
+    dispatchEvent: () => false,
+  }));
+});
+
+afterEach(() => cleanup());
+afterAll(() => server.close());

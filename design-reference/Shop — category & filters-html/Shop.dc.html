@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>9Basta — Shop</title>
+<script>/* 9basta: phones open the mobile view */(function(){var v=null;try{var q=location.search;if(q.indexOf('view=desktop')>-1)sessionStorage.setItem('9b-view','desktop');if(q.indexOf('view=mobile')>-1)sessionStorage.setItem('9b-view','mobile');v=sessionStorage.getItem('9b-view')}catch(e){}var phone=(screen.width<=820)||(window.matchMedia&&matchMedia('(max-width: 820px)').matches);if(v==='desktop')return;if(v==='mobile'||phone){location.replace('../mobile/Shop.dc.html')}})();</script>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Tiro+Devanagari+Hindi&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.wrap{max-width:1344px;margin:0 auto;padding:0 48px;box-sizing:border-box}
+.mono{font-family:'IBM Plex Mono',monospace}
+.teko{font-family:'Teko',sans-serif;font-weight:600}
+.dev{font-family:'Tiro Devanagari Hindi',serif}
+.cat{display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;width:118px}
+.cat .th{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .25s, box-shadow .25s}
+.cat:hover .th{transform:translateY(-4px)}
+.fgroup{display:flex;flex-direction:column;gap:12px;padding:20px 0;border-bottom:1px solid #E7E2D8}
+.fgroup > span:first-child{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em}
+.check{display:flex;align-items:center;gap:10px;font-size:14px}
+.box{width:18px;height:18px;border:1.5px solid #1C1714;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1}
+.card{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:#1C1714}
+.card .img{height:360px;border-radius:16px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;transition:transform .3s}
+.card:hover .img{transform:scale(0.985)}
+.card .quick{position:absolute;left:14px;right:14px;bottom:14px;height:44px;border-radius:999px;background:#1C1714;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;opacity:0;transform:translateY(10px);transition:all .25s}
+.card:hover .quick{opacity:1;transform:none}
+.pill{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.06em;padding:5px 9px;border-radius:999px;position:absolute;top:14px;left:14px}
+</style>
+</helmet>
+<div style="width: 100%; min-width: 1280px; background: #FFFFFF; color: #1C1714; font-family: 'Instrument Sans', sans-serif">
+
+<dc-import name="Nav" active="shop" hint-size="100%,112px"></dc-import>
+
+<section class="wrap" style="padding-top: 28px; display: flex; flex-direction: column; gap: 28px">
+<span class="mono" style="font-size: 12px; color: #5E5A54"><a href="../Home-desktop-v2/HomeMustard.dc.html" style="color: #5E5A54">HOME</a> / <span style="color: #1C1714">SHOP</span> / {{catLabel}}</span>
+<div style="display: flex; justify-content: space-between; align-items: flex-end">
+<div style="display: flex; align-items: baseline; gap: 18px">
+<h1 class="teko" style="margin: 0; font-size: 104px; line-height: 0.8">{{catTitle}}</h1>
+<span class="dev" style="font-size: 30px; color: #B4532A">दुकान</span>
+</div>
+<span style="max-width: 420px; font-size: 15px; line-height: 1.5; color: #3C3934; text-align: right">Everything is numbered and made in small drops. Bags, the bits that make them yours, and the tags you earn.</span>
+</div>
+
+<div style="display: flex; gap: 14px; justify-content: space-between; padding-bottom: 8px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="6">
+<div class="cat" onClick="{{c.pick}}">
+<div class="th" style="background: {{c.bg}}; box-shadow: {{c.ring}}">
+<sc-if value="{{c.isBag}}" hint-placeholder-val="{{ false }}"><dc-import name="Bag" size="70" colour="{{c.colour}}" hint-size="55px,70px"></dc-import></sc-if>
+<sc-if value="{{c.isG}}" hint-placeholder-val="{{ true }}"><dc-import name="Gathri" size="56" mood="{{c.mood}}" color="{{c.fg}}" bg="{{c.bg}}" motif="{{c.motif}}" hint-size="48px,56px"></dc-import></sc-if>
+</div>
+<span class="mono" style="font-size: 12px; letter-spacing: 0.06em; font-weight: {{c.weight}}; border-bottom: 2px solid {{c.under}}; padding-bottom: 3px">{{c.label}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<div style="background: #1C1714; color: #FFFFFF; margin-top: 12px">
+<div class="wrap" style="height: 64px; display: flex; align-items: center; gap: 24px">
+<dc-import name="Gathri" size="34" mood="wide" color="#E3A21A" bg="#1C1714" hint-size="29px,34px"></dc-import>
+<span class="mono" style="font-size: 13px; letter-spacing: 0.06em">DROP 001 IS LIVE · 147 OF 300 LEFT</span>
+<div style="flex: 1; max-width: 360px; height: 6px; border-radius: 999px; background: #3C3934; overflow: hidden"><div style="width: 51%; height: 100%; background: #E3A21A"></div></div>
+<span class="mono" style="font-size: 12px; color: #CFC9BE; margin-left: auto">DROP 002 VOTE CLOSES SUNDAY → <a href="../Klub%20%E2%80%94%20join%2C%20vote%2C%20chapters-html/Klub.dc.html" style="color: #E3A21A">VOTE</a></span>
+</div>
+</div>
+
+<section class="wrap" style="display: grid; grid-template-columns: 250px 1fr; gap: 40px; padding-top: 28px; padding-bottom: 96px">
+<aside>
+<div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; border-bottom: 1.5px solid #1C1714">
+<span class="mono" style="font-size: 12px; letter-spacing: 0.08em; font-weight: 500">FILTER</span>
+<span class="mono" style="font-size: 11px; color: #B4532A">CLEAR ALL</span>
+</div>
+<div class="fgroup"><span>COLOUR</span>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<span style="width: 30px; height: 30px; border-radius: 50%; background: #24201C; box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #1C1714"></span>
+<span style="width: 30px; height: 30px; border-radius: 50%; background: #D5CFC4"></span>
+<span style="width: 30px; height: 30px; border-radius: 50%; background: #3B5A41"></span>
+<span style="width: 30px; height: 30px; border-radius: 50%; background: #B4532A"></span>
+<span style="width: 30px; height: 30px; border-radius: 50%; background: #E3A21A"></span>
+</div>
+</div>
+<div class="fgroup"><span>SIZE</span>
+<div style="display: flex; gap: 8px">
+<span class="mono" style="font-size: 12px; padding: 7px 12px; border: 1.5px solid #D9D3C7; border-radius: 8px">18L</span>
+<span class="mono" style="font-size: 12px; padding: 7px 12px; border: 1.5px solid #1C1714; border-radius: 8px; background: #1C1714; color: #FFFFFF">22L</span>
+<span class="mono" style="font-size: 12px; padding: 7px 12px; border: 1.5px solid #D9D3C7; border-radius: 8px">30L</span>
+</div>
+</div>
+<div class="fgroup"><span>CITY EDITION</span>
+<span class="check"><span class="box">✓</span>Lucknow · लखनऊ</span>
+<span class="check"><span class="box"></span>Jaipur · जयपुर</span>
+<span class="check"><span class="box"></span>Kanpur · कानपुर</span>
+<span class="check"><span class="box"></span>Delhi · दिल्ली</span>
+<span class="check"><span class="box"></span>Mumbai · मुंबई</span>
+<span class="check"><span class="box"></span>Bengaluru · बेंगलुरु</span>
+</div>
+<div class="fgroup"><span>PRICE</span>
+<div style="position: relative; height: 18px"><div style="position: absolute; top: 8px; left: 0; right: 0; height: 2px; background: #E7E2D8"></div><div style="position: absolute; top: 8px; left: 0; right: 30%; height: 2px; background: #1C1714"></div><span style="position: absolute; left: 0; top: 0; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; border: 2px solid #1C1714; box-sizing: border-box"></span><span style="position: absolute; left: 70%; top: 0; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; border: 2px solid #1C1714; box-sizing: border-box"></span></div>
+<div class="mono" style="display: flex; justify-content: space-between; font-size: 12px"><span>₹199</span><span>₹3,999</span></div>
+</div>
+<div class="fgroup" style="border-bottom: none"><span>AVAILABILITY</span>
+<span class="check" style="justify-content: space-between">Hide sold out <span style="width: 40px; height: 22px; border-radius: 999px; background: #1C1714; position: relative"><span style="position: absolute; right: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #E3A21A"></span></span></span>
+<span class="check" style="justify-content: space-between">Klub early access <span style="width: 40px; height: 22px; border-radius: 999px; background: #E7E2D8; position: relative"><span style="position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF"></span></span></span>
+</div>
+<a href="../Product%20%2B%20builder%20%E2%80%94%20Core%2022L-html/Product.dc.html" style="margin-top: 12px; display: flex; flex-direction: column; gap: 12px; background: #E3A21A; border-radius: 16px; padding: 20px; color: #1C1714; text-decoration: none">
+<dc-import name="Gathri" size="56" mood="happy" color="#1C1714" bg="#E3A21A" hint-size="48px,56px"></dc-import>
+<span class="teko" style="font-size: 34px; line-height: 0.85">CAN'T DECIDE? BUILD YOURS.</span>
+<span class="mono" style="font-size: 12px">OPEN THE BUILDER →</span>
+</a>
+</aside>
+
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span class="mono" style="font-size: 12px; color: #5E5A54">{{count}} ITEMS</span>
+<div style="display: flex; gap: 10px; align-items: center">
+<span class="mono" style="font-size: 12px; border: 1.5px solid #D9D3C7; border-radius: 999px; padding: 8px 14px">LUCKNOW ✕</span>
+<span class="mono" style="font-size: 12px; border: 1.5px solid #D9D3C7; border-radius: 999px; padding: 8px 14px">22L ✕</span>
+<span class="mono" style="font-size: 12px; border: 1.5px solid #1C1714; border-radius: 999px; padding: 8px 14px">SORT: DROP NUMBER ▾</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px">
+<sc-for list="{{items}}" as="p" hint-placeholder-count="9">
+<a class="card" href="../Product%20%2B%20builder%20%E2%80%94%20Core%2022L-html/Product.dc.html" style="opacity: {{p.op}}">
+<div class="img" style="background: {{p.bg}}">
+<sc-if value="{{p.isBag}}" hint-placeholder-val="{{ true }}"><dc-import name="Bag" size="270" colour="{{p.colour}}" patch="{{p.patch}}" tag="{{p.tag}}" hint-size="213px,270px"></dc-import></sc-if>
+<sc-if value="{{p.isPod}}" hint-placeholder-val="{{ false }}">
+<div style="width: 210px; height: 140px; border-radius: 34px; background: {{p.podBg}}; position: relative; transform: rotate(-6deg); box-shadow: inset 0 -10px 0 rgba(0,0,0,0.12)">
+<div style="position: absolute; left: 22px; right: 22px; top: 22px; height: 4px; background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.45) 0 3px, transparent 3px 6px)"></div>
+<div style="position: absolute; right: 18px; top: 10px"><dc-import name="Gathri" size="34" color="#8E8880" bg="{{p.podBg}}" hint-size="29px,34px"></dc-import></div>
+<span class="teko" style="position: absolute; left: 24px; bottom: 16px; color: #FFFFFF; font-size: 30px; line-height: 1; opacity: 0.85">{{p.podLabel}}</span>
+</div>
+</sc-if>
+<sc-if value="{{p.isPatch}}" hint-placeholder-val="{{ false }}">
+<div style="width: 170px; height: 170px; border-radius: 26px; background: {{p.patchBg}}; display: flex; align-items: center; justify-content: center; transform: rotate(5deg); box-shadow: 0 0 0 6px #FFFFFF, 0 0 0 7.5px #D9D3C7"><dc-import name="Gathri" size="130" color="{{p.patchFg}}" bg="{{p.patchBg}}" motif="{{p.motif}}" hint-size="111px,130px"></dc-import></div>
+</sc-if>
+<sc-if value="{{p.isTag}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<div style="width: 76px; height: 124px; background: #1C1714; color: #FFFFFF; clip-path: polygon(22% 0,78% 0,100% 16%,100% 100%,0 100%,0 16%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; transform: rotate(-8deg)"><div style="width: 10px; height: 10px; border-radius: 50%; background: #FFFFFF"></div><span class="teko" style="font-size: 30px; line-height: 0.85">LKO</span><span class="dev" style="font-size: 12px">लखनऊ</span></div>
+<div style="width: 76px; height: 124px; background: #B4532A; color: #FFFFFF; clip-path: polygon(22% 0,78% 0,100% 16%,100% 100%,0 100%,0 16%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; margin-top: 26px"><div style="width: 10px; height: 10px; border-radius: 50%; background: #FFFFFF"></div><span class="teko" style="font-size: 30px; line-height: 0.85">JPR</span><span class="dev" style="font-size: 12px">जयपुर</span></div>
+<div style="width: 76px; height: 124px; background: #E3A21A; color: #1C1714; clip-path: polygon(22% 0,78% 0,100% 16%,100% 100%,0 100%,0 16%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; transform: rotate(7deg)"><div style="width: 10px; height: 10px; border-radius: 50%; background: #FFFFFF"></div><span class="teko" style="font-size: 30px; line-height: 0.85">KNP</span><span class="dev" style="font-size: 12px">कानपुर</span></div>
+</div>
+</sc-if>
+<sc-if value="{{p.isPull}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center"><div style="width: 30px; height: 30px; border-radius: 50%; border: 6px solid #8E8880; box-sizing: border-box; margin-bottom: -12px; position: relative; z-index: 1"></div><dc-import name="Gathri" size="160" color="#8E8880" bg="{{p.bg}}" hint-size="137px,160px"></dc-import></div>
+</sc-if>
+<sc-if value="{{p.soldOut}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(255,255,255,0.55); display: flex; align-items: center; justify-content: center"><div style="display: flex; flex-direction: column; align-items: center; gap: 8px; background: #1C1714; color: #FFFFFF; padding: 14px 20px; border-radius: 14px"><dc-import name="Gathri" size="44" mood="sleepy" color="#FFFFFF" bg="#1C1714" hint-size="38px,44px"></dc-import><span class="mono" style="font-size: 11px; letter-spacing: 0.06em">SOLD OUT · सो गया</span></div></div>
+</sc-if>
+<span class="pill" style="background: {{p.badgeBg}}; color: {{p.badgeFg}}; opacity: {{p.badgeOp}}">{{p.badge}}</span>
+<span class="quick">{{p.cta}}</span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px">
+<span style="font-size: 16px; font-weight: 600">{{p.name}}</span>
+<span class="mono" style="font-size: 15px; font-weight: 500">{{p.price}}</span>
+</div>
+<span style="font-size: 14px; color: #5E5A54; margin-top: -4px">{{p.sub}}</span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,380px"></dc-import>
+
+<dc-import name="GathriLauncher" page="shop" is-open="{{chat}}" on-open="{{openChat}}" on-close="{{closeChat}}" hint-size="1px,1px"></dc-import>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2860}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { cat: 'all', chat: false }; }
+  renderVals() {
+    const cat = this.state.cat;
+    const C = [
+      { id: 'all', label: 'ALL', title: 'SHOP', bg: '#E3A21A', fg: '#1C1714', isG: true, isBag: false, mood: 'happy', motif: 'none' },
+      { id: 'bags', label: 'BAGS', title: 'BAGS', bg: '#F7F4EE', isBag: true, isG: false, colour: 'ink' },
+      { id: 'acc', label: 'ACCESSORIES', title: 'ACCESSORIES', bg: '#1C1714', fg: '#E3A21A', isG: true, isBag: false, mood: 'calm', motif: 'none' },
+      { id: 'yours', label: 'MAKE IT YOURS', title: 'MAKE IT YOURS', bg: '#F7F4EE', fg: '#B4532A', isG: true, isBag: false, mood: 'calm', motif: 'lko' },
+      { id: 'tags', label: 'TAGS', title: 'TAGS', bg: '#B4532A', fg: '#FFFFFF', isG: true, isBag: false, mood: 'wink', motif: 'none' },
+      { id: 'archive', label: 'DROP ARCHIVE', title: 'ARCHIVE', bg: '#E7E2D8', fg: '#1C1714', isG: true, isBag: false, mood: 'sleepy', motif: 'none' }
+    ];
+    const cur = C.find((c) => c.id === cat) || C[0];
+    const cats = C.map((c) => Object.assign({}, c, {
+      ring: c.id === cat ? '0 0 0 3px #FFFFFF, 0 0 0 5px #1C1714' : 'none',
+      weight: c.id === cat ? 600 : 400, under: c.id === cat ? '#B4532A' : 'transparent',
+      pick: () => this.setState({ cat: c.id })
+    }));
+    const base = { isBag: false, isPod: false, isPatch: false, isTag: false, isPull: false, soldOut: false, op: 1, bg: '#F7F4EE', patch: 'none', tag: '', badgeOp: 1, cta: 'QUICK ADD +' };
+    const P = (o) => Object.assign({}, base, o);
+    const all = [
+      P({ k: 1, cat: 'bags', isBag: true, colour: 'ink', name: 'Core 22L · Ink', sub: 'Drop 001 · laptop up to 16"', price: '₹3,499', badge: 'No. 001–300', badgeBg: '#1C1714', badgeFg: '#FFFFFF' }),
+      P({ k: 2, cat: 'bags', isBag: true, colour: 'stone', patch: 'lko', tag: 'LKO', name: 'Core 22L · Stone', sub: 'Shown with Lucknow patch', price: '₹3,499', badge: '41 LEFT', badgeBg: '#B4532A', badgeFg: '#FFFFFF' }),
+      P({ k: 3, cat: 'bags', isBag: true, colour: 'neem', patch: 'blr', name: 'Core 22L · Neem', sub: 'Klub members first', price: '₹3,499', badge: 'KLUB EARLY', badgeBg: '#E3A21A', badgeFg: '#1C1714' }),
+      P({ k: 4, cat: 'bags', isBag: true, colour: 'terra', name: 'Core 22L · Mitti', sub: 'Terracotta · Klub vote winner', price: '₹3,499', badge: 'NEW', badgeBg: '#FFFFFF', badgeFg: '#1C1714' }),
+      P({ k: 5, cat: 'acc', isPod: true, podBg: '#1C1714', podLabel: 'TECH POD', name: 'Tech Pod', sub: 'Chargers, cables, mouse. Clips inside.', price: '₹899', badge: '', badgeOp: 0, bg: '#F1E6CF' }),
+      P({ k: 6, cat: 'acc', isPod: true, podBg: '#B4532A', podLabel: 'SHIFT POD', name: 'Shift Pod', sub: 'Gym kit or a change of clothes', price: '₹699', badge: '', badgeOp: 0 }),
+      P({ k: 7, cat: 'yours', isPatch: true, patchBg: '#F7F4EE', patchFg: '#B4532A', motif: 'lko', name: 'City patch · Lucknow', sub: 'Velcro back. Swap it any day.', price: '₹299', badge: 'LKO', badgeBg: '#1C1714', badgeFg: '#FFFFFF', bg: '#E3A21A' }),
+      P({ k: 8, cat: 'tags', isTag: true, name: 'Chapter tags', sub: 'Earned at meetups. Or gifted.', price: 'Klub only', badge: 'EARN IT', badgeBg: '#E3A21A', badgeFg: '#1C1714', cta: 'SEE CHAPTERS →' }),
+      P({ k: 9, cat: 'acc', isPull: true, name: 'Gathri zipper pulls (2)', sub: 'Brass or matte black', price: '₹199', badge: '', badgeOp: 0 }),
+      P({ k: 10, cat: 'yours', isPatch: true, patchBg: '#2F4A35', patchFg: '#F7F4EE', motif: 'blr', name: 'City patch · Bengaluru', sub: 'Velcro back. Swap it any day.', price: '₹299', badge: 'BLR', badgeBg: '#1C1714', badgeFg: '#FFFFFF' }),
+      P({ k: 11, cat: 'archive', isBag: true, colour: 'mustard', soldOut: true, name: 'Core 22L · Haldi', sub: 'Drop 000 · founders only', price: '₹3,299', badge: 'DROP 000', badgeBg: '#1C1714', badgeFg: '#FFFFFF', cta: 'NOTIFY FOR RE-RUN' }),
+      P({ k: 12, cat: 'bags', isBag: true, colour: 'stone', name: 'Commute 18L', sub: 'Drop 002 · vote is open', price: 'Soon', badge: 'DROP 002', badgeBg: '#E7E2D8', badgeFg: '#1C1714', cta: 'NOTIFY ME', op: 0.75 })
+    ];
+    const items = cat === 'all' ? all : all.filter((p) => p.cat === cat);
+    return {
+      chat: this.state.chat, openChat: () => this.setState({ chat: true }), closeChat: () => this.setState({ chat: false }),
+      cats: cats, items: items, count: items.length,
+      catTitle: cur.title, catLabel: cur.label
+    };
+  }
+}
+</script>
+</body>
+</html>

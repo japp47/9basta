@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#B4532A">
+<title>9Basta — Menu</title>
+<script>/* 9basta: big screens open the desktop view */(function(){var v=null;try{var q=location.search;if(q.indexOf('view=desktop')>-1)sessionStorage.setItem('9b-view','desktop');if(q.indexOf('view=mobile')>-1)sessionStorage.setItem('9b-view','mobile');v=sessionStorage.getItem('9b-view')}catch(e){}var phone=(screen.width<=820)||(window.matchMedia&&matchMedia('(max-width: 820px)').matches);if(v==='mobile')return;if(v==='desktop'||(screen.width>820&&window.innerWidth>820)){location.replace('../Home-desktop-v2/HomeMustard.dc.html')}})();</script>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Tiro+Devanagari+Hindi&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+.mono{font-family:'IBM Plex Mono',monospace}
+.teko{font-family:'Teko',sans-serif;font-weight:600}
+.dev{font-family:'Tiro Devanagari Hindi',serif}
+@keyframes slide{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.ml{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #E7E2D8;text-decoration:none;color:#1C1714;animation:slide .4s cubic-bezier(.2,.8,.2,1) both}
+.ml:nth-child(2){animation-delay:.05s}.ml:nth-child(3){animation-delay:.1s}.ml:nth-child(4){animation-delay:.15s}.ml:nth-child(5){animation-delay:.2s}
+@keyframes peek{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-10px) rotate(-4deg)}}
+.peek{animation:peek 3s ease-in-out infinite}
+</style>
+</helmet>
+<div style="width: 100%; max-width: 480px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; background: #FFFFFF; color: #1C1714; font-family: 'Instrument Sans', sans-serif; position: relative; overflow: hidden; display: flex; flex-direction: column">
+
+<div style="height: 58px; display: flex; align-items: center; padding: 0 12px; border-bottom: 1px solid #E7E2D8">
+<a href="Home.dc.html" onClick="{{close}}" aria-label="Close menu" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #1C1714; font-size: 26px; line-height: 1">✕</a>
+<div style="flex: 1; display: flex; justify-content: center; align-items: center; gap: 8px">
+<dc-import name="Gathri" size="28" color="#1C1714" bg="#FFFFFF" blink="true" hint-size="24px,28px"></dc-import>
+<dc-import name="Wordmark" size="20" color="#1C1714" bg="#FFFFFF" hint-size="67px,20px"></dc-import>
+</div>
+<span class="mono" style="width: 64px; font-size: 12px; text-align: right"><strong>EN</strong> · <span class="dev" style="font-size: 14px">हिं</span></span>
+</div>
+
+<div style="padding: 10px 20px 0; display: flex; flex-direction: column">
+<a class="ml" href="Shop.dc.html"><span class="teko" style="font-size: 50px; line-height: 0.9">SHOP</span><span class="mono" style="font-size: 18px">+</span></a>
+<a class="ml" href="Product.dc.html"><span class="teko" style="font-size: 50px; line-height: 0.9">MAKE IT YOURS</span><span class="mono" style="font-size: 18px">→</span></a>
+<a class="ml" href="Shop.dc.html"><span class="teko" style="font-size: 50px; line-height: 0.9">DROPS <span class="mono" style="font-size: 11px; background: #B4532A; color: #FFFFFF; padding: 3px 7px; border-radius: 999px; vertical-align: middle; letter-spacing: 0.06em">LIVE</span></span><span class="mono" style="font-size: 18px">→</span></a>
+<a class="ml" href="Klub.dc.html"><span class="teko" style="font-size: 50px; line-height: 0.9">KLUB <span class="dev" style="font-size: 22px; font-weight: 400; color: #B4532A">क्लब</span></span><span class="mono" style="font-size: 18px">→</span></a>
+<a class="ml" href="Home.dc.html"><span class="teko" style="font-size: 50px; line-height: 0.9">STORIES</span><span class="mono" style="font-size: 18px">→</span></a>
+</div>
+
+<div style="padding: 18px 20px 0; display: flex; flex-direction: column; gap: 10px">
+<span class="mono" style="font-size: 11px; letter-spacing: 0.08em; color: #5E5A54">SHOP BY CITY</span>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<span class="mono" style="font-size: 12px; padding: 8px 12px; border-radius: 999px; background: #1C1714; color: #FFFFFF">LKO</span>
+<span class="mono" style="font-size: 12px; padding: 8px 12px; border-radius: 999px; background: #C46A5A; color: #FFFFFF">JPR</span>
+<span class="mono" style="font-size: 12px; padding: 8px 12px; border-radius: 999px; background: #E3A21A">KNP</span>
+<span class="mono" style="font-size: 12px; padding: 8px 12px; border-radius: 999px; border: 1.5px solid #1C1714">DEL</span>
+<span class="mono" style="font-size: 12px; padding: 8px 12px; border-radius: 999px; background: #B4532A; color: #FFFFFF">BOM</span>
+<span class="mono" style="font-size: 12px; padding: 8px 12px; border-radius: 999px; background: #2F4A35; color: #FFFFFF">BLR</span>
+</div>
+<div class="mono" style="display: flex; gap: 18px; font-size: 12px; padding-top: 8px; color: #3C3934"><span onClick="{{help}}" style="cursor: pointer">TRACK ORDER</span><span onClick="{{help}}" style="cursor: pointer">REPAIRS</span><span onClick="{{help}}" style="cursor: pointer">HELP</span></div>
+</div>
+
+<a href="Klub.dc.html" style="margin: auto 16px 12px; background: #E3A21A; border-radius: 18px; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: #1C1714; position: relative; overflow: visible">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="mono" style="font-size: 10px; letter-spacing: 0.06em">SIGNED IN · KLUB</span>
+<span class="teko" style="font-size: 46px; line-height: 0.8; color: #B4532A">#0127</span>
+<span class="mono" style="font-size: 11px">DROP 002 VOTE IS OPEN →</span>
+</div>
+<div class="peek" style="margin-top: -60px"><dc-import name="Gathri" size="104" mood="wink" color="#1C1714" bg="#E3A21A" hint-size="89px,104px"></dc-import></div>
+</a>
+
+<a href="../Home-desktop-v2/HomeMustard.dc.html?view=desktop" class="mono" style="font-size: 11px; color: #5E5A54; text-align: center; padding: 4px 0 calc(16px + env(safe-area-inset-bottom, 0px))">VIEW DESKTOP SITE →</a>
+<dc-import name="GathriLauncher" page="home" is-open="{{chat}}" on-open="{{help}}" on-close="{{closeChat}}" compact="true" hide-button="true" hint-size="1px,1px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { chat: false }; }
+  renderVals() {
+    return {
+      chat: this.state.chat,
+      help: () => this.setState({ chat: true }),
+      closeChat: () => this.setState({ chat: false }),
+      close: (e) => { try { if (document.referrer && document.referrer.indexOf(location.host) > -1 && history.length > 1) { e.preventDefault(); history.back(); } } catch (err) {} }
+    };
+  }
+}
+</script>
+</body>
+</html>

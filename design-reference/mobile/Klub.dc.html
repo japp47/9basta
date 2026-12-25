@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#B4532A">
+<title>9Basta — The Klub</title>
+<script>/* 9basta: big screens open the desktop view */(function(){var v=null;try{var q=location.search;if(q.indexOf('view=desktop')>-1)sessionStorage.setItem('9b-view','desktop');if(q.indexOf('view=mobile')>-1)sessionStorage.setItem('9b-view','mobile');v=sessionStorage.getItem('9b-view')}catch(e){}var phone=(screen.width<=820)||(window.matchMedia&&matchMedia('(max-width: 820px)').matches);if(v==='mobile')return;if(v==='desktop'||(screen.width>820&&window.innerWidth>820)){location.replace('../Klub%20%E2%80%94%20join%2C%20vote%2C%20chapters-html/Klub.dc.html')}})();</script>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Tiro+Devanagari+Hindi&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF;-webkit-text-size-adjust:100%}
+a{-webkit-tap-highlight-color:transparent}
+.mono{font-family:'IBM Plex Mono',monospace}
+.teko{font-family:'Teko',sans-serif;font-weight:600}
+.dev{font-family:'Tiro Devanagari Hindi',serif}
+@keyframes fill-bar{from{width:0}}
+.bar-fill{animation:fill-bar 1.6s cubic-bezier(.2,.8,.2,1) both .3s}
+.hs{display:flex;gap:12px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none}
+.cchip{flex:none;height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #1C1714;display:flex;align-items:center;gap:6px;font-family:'IBM Plex Mono',monospace;font-size:12px;cursor:pointer}
+.perk{display:flex;flex-direction:column;gap:4px;padding:16px 0;border-bottom:1px solid rgba(28,23,20,.15)}
+@keyframes swing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(5deg)}}
+.sw1{animation:swing 3s ease-in-out infinite;transform-origin:50% 0}
+.sw2{animation:swing 3.6s ease-in-out infinite reverse;transform-origin:50% 0}
+.kcard{transform:rotate(-2deg);transition:transform .4s}
+</style>
+</helmet>
+<div style="width: 100%; max-width: 480px; margin: 0 auto; background: #FFFFFF; color: #1C1714; font-family: 'Instrument Sans', sans-serif; position: relative; min-height: 100vh">
+
+<div style="height: 58px; display: flex; align-items: center; padding: 0 12px; border-bottom: 1px solid #E7E2D8; background: #FFFFFF; position: sticky; top: 0; z-index: 20">
+<a href="Menu.dc.html" aria-label="Open menu" style="width: 44px; height: 44px; display: flex; flex-direction: column; justify-content: center; gap: 5px; padding-left: 8px; box-sizing: border-box"><span style="width: 22px; height: 2px; background: #1C1714"></span><span style="width: 16px; height: 2px; background: #1C1714"></span><span style="width: 22px; height: 2px; background: #1C1714"></span></a>
+<a href="Home.dc.html" aria-label="9Basta home" style="flex: 1; display: flex; justify-content: center; align-items: center; gap: 8px; text-decoration: none">
+<dc-import name="Gathri" size="28" color="#1C1714" bg="#FFFFFF" blink="true" hint-size="24px,28px"></dc-import>
+<dc-import name="Wordmark" size="20" color="#1C1714" bg="#FFFFFF" hint-size="67px,20px"></dc-import>
+</a>
+<span style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; position: relative"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 8 H18 L17 20 H5 Z" fill="none" stroke="#1C1714" stroke-width="1.8" stroke-linejoin="round"></path><path d="M8 8 V6 Q8 2.5 11 2.5 Q14 2.5 14 6 V8" fill="none" stroke="#1C1714" stroke-width="1.8"></path></svg><span style="position: absolute; top: 6px; right: 4px; width: 15px; height: 15px; border-radius: 50%; background: #B4532A; color: #FFFFFF; font-family: 'IBM Plex Mono', monospace; font-size: 9px; display: flex; align-items: center; justify-content: center">1</span></span>
+</div>
+
+<div style="background: linear-gradient(180deg, #FFFFFF 0%, #FCEBC4 55%, #E3A21A 100%); padding: 20px 16px 28px; display: flex; flex-direction: column; gap: 14px">
+<span class="mono" style="font-size: 11px; letter-spacing: 0.08em">THE KLUB · <span class="dev" style="font-size: 14px; letter-spacing: 0">क्लब</span> · FREE, FOREVER</span>
+<h1 class="teko" style="margin: 0; font-size: 62px; line-height: 0.8">YOUR NUMBER IS WAITING.</h1>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3C3934">Join free and get a member number that is never reissued. Early drops, a vote on what we make, and city chapters you can actually show up to.</p>
+
+<div class="kcard" style="margin-top: 6px; height: 214px; background: #FFFFFF; border-radius: 16px; padding: 10px; box-sizing: border-box; position: relative; overflow: hidden; box-shadow: 0 7px 0 #1C1714">
+<div style="position: absolute; right: -18px; bottom: -44px; transform: rotate(-10deg)"><dc-import name="Gathri" size="160" mood="{{mood}}" color="#E3A21A" bg="#FFFFFF" motif="{{motif}}" hint-size="137px,160px"></dc-import></div>
+<div style="height: 100%; border: 1.5px dashed #1C1714; border-radius: 10px; box-sizing: border-box; padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between; position: relative">
+<div style="display: flex; align-items: center; gap: 8px"><dc-import name="Wordmark" size="18" color="#1C1714" bg="#FFFFFF" hint-size="60px,18px"></dc-import><span class="dev" style="font-size: 15px">क्लब</span><span class="mono" style="font-size: 9px">· KLUB</span></div>
+<span class="teko" style="font-size: 82px; line-height: 0.76; color: #B4532A">#1285</span>
+<div style="display: flex; gap: 20px" class="mono"><div><div style="font-size: 8px; opacity: 0.7">MEMBER</div><span style="font-size: 11px">{{nameShown}}</span></div><div><div style="font-size: 8px; opacity: 0.7">CHAPTER</div><span style="font-size: 11px">{{chapter}}</span></div></div>
+</div>
+<div style="position: absolute; top: 14px; right: 14px; width: 62px; height: 62px; border-radius: 50%; border: 2px solid #B4532A; color: #B4532A; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(12deg)"><span class="dev" style="font-size: 11px; line-height: 1">संस्थापक</span><span class="mono" style="font-size: 7px">FOUNDER</span></div>
+</div>
+</div>
+
+<div style="background: #E3A21A; padding: 6px 16px 28px; display: flex; flex-direction: column; gap: 12px">
+<span class="mono" style="font-size: 11px; letter-spacing: 0.08em">01 · YOUR NAME</span>
+<input value="{{name}}" onChange="{{onName}}" maxlength="16" placeholder="Name on your card" style="height: 52px; border-radius: 12px; border: 1.5px solid #1C1714; padding: 0 16px; font-family: 'IBM Plex Mono', monospace; font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; background: #FFFFFF; outline: none; width: 100%; box-sizing: border-box">
+<span class="mono" style="font-size: 11px; letter-spacing: 0.08em; padding-top: 4px">02 · YOUR CITY</span>
+<div class="hs" style="padding: 0; margin: 0 -16px; padding-left: 16px; padding-right: 16px">
+<sc-for list="{{cities}}" as="c" hint-placeholder-count="6">
+<span class="cchip" onClick="{{c.pick}}" style="background: {{c.bg}}; color: {{c.fg}}">{{c.code}} <span class="dev" style="font-size: 13px">{{c.dev}}</span></span>
+</sc-for>
+</div>
+<span onClick="{{join}}" class="mono" style="margin-top: 6px; height: 54px; border-radius: 999px; background: #1C1714; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; letter-spacing: 0.06em; cursor: pointer">{{joinLabel}}</span>
+<span class="mono" style="font-size: 11px; text-align: center">{{foundLeft}} FOUNDING SPOTS LEFT · 1,284 MEMBERS</span>
+</div>
+
+<div style="padding: 28px 16px 8px; display: flex; flex-direction: column">
+<span class="mono" style="font-size: 11px; letter-spacing: 0.08em; color: #B4532A">WHAT YOUR NUMBER GETS YOU</span>
+<h2 class="teko" style="margin: 6px 0 4px; font-size: 44px; line-height: 0.85">NO POINTS. NO TIERS. JUST IN.</h2>
+<div class="perk"><span class="teko" style="font-size: 34px; line-height: 0.85; color: #B4532A">24H</span><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 600">24 hours early</span><span style="font-size: 13px; line-height: 1.45; color: #3C3934">Every drop opens to the Klub a day before the public. Drop 001 was 62% Klub.</span></div></div>
+<div class="perk"><span class="teko" style="font-size: 34px; line-height: 0.85; color: #B4532A">VOTE</span><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 600">You pick what's next</span><span style="font-size: 13px; line-height: 1.45; color: #3C3934">Vote on colours, cities and the next bag. Mitti won with 1,042 votes.</span></div></div>
+<div class="perk"><span class="teko" style="font-size: 34px; line-height: 0.85; color: #B4532A">TAGS</span><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 600">Chapters &amp; tags</span><span style="font-size: 13px; line-height: 1.45; color: #3C3934">Meet up in your city. Chapter tags can't be bought, only earned there.</span></div></div>
+<div class="perk" style="border-bottom: none"><span class="teko" style="font-size: 34px; line-height: 0.85; color: #B4532A">#0001</span><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 600">Founding badge</span><span style="font-size: 13px; line-height: 1.45; color: #3C3934">The first 2,000 members get the <span class="dev">संस्थापक</span> stamp on their card. Forever.</span></div></div>
+</div>
+
+<div style="margin: 12px 16px 0; background: #1C1714; color: #FFFFFF; border-radius: 20px; padding: 20px 16px; display: flex; flex-direction: column; gap: 12px">
+<span class="mono" style="font-size: 10px; letter-spacing: 0.08em; color: #E3A21A">● LIVE VOTE · CLOSES SUNDAY 9 PM</span>
+<h2 class="teko" style="margin: 0; font-size: 38px; line-height: 0.85">DROP 002: COMMUTE 18L. WHICH COLOUR?</h2>
+<span style="font-size: 13px; line-height: 1.45; color: #CFC9BE">One vote per member number. The winner gets made in 300.</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{options}}" as="o" hint-placeholder-count="2">
+<div onClick="{{o.vote}}" style="background: {{o.cardBg}}; color: #1C1714; border: 1.5px solid #CFC9BE; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; box-shadow: {{o.shadow}}">
+<div style="height: 130px; display: flex; align-items: center"><dc-import name="Bag" size="120" colour="{{o.colour}}" hint-size="95px,120px"></dc-import></div>
+<span class="teko" style="font-size: 26px; line-height: 0.85; color: {{o.txt}}">{{o.label}} <span class="dev" style="font-size: 14px">{{o.dev}}</span></span>
+<div style="width: 100%; height: 6px; border-radius: 999px; background: rgba(207,201,190,.35); overflow: hidden"><div style="width: {{o.pct}}%; height: 100%; background: {{o.bar}}"></div></div>
+<span class="mono" style="font-size: 10px; color: {{o.txt}}">{{o.pct}}% · {{o.cta}}</span>
+</div>
+</sc-for>
+</div>
+<span class="mono" style="font-size: 10px; color: #CFC9BE; text-align: center">{{votes}} VOTES SO FAR</span>
+</div>
+
+<div style="padding: 32px 0 12px">
+<div style="padding: 0 16px; display: flex; flex-direction: column; gap: 4px">
+<span class="mono" style="font-size: 11px; letter-spacing: 0.08em; color: #B4532A">CHAPTERS</span>
+<h2 class="teko" style="margin: 0; font-size: 44px; line-height: 0.85">SIX CITIES SO FAR. YOURS NEXT?</h2>
+</div>
+<div class="hs" style="padding-top: 6px; padding-bottom: 8px; align-items: flex-start">
+<sc-for list="{{chapters}}" as="c" hint-placeholder-count="6">
+<div class="{{c.cls}}" style="flex: none; display: flex; flex-direction: column; align-items: center; width: 92px">
+<div style="width: 2px; height: {{c.str}}px; background: #1C1714"></div>
+<div style="width: 84px; height: 136px; background: {{c.bg}}; color: {{c.fg}}; clip-path: polygon(22% 0,78% 0,100% 16%,100% 100%,0 100%,0 16%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-shadow: inset 0 0 0 1.5px rgba(28,23,20,.25)">
+<div style="width: 10px; height: 10px; border-radius: 50%; background: #FFFFFF"></div>
+<dc-import name="Gathri" size="34" color="{{c.fg}}" bg="{{c.bg}}" motif="{{c.motif}}" hint-size="29px,34px"></dc-import>
+<span class="teko" style="font-size: 26px; line-height: 0.85">{{c.code}}</span>
+<span class="dev" style="font-size: 12px">{{c.dev}}</span>
+</div>
+<span class="mono" style="font-size: 10px; padding-top: 6px">{{c.members}} IN</span>
+</div>
+</sc-for>
+</div>
+<div style="padding: 10px 16px 28px">
+<span class="mono" style="height: 50px; border-radius: 999px; border: 1.5px solid #1C1714; display: flex; align-items: center; justify-content: center; font-size: 12px; letter-spacing: 0.06em">START A CHAPTER · 50 MEMBERS →</span>
+</div>
+</div>
+
+<div style="background: #1C1714; color: #CFC9BE; padding: 28px 16px calc(28px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 10px"><dc-import name="Gathri" size="36" color="#E3A21A" bg="#1C1714" hint-size="31px,36px"></dc-import><dc-import name="Wordmark" size="24" color="#F7F4EE" bg="#1C1714" hint-size="81px,24px"></dc-import></div>
+<div class="mono" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; font-size: 12px"><a href="Shop.dc.html" style="color: #CFC9BE; text-decoration: none">SHOP</a><a href="Klub.dc.html" style="color: #CFC9BE; text-decoration: none">KLUB</a><a href="Product.dc.html" style="color: #CFC9BE; text-decoration: none">MAKE IT YOURS</a><a href="Home.dc.html" style="color: #CFC9BE; text-decoration: none">TRACK ORDER</a><a href="Home.dc.html" style="color: #CFC9BE; text-decoration: none">REPAIRS</a><a href="Home.dc.html" style="color: #CFC9BE; text-decoration: none">CONTACT</a></div>
+<span class="dev" style="font-size: 18px; color: #E3A21A">बस्ता, बड़ा हो गया।</span>
+<a href="../Klub%20%E2%80%94%20join%2C%20vote%2C%20chapters-html/Klub.dc.html?view=desktop" class="mono" style="font-size: 11px; color: #8E8880">VIEW DESKTOP SITE →</a>
+</div>
+
+<dc-import name="GathriLauncher" page="klub" is-open="{{chat}}" on-open="{{openChat}}" on-close="{{closeChat}}" compact="true" hint-size="1px,1px"></dc-import>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { name: '', city: 'lko', joined: false, voted: null, chat: false }; }
+  renderVals() {
+    const s = this.state;
+    const C = [
+      { id: 'lko', code: 'LKO', name: 'LUCKNOW', dev: 'लखनऊ', bg: '#1C1714', fg: '#FFFFFF', members: 312 },
+      { id: 'jpr', code: 'JPR', name: 'JAIPUR', dev: 'जयपुर', bg: '#C46A5A', fg: '#FFFFFF', members: 188 },
+      { id: 'knp', code: 'KNP', name: 'KANPUR', dev: 'कानपुर', bg: '#E3A21A', fg: '#1C1714', members: 241 },
+      { id: 'del', code: 'DEL', name: 'DELHI', dev: 'दिल्ली', bg: '#F7F4EE', fg: '#1C1714', members: 205 },
+      { id: 'bom', code: 'BOM', name: 'MUMBAI', dev: 'मुंबई', bg: '#B4532A', fg: '#FFFFFF', members: 126 },
+      { id: 'blr', code: 'BLR', name: 'BENGALURU', dev: 'बेंगलुरु', bg: '#2F4A35', fg: '#FFFFFF', members: 212 }
+    ];
+    const cur = C.find((c) => c.id === s.city) || C[0];
+    const cities = C.map((c) => Object.assign({}, c, {
+      bg: s.city === c.id ? '#1C1714' : '#FFFFFF', fg: s.city === c.id ? '#FFFFFF' : '#1C1714',
+      pick: () => this.setState({ city: c.id })
+    }));
+    const base = { neel: 612, kesar: 498 };
+    const counts = { neel: base.neel + (s.voted === 'neel' ? 1 : 0), kesar: base.kesar + (s.voted === 'kesar' ? 1 : 0) };
+    const tot = counts.neel + counts.kesar;
+    const options = [
+      { id: 'neel', label: 'NEEL', dev: 'नील', colour: 'ink', bar: '#6C7BFF' },
+      { id: 'kesar', label: 'KESAR', dev: 'केसर', colour: 'terra', bar: '#E3A21A' }
+    ].map((o) => Object.assign({}, o, {
+      pct: Math.round(counts[o.id] * 100 / tot),
+      cardBg: s.voted === o.id ? '#FFFFFF' : 'transparent',
+      txt: s.voted === o.id ? '#1C1714' : '#FFFFFF',
+      shadow: s.voted === o.id ? '0 5px 0 #E3A21A' : 'none',
+      cta: s.voted === o.id ? '✓ YOUR VOTE' : (s.voted ? 'VOTES' : 'TAP TO VOTE'),
+      vote: () => this.setState({ voted: o.id })
+    }));
+    const chapters = C.map((c, i) => Object.assign({}, c, { motif: c.id, cls: i % 2 ? 'sw2' : 'sw1', str: [30, 52, 38, 60, 34, 48][i] }));
+    return {
+      chat: s.chat, openChat: () => this.setState({ chat: true }), closeChat: () => this.setState({ chat: false }),
+      name: s.name, nameShown: s.name ? s.name.toUpperCase() : 'YOUR NAME',
+      onName: (e) => this.setState({ name: (e.target.value || '').slice(0, 16) }),
+      cities: cities, chapter: cur.code, motif: s.city,
+      mood: s.joined ? 'happy' : 'calm',
+      joinLabel: s.joined ? '✓ YOU’RE #1285 · WELCOME' : 'GET MY NUMBER →',
+      join: () => this.setState({ joined: true }),
+      foundLeft: s.joined ? 715 : 716,
+      options: options, votes: tot.toLocaleString('en-IN'), chapters: chapters
+    };
+  }
+}
+</script>
+</body>
+</html>

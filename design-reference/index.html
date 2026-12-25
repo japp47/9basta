@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9Basta</title>
+<script>
+(function(){
+  var v=null;try{var q=location.search;if(q.indexOf('view=desktop')>-1)sessionStorage.setItem('9b-view','desktop');if(q.indexOf('view=mobile')>-1)sessionStorage.setItem('9b-view','mobile');v=sessionStorage.getItem('9b-view')}catch(e){}var phone=(screen.width<=820)||(window.matchMedia&&matchMedia('(max-width: 820px)').matches);
+  var mobile = v === 'mobile' || (v !== 'desktop' && phone);
+  location.replace(mobile ? 'mobile/Home.dc.html' : 'Home-desktop-v2/HomeMustard.dc.html');
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=Home-desktop-v2/HomeMustard.dc.html"></noscript>
+</head>
+<body>
+<p><a href="Home-desktop-v2/HomeMustard.dc.html">Continue to 9Basta</a> · <a href="mobile/Home.dc.html">Mobile view</a></p>
+</body>
+</html>

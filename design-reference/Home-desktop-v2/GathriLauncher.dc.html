@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ask Gathri — launcher on every page</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes gl-say{0%{opacity:0;transform:translateY(8px) scale(.96)}100%{opacity:1;transform:none}}
+.gl-say{animation:gl-say .5s cubic-bezier(.2,.8,.2,1) both 1.5s}
+.gl-btn{transition:transform .2s}
+.gl-btn:hover{transform:translateY(-3px) rotate(-6deg)}
+@keyframes gl-drawer{from{transform:translateX(100%)}to{transform:none}}
+@keyframes gl-sheet{from{transform:translateY(100%)}to{transform:none}}
+.gl-drawer{animation:gl-drawer .35s cubic-bezier(.2,.8,.2,1) both}
+.gl-sheet{animation:gl-sheet .35s cubic-bezier(.2,.8,.2,1) both}
+</style>
+</helmet>
+<div style="font-family: 'Instrument Sans', sans-serif; color: #1C1714">
+<sc-if value="{{showButton}}" hint-placeholder-val="{{ true }}">
+<div style="position: fixed; right: {{right}}px; bottom: {{bottom}}px; z-index: 60; display: flex; align-items: flex-end; gap: 12px">
+<sc-if value="{{nudge}}" hint-placeholder-val="{{ true }}">
+<div class="gl-say" style="background: #FFFFFF; border: 1.5px solid #1C1714; border-radius: 16px 16px 4px 16px; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start; box-shadow: 0 4px 0 #1C1714; margin-bottom: 16px; max-width: 250px">
+<div style="display: flex; flex-direction: column; gap: 4px; cursor: pointer" onClick="{{open}}">
+<span style="font-size: 15px; font-weight: 600; line-height: 1.3">{{nudgeTitle}}</span>
+<span style="font-size: 13px; color: #5E5A54; line-height: 1.35">{{nudgeSub}}</span>
+</div>
+<span onClick="{{dismiss}}" aria-label="Dismiss" style="cursor: pointer; font-size: 14px; color: #5E5A54">✕</span>
+</div>
+</sc-if>
+<div class="gl-btn" onClick="{{open}}" aria-label="Ask Gathri" style="width: {{btn}}px; height: {{btn}}px; border-radius: 50%; background: #E3A21A; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 6px 0 #1C1714">
+<dc-import name="Gathri" size="{{btnG}}" color="#1C1714" bg="#E3A21A" blink="true" hint-size="39px,46px"></dc-import>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 70; display: flex; justify-content: flex-end; align-items: flex-end">
+<div onClick="{{close}}" style="position: absolute; inset: 0; background: rgba(28,23,20,0.35)"></div>
+<div class="{{panelCls}}" style="position: relative; width: {{panelW}}; height: {{panelH}}; overflow: hidden; border-radius: {{panelR}}"><dc-import name="GathriDrawer" page="{{page}}" compact="{{compact}}" on-close="{{close}}" hint-size="420px,100%"></dc-import></div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"page":{"editor":"enum","default":"home","options":["home","shop","product","klub"]},"isOpen":{"editor":"boolean","default":false},"compact":{"editor":"boolean","default":false},"hideButton":{"editor":"boolean","default":false},"onOpen":{"editor":null},"onClose":{"editor":null},"$preview":{"width":420,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { dismissed: false }; }
+  renderVals() {
+    const page = this.props.page || 'home';
+    const isOpen = this.props.isOpen === true || this.props.isOpen === 'true';
+    const compact = this.props.compact === true || this.props.compact === 'true';
+    const hide = this.props.hideButton === true || this.props.hideButton === 'true';
+    const N = {
+      home: ['Bag chunne mein help chahiye?', 'Size, laptop fit, your order. Ask me.'],
+      shop: ['Compare karna hai?', 'Tell me your day, I’ll narrow it to one bag.'],
+      product: ['Will your laptop fit?', 'Ask me anything about the Core 22L.'],
+      klub: ['Klub sawaal?', 'Tags, votes, meetups. Main hoon na.']
+    };
+    const n = N[page] || N.home;
+    return {
+      page: page, compact: compact ? 'true' : 'false', isOpen: isOpen,
+      showButton: !hide && !isOpen,
+      nudge: !this.state.dismissed && !isOpen && !compact,
+      nudgeTitle: n[0], nudgeSub: n[1],
+      right: compact ? 16 : 28, bottom: compact ? 104 : 28,
+      btn: compact ? 56 : 72, btnG: compact ? 36 : 46,
+      panelCls: compact ? 'gl-sheet' : 'gl-drawer',
+      panelW: compact ? '100%' : '420px', panelH: compact ? '88%' : '100%', panelR: compact ? '20px 20px 0 0' : '0',
+      open: () => { this.setState({ dismissed: true }); if (typeof this.props.onOpen === 'function') this.props.onOpen(); },
+      close: () => { if (typeof this.props.onClose === 'function') this.props.onClose(); },
+      dismiss: () => this.setState({ dismissed: true })
+    };
+  }
+}
+</script>
+</body>
+</html>
