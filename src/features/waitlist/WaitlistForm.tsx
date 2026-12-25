@@ -12,11 +12,13 @@ import { useJoinWaitlist } from './useJoinWaitlist';
 interface WaitlistFormProps {
   colour: JaaliColourId;
   charms: readonly CharmId[];
+  /** The button: clay on quiet grounds, black where the ground is already warm. */
+  tone?: 'primary' | 'ink';
   className?: string;
 }
 
 /** The Drop 001 waitlist: one field. Keeps what was typed when it fails. */
-export function WaitlistForm({ colour, charms, className }: WaitlistFormProps) {
+export function WaitlistForm({ colour, charms, tone = 'primary', className }: WaitlistFormProps) {
   const [contact, setContact] = useState('');
   const [error, setError] = useState<string | undefined>();
   const waitlist = useJoinWaitlist();
@@ -54,7 +56,7 @@ export function WaitlistForm({ colour, charms, className }: WaitlistFormProps) {
         error={error}
         className="flex-1"
       />
-      <Button type="submit" variant="primary" isLoading={waitlist.isPending} className="sm:mt-[26px]">
+      <Button type="submit" variant={tone} isLoading={waitlist.isPending} className="sm:mt-[26px]">
         Join the waitlist
       </Button>
     </form>

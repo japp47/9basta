@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { BagIllustration } from '@/components/brand/BagIllustration';
 import { Gathri } from '@/components/brand/Gathri';
 import { Button } from '@/components/ui/Button';
 import { ButtonLink } from '@/components/ui/ButtonLink';
@@ -13,67 +12,48 @@ import { PatchPicker } from '@/features/builder/components/PatchPicker';
 import { buildTotal } from '@/features/builder/pricing';
 import { cleanEmbroidery } from '@/features/builder/schemas';
 import { formatInr } from '@/lib/format';
-
-const WEEK_MAX = 120;
-/** Gathri's scripted pick for "tell me your week". */
-const GATHRI_PICK = { colour: 'neem', patch: 'knp' } as const satisfies { colour: BagColourId; patch: PatchId };
+import { NameStage } from './NameStage';
+import { GATHRI_PICKS } from './stageLook';
 
 export function MakeItYoursTeaser() {
   const [colour, setColour] = useState<BagColourId>('ink');
   const [patch, setPatch] = useState<PatchId>('none');
   const [name, setName] = useState('');
-  const [week, setWeek] = useState('');
-  const [hasPicked, setHasPicked] = useState(false);
+  const [pickCount, setPickCount] = useState(0);
   const config = { colour, patch, name, addons: [] };
   const builderHref = `${productPath(CORE_22L_SLUG)}?${toBuildParams(config).toString()}`;
+  const lastPick = pickCount > 0 ? GATHRI_PICKS[(pickCount - 1) % GATHRI_PICKS.length] : undefined;
 
-  function pickForMe() {
-    setColour(GATHRI_PICK.colour);
-    setPatch(GATHRI_PICK.patch);
-    setHasPicked(true);
+  function letGathriPick() {
+    const pick = GATHRI_PICKS[pickCount % GATHRI_PICKS.length];
+    if (!pick) return;
+    setColour(pick.colour);
+    setPatch(pick.patch);
+    setPickCount(pickCount + 1);
   }
 
   return (
-    <section aria-labelledby="make-title" className="py-20">
-      {/* Mobile reads heading, preview, controls; desktop keeps the preview beside both. */}
-      <div className="wrap grid gap-7 lg:grid-cols-2 lg:gap-x-14">
-        <div className="flex flex-col gap-3 lg:col-start-2 lg:row-start-1 lg:self-end">
-          <h2 id="make-title" className="font-display text-display-lg font-bold">
-            Naam tera. Shehar tera. Basta tera.
+    <section aria-labelledby="make-title" className="wrap py-20 lg:py-28">
+      {/* Phones read heading, bag, controls; wide screens keep the bag beside both. */}
+      <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-x-14">
+        <div className="flex flex-col gap-4 lg:col-start-2 lg:row-start-1">
+          <h2 id="make-title" className="headline text-[clamp(2.5rem,1.2rem+3.4vw,4.5rem)]">
+            Your name. <br />
+            Your city. <br />
+            Your bag.
           </h2>
-          <p className="max-w-[520px] text-lg text-body">The Core 22L has no drop date yet. Design yours, post it, and the Klub can vote it in.</p>
+          <p className="max-w-[44ch] text-lg leading-normal text-body">The Core 22L has no drop date yet. Design yours, post it, and the Klub can vote it in.</p>
         </div>
 
-        <div className="relative flex h-[440px] items-center justify-center overflow-hidden rounded-stage border-[3px] border-ink bg-ruled shadow-stamp-lg lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:h-[560px] lg:self-center">
-          <BagIllustration size={420} colour={colour} patch={patch} name={name} showTag className="relative max-sm:scale-90" label="Live preview of your Core 22L" />
-        </div>
+        <NameStage colour={colour} patch={patch} name={name} className="h-[460px] sm:h-[600px] lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:h-auto lg:min-h-[720px]" />
 
-        <div className="flex flex-col gap-7 lg:col-start-2 lg:row-start-2 lg:self-start">
-          <div className="flex flex-col gap-2.5 rounded-card border-[1.5px] border-dashed border-ink bg-paper p-4">
-            <label htmlFor="week" className="flex items-center gap-2.5 text-[15px] font-semibold">
-              <Gathri size={34} mood={hasPicked ? 'happy' : 'calm'} color={BRAND.INK} bg={BRAND.PAPER} />
-              Not sure? Tell Gathri your week.
-            </label>
-            <div className="flex flex-col gap-2 sm:flex-row">
-              <input
-                id="week"
-                value={week}
-                maxLength={WEEK_MAX}
-                onChange={(event) => setWeek(event.target.value)}
-                placeholder="College, gym, trips home to Kanpur…"
-                className="h-[46px] rounded-full sm:flex-1 border-[1.5px] border-line-strong px-4 text-[15px] outline-none focus-visible:border-ink"
-              />
-              <Button variant="ink" size="sm" className="h-[46px]" onClick={pickForMe}>
-                Pick for me
-              </Button>
-            </div>
-            {hasPicked && (
-              <p role="status" className="text-sm leading-relaxed text-body">
-                <strong className="text-ink">Gathri picked:</strong> Neem, because it hides daily dust, and the Kanpur patch, for home. Change anything below.
-              </p>
-            )}
+        <div className="flex flex-col gap-6 lg:col-start-2 lg:row-start-2">
+          <div className="flex flex-col gap-2.5">
+            <h3 className="text-sm font-semibold">
+              Name, embroidered <span className="font-normal text-muted">+{formatInr(PRICES.NAME_EMBROIDERY)}</span>
+            </h3>
+            <NameField value={name} onChange={(value) => setName(cleanEmbroidery(value))} label="Name to embroider" />
           </div>
-
           <div className="flex flex-col gap-2.5">
             <h3 id="teaser-colour" className="text-sm font-semibold">
               Colour
@@ -86,17 +66,20 @@ export function MakeItYoursTeaser() {
             </h3>
             <PatchPicker value={patch} onChange={setPatch} labelledBy="teaser-patch" />
           </div>
-          <div className="flex flex-col gap-2.5">
-            <h3 className="text-sm font-semibold">
-              Name, embroidered <span className="font-normal text-muted">+{formatInr(PRICES.NAME_EMBROIDERY)}</span>
-            </h3>
-            <NameField value={name} onChange={(value) => setName(cleanEmbroidery(value))} label="Name to embroider" />
+          <div className="flex min-h-14 items-center gap-3">
+            <Gathri size={38} mood={lastPick ? 'happy' : 'calm'} color={BRAND.INK} bg={BRAND.CHALK} />
+            <p role="status" className="flex-1 text-sm leading-snug text-body">
+              {lastPick ? lastPick.why : 'Not sure? Gathri has opinions.'}
+            </p>
+            <Button variant="outline" size="sm" onClick={letGathriPick}>
+              {lastPick ? 'Pick again' : 'Let Gathri pick'}
+            </Button>
           </div>
-          <div className="flex flex-wrap items-center gap-5">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <ButtonLink to={builderHref} variant="ink">
               Continue in the builder
             </ButtonLink>
-            <span className="tabular-nums text-sm">{formatInr(buildTotal(config))}</span>
+            <span className="text-base font-semibold tabular-nums">{formatInr(buildTotal(config))}</span>
           </div>
         </div>
       </div>

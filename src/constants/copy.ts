@@ -1,19 +1,20 @@
+import type { CharmId } from './jaali';
+
 /**
  * The brand's voice in one place: casual, Hinglish where it lands, never shouty.
  * Hindi lines carry lang="hi" wherever they are rendered.
  */
 export const BRAND_LINE_HI = 'बस्ता, बड़ा हो गया।';
 
-/** The running strip above the footer. Each line stands on its own. */
+/** The running strip above the footer: plain English, each line true on its own, with a charm after it. */
 export const TAGLINES = [
-  { id: 'bas', text: 'Bas, ek basta.' },
-  { id: 'hi', text: BRAND_LINE_HI, lang: 'hi' },
-  { id: 'scenes', text: 'College. Commute. Ghar wapsi.' },
-  { id: 'khatam', text: 'Only 300. Phir khatam.' },
-  { id: 'naam', text: 'Naam tera, basta tera.' },
-  { id: 'zip', text: 'Zip toota? Free mein theek.' },
-  { id: 'klub', text: 'Designed by the Klub, not a boardroom.' },
-] as const;
+  { id: 'scenes', text: 'One bag. Every scene.', charm: 'rocket' },
+  { id: 'chai', text: 'Press in your chai.', charm: 'chai' },
+  { id: 'zip', text: 'Zip broke? We fix it free.', charm: 'auto' },
+  { id: 'name', text: 'Your name on the pocket.', charm: 'kamal' },
+  { id: 'klub', text: 'Designed by the Klub.', charm: 'train' },
+  { id: 'sunday', text: 'Sundays are for Chhutti.', charm: 'patang' },
+] as const satisfies readonly { id: string; text: string; charm: CharmId }[];
 
 /** Shown on a public build that still runs on the mock API. */
 export const PREVIEW_ANNOUNCEMENT = 'Preview site. Nothing you type here is saved yet.';

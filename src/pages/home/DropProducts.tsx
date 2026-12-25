@@ -20,7 +20,7 @@ export function DropProducts() {
     <section aria-labelledby="drop-title" className="wrap pb-24">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div className="flex max-w-2xl flex-col gap-3">
-          <h2 id="drop-title" className="font-display text-display-md font-bold">
+          <h2 id="drop-title" className="headline text-display-md">
             On sale now.
           </h2>
           <p className="text-lg text-body">Every bag is numbered. When the last one goes, it goes into the archive.</p>

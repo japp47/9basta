@@ -36,7 +36,7 @@ export default tseslint.config(
   },
   {
     // React Three Fiber renders three.js props (position, args, intensity…) that jsx-a11y does not know.
-    files: ['src/features/bag3d/**/*.tsx'],
+    files: ['src/features/bag3d/**/*.tsx', 'src/features/chhutti/scene/**/*.tsx'],
     rules: { 'react/no-unknown-property': 'off' },
   },
 );

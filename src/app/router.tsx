@@ -17,6 +17,7 @@ export const routes = [
           { path: ROUTES.SHOP, lazy: async () => ({ Component: (await import('@/pages/ShopPage')).ShopPage }) },
           { path: ROUTES.PRODUCT, lazy: async () => ({ Component: (await import('@/pages/ProductPage')).ProductPage }) },
           { path: ROUTES.KLUB, lazy: async () => ({ Component: (await import('@/pages/KlubPage')).KlubPage }) },
+          { path: ROUTES.CHHUTTI, handle: { ground: 'night' }, lazy: async () => ({ Component: (await import('@/pages/ChhuttiPage')).ChhuttiPage }) },
           { path: '*', lazy: async () => ({ Component: (await import('@/pages/NotFoundPage')).NotFoundPage }) },
         ],
       },

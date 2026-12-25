@@ -3,6 +3,7 @@ import { env } from '@/config/env';
 import { HTTP_STATUS } from '@/constants/http';
 import { ENDPOINTS } from '@/api/endpoints';
 import { BUILD_SORTS, ShareBuildRequestSchema, type CommunityBuild } from '@/features/community/schemas';
+import { RegisterRequestSchema } from '@/features/chhutti/schemas';
 import { JoinRequestSchema, SubscribeRequestSchema, type Chapters, type Meetup, type Vote } from '@/features/klub/schemas';
 import { WaitlistRequestSchema } from '@/features/waitlist/schemas';
 import { addMember, createDb, type MockDb } from './db';
@@ -87,6 +88,14 @@ export function createHandlers(db: MockDb = createDb()) {
       await latency();
       const parsed = SubscribeRequestSchema.safeParse(await request.json());
       if (!parsed.success) return HttpResponse.json({ fieldErrors: fieldErrors(parsed.error.issues) }, { status: HTTP_STATUS.UNPROCESSABLE });
+      return HttpResponse.json({ ok: true });
+    }),
+
+    http.post(url(ENDPOINTS.CHHUTTI_REGISTER), async ({ request }) => {
+      await latency();
+      const parsed = RegisterRequestSchema.safeParse(await request.json());
+      if (!parsed.success) return HttpResponse.json({ fieldErrors: fieldErrors(parsed.error.issues) }, { status: HTTP_STATUS.UNPROCESSABLE });
+      db.register.set(parsed.data.contact.toLowerCase(), parsed.data);
       return HttpResponse.json({ ok: true });
     }),
 

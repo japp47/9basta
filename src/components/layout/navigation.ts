@@ -75,6 +75,7 @@ export const FOOTER_COLUMNS: readonly MenuColumn[] = [
       { label: 'Join free', to: klubSection(SECTION_IDS.KLUB_JOIN) },
       { label: 'Vote on Drop 002', to: klubSection(SECTION_IDS.KLUB_VOTE) },
       { label: 'Community builds', to: klubSection(SECTION_IDS.KLUB_BUILDS) },
+      { label: 'Chhutti run club', to: ROUTES.CHHUTTI },
       { label: 'Meetups', to: klubSection(SECTION_IDS.KLUB_MEETUPS) },
       { label: 'Chapters', to: klubSection(SECTION_IDS.KLUB_CHAPTERS) },
     ],

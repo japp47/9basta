@@ -11,7 +11,7 @@ export function CommunitySection() {
     <section aria-labelledby="community-title" className="wrap py-24">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div className="flex max-w-2xl flex-col gap-3">
-          <h2 id="community-title" className="font-display text-display-md font-bold">
+          <h2 id="community-title" className="headline text-display-md">
             Designed by the Klub.
           </h2>
           <p className="text-body">Members post builds, the Klub upvotes, and the top one goes to a vote for the next drop.</p>

@@ -10,7 +10,7 @@ const PLAN_POWER = 4;
 const TOP = { RISE: 0.52, INSET_X: 0.36, INSET_Z: 0.2 } as const;
 const FOOT = { RISE: 0.2, INSET_X: 0.13, INSET_Z: 0.1 } as const;
 const TURN = Math.PI * 2;
-const AROUND = 112;
+const AROUND = 160;
 
 function lerp(from: number, to: number, t: number): number {
   return from + (to - from) * t;
@@ -52,7 +52,7 @@ export function onBody(angle: number, y: number): Vector3 {
   return new Vector3(Math.sign(c) * Math.abs(c) ** power * halfWidth(y), y, Math.sign(s) * Math.abs(s) ** power * halfDepth(y, s > 0));
 }
 
-function outward(angle: number, y: number): Vector3 {
+export function outward(angle: number, y: number): Vector3 {
   const step = 0.01;
   const around = onBody(angle + step, y).sub(onBody(angle - step, y));
   const up = onBody(angle, y + step).sub(onBody(angle, y - step));
@@ -60,7 +60,7 @@ function outward(angle: number, y: number): Vector3 {
 }
 
 /** Joins rows of points into a smooth, textured surface. */
-function skin(rows: Vector3[][]): BufferGeometry {
+export function skin(rows: Vector3[][]): BufferGeometry {
   const columns = rows[0]?.length ?? 0;
   const positions: number[] = [];
   const uvs: number[] = [];
@@ -89,18 +89,51 @@ function steps(count: number): number[] {
 /** The heights of the body's rings: close together where it curves. */
 function ringHeights(): number[] {
   const foot = steps(10).map((t) => -HALF_HEIGHT + FOOT.RISE * (1 - Math.cos((t * Math.PI) / 2)));
-  const middle = steps(16).map((t) => lerp(-HALF_HEIGHT + FOOT.RISE, HALF_HEIGHT - TOP.RISE, t));
+  const middle = steps(44).map((t) => lerp(-HALF_HEIGHT + FOOT.RISE, HALF_HEIGHT - TOP.RISE, t));
   const dome = steps(18).map((t) => HALF_HEIGHT - TOP.RISE + TOP.RISE * Math.sin((t * Math.PI) / 2));
   return [...foot, ...middle.slice(1), ...dome.slice(1)];
 }
 
-export function createBodyGeometry(): BufferGeometry {
+/**
+ * Angles that cut the bag's outline into equal lengths. Equal angles would bunch up at the corners and leave the flat
+ * front with a few wide strips, which stretches the cloth.
+ */
+function evenAngles(count: number): number[] {
+  const fine = 3000;
+  const start = -Math.PI / 2;
+  const angleAt = (i: number) => start - (i / fine) * TURN;
+  const lengths = [0];
+  let previous = onBody(angleAt(0), 0);
+  for (let i = 1; i <= fine; i += 1) {
+    const point = onBody(angleAt(i), 0);
+    lengths.push((lengths[i - 1] ?? 0) + point.distanceTo(previous));
+    previous = point;
+  }
+  const total = lengths[fine] ?? 1;
+  let at = 0;
+  return steps(count).map((t) => {
+    while (at < fine && (lengths[at] ?? 0) < t * total) at += 1;
+    return angleAt(at);
+  });
+}
+
+/** `shade` darkens the cloth where something is sewn over it: 1 is full light. */
+export function createBodyGeometry(shade: (point: Vector3) => number = () => 1): BufferGeometry {
   // Starts at the middle of the back, so the seam in the fabric texture is behind the straps.
-  const ring = (y: number, scale = 1) => steps(AROUND).map((t) => onBody(-Math.PI / 2 - t * TURN, y).multiply(new Vector3(scale, 1, scale)));
+  const angles = evenAngles(AROUND);
+  const ring = (y: number, scale = 1) => angles.map((angle) => onBody(angle, y).multiply(new Vector3(scale, 1, scale)));
   const heights = ringHeights();
   const floor = heights[0] ?? -HALF_HEIGHT;
   const roof = heights[heights.length - 1] ?? HALF_HEIGHT;
-  return skin([ring(floor, 0), ring(floor, 0.6), ...heights.map((y) => ring(y)), ring(roof, 0.6), ring(roof, 0)]);
+  const geometry = skin([ring(floor, 0), ring(floor, 0.6), ...heights.map((y) => ring(y)), ring(roof, 0.6), ring(roof, 0)]);
+  const position = geometry.getAttribute('position');
+  const colours: number[] = [];
+  for (let i = 0; i < position.count; i += 1) {
+    const light = shade(new Vector3().fromBufferAttribute(position, i));
+    colours.push(light, light, light);
+  }
+  geometry.setAttribute('color', new Float32BufferAttribute(colours, 3));
+  return geometry;
 }
 
 interface Wrap {

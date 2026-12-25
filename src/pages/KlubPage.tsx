@@ -2,6 +2,7 @@ import { Gathri } from '@/components/brand/Gathri';
 import { BRAND } from '@/constants/colours';
 import { FOUNDING_MEMBER_LIMIT } from '@/constants/catalog';
 import { SECTION_IDS } from '@/constants/routes';
+import { ChhuttiBanner } from '@/features/chhutti/components/ChhuttiBanner';
 import { BuildGallery } from '@/features/community/components/BuildGallery';
 import { Chapters } from '@/features/klub/components/Chapters';
 import { JoinPanel } from '@/features/klub/components/JoinPanel';
@@ -21,7 +22,7 @@ export function KlubPage() {
   useDocumentTitle('The Klub: join, vote, build · 9Basta');
   return (
     <>
-      <section id={SECTION_IDS.KLUB_JOIN} aria-label="Join the Klub" className="scroll-mt-4 overflow-hidden bg-sun">
+      <section id={SECTION_IDS.KLUB_JOIN} aria-label="Join the Klub" className="scroll-mt-(--nav-height) lg:scroll-mt-4 overflow-hidden bg-sun">
         <div className="wrap py-16 lg:py-20">
           <JoinPanel />
         </div>
@@ -38,13 +39,13 @@ export function KlubPage() {
           {PERKS.map((perk) => (
             <li key={perk.id} className={cn('flex min-h-[250px] flex-col gap-3 rounded-[20px] p-6', perk.tone)}>
               <Gathri size={64} mood={perk.gathri.mood} color={perk.gathri.color} bg={perk.gathri.bg} />
-              <h3 className="font-display tracking-tight text-5xl leading-none font-semibold">{perk.title}</h3>
+              <h3 className="font-display tracking-tight text-[clamp(1.75rem,4.6vw-1.2rem,3rem)] leading-none font-semibold">{perk.title}</h3>
               <p className={cn('text-[15px] leading-relaxed', perk.muted)}>{perk.body}</p>
             </li>
           ))}
           <li className="flex min-h-[250px] flex-col gap-3 rounded-[20px] border-2 border-ink bg-ruled p-6 pl-16">
             <span className="font-display text-[64px] leading-none font-extrabold font-stretch-condensed text-mitti">#0001</span>
-            <h3 className="font-display tracking-tight text-5xl leading-none font-semibold">Founding badge</h3>
+            <h3 className="font-display tracking-tight text-[clamp(1.75rem,4.6vw-1.2rem,3rem)] leading-none font-semibold">Founding badge</h3>
             <p className="text-[15px] leading-relaxed text-body">
               The first {formatCount(FOUNDING_MEMBER_LIMIT)} members get the{' '}
               <span className="font-dev" lang="hi">
@@ -56,7 +57,9 @@ export function KlubPage() {
         </ul>
       </section>
 
-      <section id={SECTION_IDS.KLUB_MEETUPS} aria-labelledby="meetups-title" className="wrap scroll-mt-4 pb-20">
+      <ChhuttiBanner />
+
+      <section id={SECTION_IDS.KLUB_MEETUPS} aria-labelledby="meetups-title" className="wrap scroll-mt-(--nav-height) lg:scroll-mt-4 pt-20 pb-20">
         <div className="mb-8 flex max-w-2xl flex-col gap-3">
           <h2 id="meetups-title" className="font-display text-display-md font-bold">
             Milte hain: how the Klub meets
@@ -66,13 +69,13 @@ export function KlubPage() {
         <Meetups />
       </section>
 
-      <section id={SECTION_IDS.KLUB_VOTE} aria-label="Live vote" className="scroll-mt-4 bg-paper/60 py-20">
+      <section id={SECTION_IDS.KLUB_VOTE} aria-label="Live vote" className="scroll-mt-(--nav-height) lg:scroll-mt-4 bg-paper/60 py-20">
         <div className="wrap">
           <VotePanel />
         </div>
       </section>
 
-      <section id={SECTION_IDS.KLUB_BUILDS} aria-labelledby="builds-title" className="wrap scroll-mt-4 py-20">
+      <section id={SECTION_IDS.KLUB_BUILDS} aria-labelledby="builds-title" className="wrap scroll-mt-(--nav-height) lg:scroll-mt-4 py-20">
         <div className="mb-8 flex max-w-2xl flex-col gap-3">
           <h2 id="builds-title" className="font-display text-display-md font-bold">
             Builds by the Klub
@@ -82,7 +85,7 @@ export function KlubPage() {
         <BuildGallery />
       </section>
 
-      <section id={SECTION_IDS.KLUB_CHAPTERS} aria-labelledby="chapters-title" className="wrap scroll-mt-4 pt-4 pb-24">
+      <section id={SECTION_IDS.KLUB_CHAPTERS} aria-labelledby="chapters-title" className="wrap scroll-mt-(--nav-height) lg:scroll-mt-4 pt-4 pb-24">
         <div className="mb-10 flex max-w-2xl flex-col gap-3">
           <h2 id="chapters-title" className="font-display text-display-md font-bold">
             Six cities to start. Yours next?
