@@ -3,6 +3,7 @@ import { dirname, join, resolve } from 'node:path';
 import type { Plugin } from 'vite';
 import { PAGE_META, type PageMeta } from '../src/constants/meta.ts';
 import { headTags } from '../src/lib/headTags.ts';
+import { sitemapXml } from '../src/lib/sitemap.ts';
 
 const PLACEHOLDER = '<!--page-meta-->';
 const PAGES: readonly PageMeta[] = Object.values(PAGE_META);
@@ -10,6 +11,7 @@ const PAGES: readonly PageMeta[] = Object.values(PAGE_META);
 /**
  * Gives every page its own HTML file with its own title and share tags: /klub is served from klub.html, and so on.
  * The app inside is the same. Any other address still gets index.html.
+ * It also writes sitemap.xml from the same list, so a new page is in the sitemap as soon as it has its tags.
  */
 export function pageMeta(): Plugin {
   let outDir = 'dist';
@@ -35,6 +37,7 @@ export function pageMeta(): Plugin {
         await mkdir(dirname(file), { recursive: true });
         await writeFile(file, home.replace(homeTags, () => headTags(page)));
       }
+      await writeFile(join(outDir, 'sitemap.xml'), sitemapXml(PAGES));
     },
   };
 }
