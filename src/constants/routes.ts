@@ -4,6 +4,7 @@ export const ROUTES = {
   PRODUCT: '/bags/:slug',
   KLUB: '/klub',
   CHHUTTI: '/klub/chhutti',
+  CONTACT: '/contact',
 } as const;
 
 export const SECTION_IDS = {

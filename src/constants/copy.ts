@@ -24,4 +24,9 @@ export const LIGHTS_ON_LINE = 'Light aa gayi!';
 export const PREVIEW_ANNOUNCEMENT = 'Preview site. Nothing you type here is saved yet.';
 export const PREVIEW_NOT_SAVED = "This is a preview site, so your details weren't saved.";
 
+export const PREVIEW_NO_NUMBER = "This is a preview site, so your name wasn't saved. Roll numbers open with the Klub.";
+export const PREVIEW_VOTING = 'Voting opens with the Klub.';
+export const PREVIEW_BACKING = 'Backing a city opens with the Klub.';
+export const PREVIEW_BUILDS = 'Sharing and upvoting builds opens with the Klub.';
+
 export const FOOTER_LINE = 'One bag for every scene, designed with the Klub.';

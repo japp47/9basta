@@ -2,6 +2,8 @@ import { Link } from 'react-router';
 import { QueryError } from '@/components/feedback/QueryError';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { env } from '@/config/env';
+import { PREVIEW_VOTING } from '@/constants/copy';
 import { klubSection, SECTION_IDS } from '@/constants/routes';
 import { ProductVisual } from '@/features/catalog/components/ProductVisual';
 import { cn } from '@/lib/cn';
@@ -70,14 +72,14 @@ export function VotePanel() {
       <div className="flex flex-col gap-4">
         <p className="flex items-center gap-2 tabular-nums text-xs text-mitti">
           <span className="size-2 rounded-full bg-mitti motion-safe:animate-pulse" aria-hidden="true" />
-          Live vote, {data.closesLabel.toLowerCase()}
+          {env.isPreview ? 'Next vote' : 'Live vote'}, {data.closesLabel.toLowerCase()}
         </p>
         <h2 className="headline text-display-md">
           {data.title}. {data.question}
         </h2>
         <p className="text-base leading-relaxed text-body">One vote per member number. The winner gets made. The other goes to the archive, maybe forever.</p>
-        <p className="tabular-nums text-xs">{votesText(total)}</p>
-        {!canVote && (
+        <p className="tabular-nums text-xs">{env.isPreview ? PREVIEW_VOTING : votesText(total)}</p>
+        {!canVote && !env.isPreview && (
           <p className="text-sm">
             <Link to={klubSection(SECTION_IDS.KLUB_JOIN)} className="font-semibold text-ink underline">
               Join the Klub

@@ -77,6 +77,13 @@ export const PAGE_META = {
     card: '/share/chhutti.jpg',
     cardAlt: 'The words Come out and play in yellow on black. Chhutti Run Club, Delhi NCR and Jaipur.',
   },
+  contact: {
+    path: ROUTES.CONTACT,
+    title: pageTitle('Contact', 'With due respect'),
+    description: 'A question about a bag, the Klub or the run club? Write to us like it is a school leave application, or find us on Instagram at @9basta.in.',
+    card: '/share/home.jpg',
+    cardAlt: 'Four 9Basta backpacks side by side on a bench, above the words Backpacks for backbenchers.',
+  },
 } as const satisfies Record<string, PageMeta>;
 
 export type PageId = keyof typeof PAGE_META;

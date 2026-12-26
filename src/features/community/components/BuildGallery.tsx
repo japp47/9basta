@@ -3,6 +3,8 @@ import { EmptyState } from '@/components/feedback/EmptyState';
 import { QueryError } from '@/components/feedback/QueryError';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { env } from '@/config/env';
+import { PREVIEW_BUILDS } from '@/constants/copy';
 import { CORE_22L_SLUG, productPath } from '@/constants/routes';
 import { useMe } from '@/features/klub/hooks';
 import { cn } from '@/lib/cn';
@@ -43,7 +45,7 @@ export function BuildGallery({ limit, showSort = true }: BuildGalleryProps) {
               </button>
             ))}
           </div>
-          {!isMember && <p className="text-sm text-muted">Join the Klub to upvote and share builds.</p>}
+          {!isMember && <p className="text-sm text-muted">{env.isPreview ? PREVIEW_BUILDS : 'Join the Klub to upvote and share builds.'}</p>}
         </div>
       )}
 

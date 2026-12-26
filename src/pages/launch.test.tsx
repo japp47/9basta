@@ -132,6 +132,16 @@ describe('the shop panel', () => {
   });
 });
 
+describe('the phone menu', () => {
+  it('opens the chat, which has no button of its own on a phone', async () => {
+    const { user } = renderRoute('/shop');
+    await user.click(await screen.findByRole('button', { name: 'Open menu' }));
+    await user.click(within(await screen.findByRole('dialog', { name: 'Menu' })).getByRole('button', { name: 'Ask Gathri' }));
+    expect(await screen.findByRole('dialog', { name: 'Ask Gathri' })).toBeInTheDocument();
+    expect(screen.queryByRole('dialog', { name: 'Menu' })).not.toBeInTheDocument();
+  });
+});
+
 describe('when the drop goes live', () => {
   it('sells the Jaali and shows the real count, with no code change', async () => {
     server.resetHandlers(...createHandlers(createDb({ ...LAUNCH_SEED, drop: { ...LAUNCH_SEED.drop, stage: 'live', sold: 12, nextNumber: 13 } })));

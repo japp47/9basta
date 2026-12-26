@@ -25,9 +25,10 @@ export function SignShirt() {
   const [text, setText] = useState('');
   const [news, setNews] = useState('');
   const [isSaving, setIsSaving] = useState(false);
+  const [isSigning, setIsSigning] = useState(false);
 
   const addLine = useCallback((line: Line) => setMarks((now) => [...now, line]), []);
-  const ink = useInk(canvas, marks, pen, addLine);
+  const ink = useInk(canvas, marks, pen, isSigning, addLine);
 
   function handleWrite(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -74,7 +75,7 @@ export function SignShirt() {
             ref={canvas}
             role="img"
             aria-label="A white school shirt on a hanger, already signed by a few friends. Write on it with your finger or mouse, or type below."
-            className="absolute inset-0 size-full cursor-crosshair touch-none mix-blend-multiply select-none"
+            className={cn('absolute inset-0 size-full cursor-crosshair mix-blend-multiply select-none', isSigning && 'touch-none')}
             style={CLOTH}
             {...ink}
             onPointerCancel={ink.onPointerUp}
@@ -83,6 +84,10 @@ export function SignShirt() {
       </div>
 
       <div className="wrap mt-6 flex flex-col gap-5">
+        {/* The shirt fills half a phone. Until this is pressed a finger on it scrolls the page, like everywhere else. */}
+        <Button variant={isSigning ? 'ink' : 'outline'} onClick={() => setIsSigning(!isSigning)} className="hidden self-start any-pointer-coarse:inline-flex max-sm:self-stretch">
+          {isSigning ? 'Done signing' : 'Sign with your finger'}
+        </Button>
         <div className="flex flex-wrap items-end gap-x-8 gap-y-5">
           <div role="radiogroup" aria-label="Pen" className="flex h-[52px] items-center gap-3">
             {PEN_IDS.map((id) => (

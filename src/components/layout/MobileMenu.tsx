@@ -6,8 +6,12 @@ import { CITIES, CITY_IDS } from '@/constants/catalog';
 import { ROUTES } from '@/constants/routes';
 import { ProductVisual } from '@/features/catalog/components/ProductVisual';
 import { shopHref } from '@/features/catalog/filters';
+import { useGathriChat } from '@/features/gathri-chat/store';
 import { cn } from '@/lib/cn';
 import { MENU_BAGS, PRIMARY_LINKS, SHOP_MENU } from './navigation';
+
+/** One big row of the menu. */
+const ROW = 'border-b border-ink/10 py-2.5 font-display tracking-tight text-3xl font-semibold text-ink';
 
 interface MobileMenuProps {
   open: boolean;
@@ -15,7 +19,12 @@ interface MobileMenuProps {
 }
 
 export function MobileMenu({ open, onOpenChange }: MobileMenuProps) {
+  const openChat = useGathriChat((state) => state.open);
   const close = () => onOpenChange(false);
+  const askGathri = () => {
+    close();
+    openChat();
+  };
   return (
     <Sheet open={open} onOpenChange={onOpenChange} side="full" title="Menu">
       <header className="flex h-[58px] items-center justify-between border-b border-line px-3">
@@ -31,8 +40,8 @@ export function MobileMenu({ open, onOpenChange }: MobileMenuProps) {
         <ul className="grid grid-cols-3 gap-2.5">
           {MENU_BAGS.map((bag) => (
             <li key={bag.name}>
-              <Link data-ground="bright" to={bag.to} onClick={close} className={cn('relative flex h-[150px] flex-col overflow-hidden rounded-card p-3 no-underline sm:h-[190px]', bag.ground)}>
-                <span className="font-display text-[15px] leading-tight font-bold sm:text-xl">{bag.name}</span>
+              <Link data-ground="bright" to={bag.to} onClick={close} className={cn('relative flex h-[168px] flex-col overflow-hidden rounded-card p-3 no-underline sm:h-[190px]', bag.ground)}>
+                <span className="font-display text-sm leading-tight font-bold sm:text-xl">{bag.name}</span>
                 <span className="absolute inset-x-0 -bottom-3 flex justify-center">
                   <ProductVisual visual={bag.visual} size={118} />
                 </span>
@@ -42,18 +51,28 @@ export function MobileMenu({ open, onOpenChange }: MobileMenuProps) {
         </ul>
         <ul className="flex flex-col">
           <li>
-            <Link to={ROUTES.SHOP} onClick={close} className="block border-b border-ink/10 py-2.5 font-display tracking-tight text-3xl font-semibold text-ink no-underline">
+            <Link to={ROUTES.SHOP} onClick={close} className={cn(ROW, 'block no-underline')}>
               Shop
             </Link>
           </li>
           {PRIMARY_LINKS.map((link) => (
             <li key={link.label}>
-              <Link to={link.to} onClick={close} className="flex items-center gap-3 border-b border-ink/10 py-2.5 font-display tracking-tight text-3xl font-semibold text-ink no-underline">
+              <Link to={link.to} onClick={close} className={cn(ROW, 'flex items-center gap-3 no-underline')}>
                 {link.label}
                 {link.badge && <span className="rounded-full bg-mitti px-2 py-0.5 font-sans text-[11px] font-semibold text-paper normal-case">{link.badge}</span>}
               </Link>
             </li>
           ))}
+          <li>
+            <button type="button" onClick={askGathri} className={cn(ROW, 'w-full text-left')}>
+              Ask Gathri
+            </button>
+          </li>
+          <li>
+            <Link to={ROUTES.CONTACT} onClick={close} className={cn(ROW, 'block no-underline')}>
+              Contact us
+            </Link>
+          </li>
         </ul>
         <div className="grid grid-cols-2 gap-6">
           {SHOP_MENU.map((column) => (

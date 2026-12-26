@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { isAppError, toUserMessage } from '@/api/errors';
+import { PreviewNote } from '@/components/feedback/PreviewNote';
+import { SentMessage } from '@/components/feedback/SentMessage';
 import { Button } from '@/components/ui/Button';
 import { Field } from '@/components/ui/Field';
 import { env } from '@/config/env';
@@ -38,10 +40,16 @@ export function WaitlistForm({ colour, charms, tone = 'primary', className }: Wa
 
   if (waitlist.isSuccess) {
     return (
-      <div role="status" className={cn('flex max-w-[520px] flex-col gap-1 rounded-tile bg-paper p-5', className)}>
-        <p className="text-lg font-semibold">{env.isPreview ? PREVIEW_NOT_SAVED : "Ho gaya. You're on the waitlist."}</p>
-        {!env.isPreview && <p className="text-body">We&apos;ll message {waitlist.variables.contact} when Drop 001 opens.</p>}
-      </div>
+      <SentMessage className={cn('flex max-w-[520px] flex-col gap-1 rounded-tile bg-paper p-5', className)}>
+        {env.isPreview ? (
+          <PreviewNote className="font-semibold">{PREVIEW_NOT_SAVED}</PreviewNote>
+        ) : (
+          <>
+            <p className="text-lg font-semibold">Ho gaya. You&apos;re on the waitlist.</p>
+            <p className="text-body">We&apos;ll message {waitlist.variables.contact} when Drop 001 opens.</p>
+          </>
+        )}
+      </SentMessage>
     );
   }
 

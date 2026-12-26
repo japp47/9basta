@@ -29,7 +29,8 @@ export function CharmSection() {
   return (
     <section id={WAITLIST_SECTION_ID} data-ground="bright" aria-labelledby="charms-title" className="scroll-mt-(--nav-height) overflow-hidden bg-haldi-light text-ink [&_form_p]:text-body lg:scroll-mt-0 dark:bg-lamp">
       <div className="wrap grid grid-cols-[minmax(0,1fr)] items-center gap-x-12 gap-y-10 py-16 lg:min-h-svh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:py-20">
-        <div className="relative mx-auto h-[min(72svh,118vw,720px)]" style={{ aspectRatio: `${width} / ${height}` }}>
+        {/* On a phone the bag comes after the form, so "Join the waitlist" lands on the form. */}
+        <div className="relative mx-auto h-[min(72svh,118vw,720px)] max-lg:order-last" style={{ aspectRatio: `${width} / ${height}` }}>
           <img src={src} width={width} height={height} alt="" loading="lazy" decoding="async" className="size-full drop-shadow-[0_30px_26px_rgb(60_30_0/.35)]" />
           {charms.map((id, index) => {
             const slot = SLOTS[index];

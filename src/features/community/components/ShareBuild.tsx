@@ -4,6 +4,8 @@ import { toast } from 'sonner';
 import { isAppError, toUserMessage } from '@/api/errors';
 import { Button } from '@/components/ui/Button';
 import { Field } from '@/components/ui/Field';
+import { env } from '@/config/env';
+import { PREVIEW_BUILDS } from '@/constants/copy';
 import { COPY_FEEDBACK_MS } from '@/constants/motion';
 import { klubSection, SECTION_IDS } from '@/constants/routes';
 import type { BuildConfig } from '@/features/builder/schemas';
@@ -53,6 +55,7 @@ export function ShareBuild({ config }: { config: BuildConfig }) {
         </p>
       );
     }
+    if (env.isPreview) return <p className="text-sm text-body">{PREVIEW_BUILDS}</p>;
     if (!member) {
       return (
         <p className="text-sm text-body">

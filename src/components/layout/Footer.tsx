@@ -1,8 +1,11 @@
 import { Link } from 'react-router';
 import { Gathri } from '@/components/brand/Gathri';
 import { Wordmark } from '@/components/brand/Wordmark';
+import { InstagramLink } from '@/components/brand/InstagramLink';
 import { BRAND } from '@/constants/colours';
+import { CONTACT_EMAIL } from '@/constants/contact';
 import { BRAND_LINE_HI, FOOTER_LINE } from '@/constants/copy';
+import { ROUTES } from '@/constants/routes';
 import { TaglineStrip } from '@/components/brand/TaglineStrip';
 import { useGathriChat } from '@/features/gathri-chat/store';
 import { SubscribeForm } from '@/features/klub/components/SubscribeForm';
@@ -12,6 +15,7 @@ import { cn } from '@/lib/cn';
 import { FOOTER_COLUMNS } from './navigation';
 
 const COPYRIGHT_YEAR = 2026;
+const HELP_LINK = 'text-sm text-line no-underline hover:text-paper hover:underline';
 
 /** `ground` is the page's own: on the night page the footer is black too, and the bright strip stays out of it. */
 export function Footer({ ground = 'cream' }: { ground?: PageGround }) {
@@ -49,6 +53,15 @@ export function Footer({ ground = 'cream' }: { ground?: PageGround }) {
               <button type="button" onClick={openChat} className="text-left text-sm text-line hover:text-paper hover:underline">
                 Ask Gathri about sizes, fit and repairs
               </button>
+              <Link to={ROUTES.CONTACT} className={HELP_LINK}>
+                Contact us
+              </Link>
+              <a href={`mailto:${CONTACT_EMAIL}`} className={HELP_LINK}>
+                {CONTACT_EMAIL}
+              </a>
+              <span className="text-sm text-line">
+                Instagram <InstagramLink className={HELP_LINK} />
+              </span>
               <span className="text-sm text-stone">Free repairs on zips, buckles and straps.</span>
               <button type="button" onClick={toggle} aria-pressed={isPaused} className="text-left text-sm text-line hover:text-paper hover:underline">
                 {isPaused ? 'Play animations' : 'Pause animations'}

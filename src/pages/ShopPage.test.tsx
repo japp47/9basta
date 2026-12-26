@@ -29,6 +29,19 @@ describe('Shop', () => {
     expect(screen.getByText(`${screen.getAllByRole('article').length} items`)).toBeInTheDocument();
   });
 
+  it('offers the waitlist only for the Jaali, which is the only one there is', async () => {
+    renderRoute('/shop');
+    await screen.findByRole('heading', { level: 3, name: 'Jaali 20L' });
+    const cards = screen.getAllByRole('article');
+    const card = (name: string) => within(cards.find((item) => within(item).queryByRole('heading', { name })) ?? document.body);
+    expect(card('Jaali 20L').getByRole('link', { name: 'Join the waitlist' })).toHaveAttribute('href', '/bags/jaali-20l');
+    for (const name of ['Tech Pod', 'Shift Pod', 'Lucknow city patch']) {
+      expect(card(name).getByText('Not on sale yet')).toBeInTheDocument();
+      expect(card(name).queryByRole('link')).not.toBeInTheDocument();
+    }
+    expect(card('Commute 18L').getByRole('link', { name: 'Vote on its colour' })).toHaveAttribute('href', '/klub#vote');
+  });
+
   it('shows an empty state with a way out when filters match nothing', async () => {
     const { user } = renderRoute('/shop?category=tags&colour=neem&size=30L');
     expect(await screen.findByText('Nothing matches')).toBeInTheDocument();

@@ -10,5 +10,12 @@ export function RouteError() {
     return <LostProperty />;
   }
   logger.error('Route crashed', error);
-  return <PageError title="Something broke" body="This page hit an error on our side. Go back home and try again." />;
+  const isOffline = !navigator.onLine;
+  return (
+    <PageError
+      title={isOffline ? 'You are offline' : 'Something broke'}
+      body={isOffline ? 'Check your connection, then refresh this page.' : 'This page did not open. Refresh it, and if that does not help, go back to the home page.'}
+      onRefresh={() => window.location.reload()}
+    />
+  );
 }

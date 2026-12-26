@@ -35,7 +35,7 @@ describe('headTags', () => {
   });
 });
 
-it.each([PAGE_META.klub, PAGE_META.chhutti, PAGE_META.core, PAGE_META.jaali, PAGE_META.shop].map((page) => [page.path, page.title]))('%s sets its tab title', async (path, title) => {
+it.each([PAGE_META.klub, PAGE_META.chhutti, PAGE_META.core, PAGE_META.jaali, PAGE_META.shop, PAGE_META.contact].map((page) => [page.path, page.title]))('%s sets its tab title', async (path, title) => {
   renderRoute(path);
   await waitFor(() => expect(document.title).toBe(title));
   expect(await screen.findByRole('main')).toBeInTheDocument();

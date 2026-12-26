@@ -14,7 +14,7 @@ export const JoinRequestSchema = z.object({
     .min(NAME_MIN, `Use at least ${NAME_MIN} characters.`)
     .max(NAME_MAX, `Keep it to ${NAME_MAX} characters.`)
     .regex(NAME_PATTERN, 'Use letters, numbers, spaces, or . _ @ -'),
-  city: z.enum(CITY_IDS),
+  city: z.enum(CITY_IDS, { error: 'Pick your city.' }),
 });
 export type JoinRequest = z.infer<typeof JoinRequestSchema>;
 

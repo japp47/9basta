@@ -2,10 +2,10 @@ import { Link } from 'react-router';
 import { toast } from 'sonner';
 import { Gathri } from '@/components/brand/Gathri';
 import { BRAND } from '@/constants/colours';
-import { klubSection, productPath, SECTION_IDS, WAITLIST_PATH } from '@/constants/routes';
+import { klubSection, productPath, SECTION_IDS } from '@/constants/routes';
 import { useCart } from '@/features/cart/store';
 import { cn } from '@/lib/cn';
-import { BADGE_TONE_CLASS, CARD_GROUND_CLASS, STATUS_ACTION } from '../constants';
+import { BADGE_TONE_CLASS, CARD_GROUND_CLASS, NOT_ON_SALE, STATUS_ACTION } from '../constants';
 import { priceText } from '../priceText';
 import type { Product } from '../schemas';
 import { ProductVisual } from './ProductVisual';
@@ -56,7 +56,7 @@ export function ProductCard({ product, imageHeight = 'lg', visualSize = 260 }: P
   );
 
   return (
-    <article className={cn('group flex flex-col gap-2.5', product.status === 'upcoming' && 'opacity-80')}>
+    <article className="group flex flex-col gap-2.5">
       {href ? (
         <Link to={href} className="rounded-card no-underline" aria-label={`${product.name}, ${priceText(product)}`}>
           {picture}
@@ -91,10 +91,12 @@ function CardAction({ product, href, onAction }: { product: Product; href: strin
       </Link>
     );
   }
-  if (product.status === 'waitlist' || product.status === 'upcoming') {
+  // The only waitlist is the Jaali's, so nothing else may offer one.
+  if (product.status === 'waitlist') return <p className="mt-1 text-sm text-muted">{NOT_ON_SALE}</p>;
+  if (product.status === 'upcoming') {
     return (
-      <Link to={WAITLIST_PATH} className={ACTION_CLASS}>
-        {STATUS_ACTION[product.status]}
+      <Link to={klubSection(SECTION_IDS.KLUB_VOTE)} className={ACTION_CLASS}>
+        {STATUS_ACTION.upcoming}
       </Link>
     );
   }

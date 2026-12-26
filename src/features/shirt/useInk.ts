@@ -7,8 +7,8 @@ interface Ink {
   onPointerUp: (event: PointerEvent<HTMLCanvasElement>) => void;
 }
 
-/** Draws the marks on the canvas, and the line under your hand while you write. */
-export function useInk(canvas: RefObject<HTMLCanvasElement | null>, marks: readonly Mark[], pen: PenId, onLine: (line: Line) => void): Ink {
+/** Draws the marks on the canvas, and the line under your hand while you write. `canTouch` is off while a finger should scroll the page. */
+export function useInk(canvas: RefObject<HTMLCanvasElement | null>, marks: readonly Mark[], pen: PenId, canTouch: boolean, onLine: (line: Line) => void): Ink {
   const writing = useRef<{ id: number; line: Line } | null>(null);
 
   const drawAll = useEffectEvent(() => {
@@ -30,12 +30,12 @@ export function useInk(canvas: RefObject<HTMLCanvasElement | null>, marks: reado
 
   const onPointerDown = useCallback(
     (event: PointerEvent<HTMLCanvasElement>) => {
-      if (writing.current || event.button !== 0) return;
+      if (writing.current || event.button !== 0 || (event.pointerType === 'touch' && !canTouch)) return;
       event.currentTarget.setPointerCapture(event.pointerId);
       const at = toPoint(event.clientX, event.clientY, event.currentTarget.getBoundingClientRect());
       writing.current = { id: event.pointerId, line: { kind: 'line', pen, points: [at] } };
     },
-    [pen],
+    [pen, canTouch],
   );
 
   const onPointerMove = useCallback((event: PointerEvent<HTMLCanvasElement>) => {

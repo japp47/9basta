@@ -11,7 +11,11 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
-    <div id="root"></div>
+    <!-- React replaces this. It only shows when the app has not arrived after ten seconds. -->
+    <div id="root">
+      <p style="padding: 40vh 1.5rem 0; text-align: center; opacity: 0; animation: boot-late 0s 10s forwards">Still loading. If nothing shows up, refresh the page.</p>
+      <style>@keyframes boot-late { to { opacity: 1 } }</style>
+    </div>
     <noscript>9Basta needs JavaScript to show the shop and the Klub.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

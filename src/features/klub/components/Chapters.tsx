@@ -4,7 +4,9 @@ import { QueryError } from '@/components/feedback/QueryError';
 import { Button } from '@/components/ui/Button';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { env } from '@/config/env';
 import { CHAPTER_THRESHOLD, CITIES } from '@/constants/catalog';
+import { PREVIEW_BACKING } from '@/constants/copy';
 import { klubSection, SECTION_IDS } from '@/constants/routes';
 import { formatCount } from '@/lib/format';
 import { useBackCity, useChapters, useMe } from '../hooks';
@@ -17,7 +19,8 @@ function FormingCityRow({ city, canBack, onBack, isPending }: { city: FormingCit
   const left = Math.max(0, city.target - city.members);
   return (
     <li className="flex flex-col gap-3 rounded-tile bg-chalk p-5">
-      <div className="flex items-baseline justify-between gap-3">
+      {/* On a tablet the three cards are narrow, so the Hindi name goes under the English one. */}
+      <div className="flex items-baseline justify-between gap-3 md:max-lg:flex-col md:max-lg:gap-1.5">
         <h4 className="font-display tracking-tight text-4xl leading-none font-semibold">{city.name}</h4>
         <span className="font-dev text-base text-muted" lang="hi">
           {city.dev}
@@ -34,6 +37,8 @@ function FormingCityRow({ city, canBack, onBack, isPending }: { city: FormingCit
         <Button variant={city.hasBacked ? 'outline' : 'ink'} size="sm" onClick={onBack} disabled={city.hasBacked} isLoading={isPending} className="self-start">
           {city.hasBacked ? '✓ You backed it' : `Back ${city.name}`}
         </Button>
+      ) : env.isPreview ? (
+        <p className="text-sm text-muted">{PREVIEW_BACKING}</p>
       ) : (
         <Link to={klubSection(SECTION_IDS.KLUB_JOIN)} className="self-start text-sm font-semibold text-ink underline">
           Join to back {city.name}

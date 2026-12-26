@@ -32,8 +32,9 @@ export function Nav({ ground = 'cream', hasDarkTheme = false }: NavProps) {
   const [isMenuOpen, setMenuOpen] = useState(false);
   const [isMobileOpen, setMobileOpen] = useState(false);
   const timer = useRef<number | undefined>(undefined);
+  const notice = useRef<HTMLDivElement>(null);
   const header = useRef<HTMLElement>(null);
-  useNavHeight(header);
+  useNavHeight(notice, header);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
@@ -70,57 +71,60 @@ export function Nav({ ground = 'cream', hasDarkTheme = false }: NavProps) {
   };
 
   return (
-    <header ref={header} className="sticky top-0 z-40 lg:relative">
-      <AnnouncementBar />
-      <div data-ground={ground} className={cn('relative border-b border-ink/10', ground === 'night' ? 'bg-night' : 'bg-cream/80 backdrop-blur-md dark:bg-cream/95')} onMouseLeave={() => schedule(false)}>
-        <div className="wrap flex h-[58px] items-center gap-4 lg:h-[76px] lg:gap-10">
-          <button type="button" className="flex size-11 flex-col justify-center gap-[5px] pl-2 lg:hidden" aria-label="Open menu" onClick={() => setMobileOpen(true)}>
-            <span className="h-0.5 w-[22px] bg-ink" />
-            <span className="h-0.5 w-4 bg-ink" />
-            <span className="h-0.5 w-[22px] bg-ink" />
-          </button>
+    <>
+      {/* Outside the header, so on a phone it scrolls away and only the menu bar stays. */}
+      <AnnouncementBar ref={notice} />
+      <header ref={header} className="sticky top-0 z-40 lg:relative">
+        <div data-ground={ground} className={cn('relative border-b border-ink/10', ground === 'night' ? 'bg-night' : 'bg-cream/80 backdrop-blur-md dark:bg-cream/95')} onMouseLeave={() => schedule(false)}>
+          <div className="wrap flex h-[58px] items-center gap-4 lg:h-[76px] lg:gap-10">
+            <button type="button" className="flex size-11 flex-col justify-center gap-[5px] pl-2 lg:hidden" aria-label="Open menu" onClick={() => setMobileOpen(true)}>
+              <span className="h-0.5 w-[22px] bg-ink" />
+              <span className="h-0.5 w-4 bg-ink" />
+              <span className="h-0.5 w-[22px] bg-ink" />
+            </button>
 
-          <Link to={ROUTES.HOME} className="flex flex-1 items-center justify-center gap-3 no-underline lg:flex-none" aria-label="9Basta home">
-            <Gathri size={34} color="var(--color-ink)" bg="var(--color-paper)" blink />
-            <Wordmark size={24} color="var(--color-ink)" bg="var(--color-cream)" />
-          </Link>
+            <Link to={ROUTES.HOME} className="flex flex-1 items-center justify-center gap-3 no-underline lg:flex-none" aria-label="9Basta home">
+              <Gathri size={34} color="var(--color-ink)" bg="var(--color-paper)" blink />
+              <Wordmark size={24} color="var(--color-ink)" bg="var(--color-cream)" />
+            </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-7 lg:ml-6 lg:flex">
-            <div className="flex items-center" onMouseEnter={() => schedule(true)}>
-              <NavLink to={ROUTES.SHOP} end className={cn(LINK, isMenuOpen && 'after:scale-x-100')} onClick={closeNow}>
-                Shop
-              </NavLink>
-              <button type="button" className="flex size-7 items-center justify-center rounded-full hover:bg-ink/5" aria-label="Shop menu" aria-expanded={isMenuOpen} aria-controls={menuId} onClick={toggleNow}>
-                <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" className={cn('transition-transform', isMenuOpen && 'rotate-180')}>
-                  <path d="M2 3.5 L5 6.5 L8 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-                </svg>
-              </button>
+            <nav aria-label="Main" className="hidden items-center gap-7 lg:ml-6 lg:flex">
+              <div className="flex items-center" onMouseEnter={() => schedule(true)}>
+                <NavLink to={ROUTES.SHOP} end className={cn(LINK, isMenuOpen && 'after:scale-x-100')} onClick={closeNow}>
+                  Shop
+                </NavLink>
+                <button type="button" className="flex size-7 items-center justify-center rounded-full hover:bg-ink/5" aria-label="Shop menu" aria-expanded={isMenuOpen} aria-controls={menuId} onClick={toggleNow}>
+                  <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" className={cn('transition-transform', isMenuOpen && 'rotate-180')}>
+                    <path d="M2 3.5 L5 6.5 L8 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                  </svg>
+                </button>
+              </div>
+              {PRIMARY_LINKS.map((link) => (
+                // A link to a section is never the current page: its page has a link of its own.
+                <NavLink key={link.label} to={link.to} end aria-current={link.to.includes('#') ? 'false' : 'page'} className={LINK} onMouseEnter={() => schedule(false)}>
+                  {link.label}
+                  {link.badge && <span className="rounded-full bg-mitti px-1.5 py-0.5 text-[10px] text-paper">{link.badge}</span>}
+                </NavLink>
+              ))}
+            </nav>
+
+            <div className="flex items-center gap-1.5 lg:ml-auto">
+              {/* On a small laptop the switch needs this room, and the Klub link is right there. */}
+              <div className={cn('hidden sm:block', hasDarkTheme && 'lg:max-xl:hidden')}>
+                <KlubBadge />
+              </div>
+              {hasDarkTheme && <LightSwitch />}
+              <CartButton />
             </div>
-            {PRIMARY_LINKS.map((link) => (
-              // A link to a section is never the current page: its page has a link of its own.
-              <NavLink key={link.label} to={link.to} end aria-current={link.to.includes('#') ? 'false' : 'page'} className={LINK} onMouseEnter={() => schedule(false)}>
-                {link.label}
-                {link.badge && <span className="rounded-full bg-mitti px-1.5 py-0.5 text-[10px] text-paper">{link.badge}</span>}
-              </NavLink>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-1.5 lg:ml-auto">
-            {/* On a small laptop the switch needs this room, and the Klub link is right there. */}
-            <div className={cn('hidden sm:block', hasDarkTheme && 'lg:max-xl:hidden')}>
-              <KlubBadge />
-            </div>
-            {hasDarkTheme && <LightSwitch />}
-            <CartButton />
           </div>
+          {isMenuOpen && (
+            <div data-ground="cream">
+              <MegaMenu id={menuId} onNavigate={closeNow} />
+            </div>
+          )}
         </div>
-        {isMenuOpen && (
-          <div data-ground="cream">
-            <MegaMenu id={menuId} onNavigate={closeNow} />
-          </div>
-        )}
-      </div>
-      <MobileMenu open={isMobileOpen} onOpenChange={setMobileOpen} />
-    </header>
+        <MobileMenu open={isMobileOpen} onOpenChange={setMobileOpen} />
+      </header>
+    </>
   );
 }

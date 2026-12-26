@@ -33,11 +33,11 @@ export function Hero({ invitee }: { invitee?: string }) {
   const letters = word.length * (invitee ? EM_PER_LETTER.NAME : EM_PER_LETTER.CHHUTTI);
 
   return (
-    <section ref={section} aria-labelledby="chhutti-title" className="relative bg-night-deep motion-safe:h-[calc(145svh-var(--nav-height))]">
+    <section ref={section} aria-labelledby="chhutti-title" className="relative bg-night-deep motion-safe:h-[calc(145svh-var(--top-height))]">
       <div
         ref={stage}
         style={{ '--letters': Math.max(letters, WORD.length * EM_PER_LETTER.CHHUTTI) } as CSSProperties}
-        className={cn('sticky top-(--nav-height) isolate grid h-[calc(100svh-var(--nav-height))] min-h-[560px] grid-rows-[auto_1fr_auto] overflow-hidden lg:top-0', FRAME)}
+        className={cn('sticky top-(--nav-height) isolate grid h-[calc(100svh-var(--top-height))] min-h-[560px] grid-rows-[auto_1fr_auto] overflow-hidden lg:top-0', FRAME)}
       >
         <Photo id="hands" isFirst className={PHOTO_BOX} />
         <Torch area={stage} className="top-[calc(var(--tip)+var(--photo)*.1-125vmax)] left-[calc(var(--hand-x)-125vmax)] z-1 size-[250vmax] [--grow:5]" />

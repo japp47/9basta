@@ -34,9 +34,12 @@ export const STATUS_ACTION: Record<ProductStatus, string> = {
   available: 'Add to bag',
   waitlist: 'Join the waitlist',
   soldOut: 'Notify me of a re-run',
-  upcoming: 'Notify me',
+  upcoming: 'Vote on its colour',
   klubOnly: 'See chapters',
 };
+
+/** In place of an action on things that have no page or list of their own yet. */
+export const NOT_ON_SALE = 'Not on sale yet';
 
 export interface CategoryConfig {
   id: CategoryId;

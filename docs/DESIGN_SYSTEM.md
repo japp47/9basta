@@ -113,8 +113,9 @@ hanging over cards, no words hidden behind a bag.
 - **Without motion or WebGL:** under reduced motion every block rests at its finished state, with all words lit. The pause switch stops
   the lights. Without WebGL the wristband is a drawing.
 
-The header publishes its measured height as `--nav-height`. Use it for sections that fill the screen or stick under the header, not a
-fixed number: the announcement takes two lines on a phone.
+The header publishes two measured heights. `--nav-height` is the menu bar, the only part that stays on screen on a phone: use it for
+sections that stick under it. `--top-height` is the announcement and the menu bar together: use it for a first section that fills the rest
+of the screen. Never a fixed number: the announcement takes two lines on a phone.
 
 ## Components
 

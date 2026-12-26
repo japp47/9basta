@@ -49,7 +49,7 @@ export function ScenesSection() {
         </h2>
         <p className="max-w-[30ch] text-lg leading-snug text-body lg:pb-2">From Monday&apos;s lecture to Sunday&apos;s trek. Tap a bag to make it yours.</p>
       </div>
-      <ul className="wrap flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto [scrollbar-width:none] sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-4 lg:gap-4">
+      <ul className="wrap flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto [scrollbar-width:none] sm:grid sm:grid-cols-2 sm:overflow-visible xl:grid-cols-4 xl:gap-4">
         {SCENES.map((scene) => (
           <li key={scene.id} className="w-[80vw] max-w-[330px] shrink-0 snap-start sm:w-auto sm:max-w-none">
             <SceneCard scene={scene} />

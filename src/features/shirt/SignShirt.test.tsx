@@ -34,6 +34,27 @@ describe('signing the shirt', () => {
     expect(screen.getByRole('button', { name: 'Undo' })).toBeEnabled();
   });
 
+  it('leaves a finger to scroll the page until you ask to sign with it', async () => {
+    const user = userEvent.setup();
+    render(<SignShirt />);
+    const shirt = screen.getByRole('img', { name: /white school shirt/ });
+    const undo = screen.getByRole('button', { name: 'Undo' });
+    const stroke = () => {
+      for (const send of [fireEvent.pointerDown, fireEvent.pointerMove, fireEvent.pointerUp]) send(shirt, { pointerId: 1, button: 0, pointerType: 'touch' });
+    };
+    stroke();
+    expect(undo).toBeDisabled();
+    expect(shirt).not.toHaveClass('touch-none');
+
+    await user.click(screen.getByRole('button', { name: 'Sign with your finger' }));
+    expect(shirt).toHaveClass('touch-none');
+    stroke();
+    expect(undo).toBeEnabled();
+
+    await user.click(screen.getByRole('button', { name: 'Done signing' }));
+    expect(shirt).not.toHaveClass('touch-none');
+  });
+
   it('changes pens with the arrow keys', async () => {
     const user = userEvent.setup();
     render(<SignShirt />);
