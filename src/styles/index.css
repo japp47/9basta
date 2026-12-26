@@ -14,7 +14,7 @@
 
 /*
  * 9Basta design tokens. Source of truth for colour, type, radius, shadow and motion.
- * Values come from the design reference in /design-reference. Documented in docs/DESIGN_SYSTEM.md.
+ * Documented in docs/DESIGN_SYSTEM.md.
  */
 @theme {
   --color-*: initial;

@@ -16,11 +16,12 @@ import { WhyUs } from '@/features/chhutti/components/WhyUs';
 import type { RunCityId } from '@/features/chhutti/constants';
 import { readProxy } from '@/features/chhutti/proxy';
 import { DEFAULT_STAGE_OF_LIFE, type StageOfLifeId } from '@/features/chhutti/reasons';
-import { useDocumentTitle } from '@/hooks/useDocumentTitle';
+import { PAGE_META } from '@/constants/meta';
+import { usePageMeta } from '@/hooks/usePageMeta';
 
 /** Chhutti, the Klub's run club. The one page on the site that is dark from top to bottom. */
 export function ChhuttiPage() {
-  useDocumentTitle('Chhutti: the 9Basta run club in NCR and Jaipur · 9Basta');
+  usePageMeta(PAGE_META.chhutti);
   const { hash } = useLocation();
   // Read once: following a link further down the page changes the hash, and the friend is still the friend.
   const [invitee] = useState(() => readProxy(hash));

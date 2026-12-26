@@ -57,7 +57,6 @@ src/
   config/env.ts the only place env is read (validated)
   mocks/        launch data, sample data for tests, in-memory db, MSW handlers
   test/         test setup, render helper, sample-data loader
-design-reference/  the original static HTML mockups, kept for reference
 ```
 
 ## Waitlist and live
@@ -108,7 +107,7 @@ contract down.
 - Every `VITE_*` value is public. Never put a secret in `.env`.
 - The session is an HttpOnly cookie set by the server (`credentials: 'include'`). Nothing is stored in localStorage.
 - Prices shown in the builder are previews. The server prices the order.
-- `public/_headers` sets the CSP and other security headers for Netlify or Cloudflare Pages. `style-src` allows
+- `public/_headers` sets the CSP and other security headers for the Cloudflare Workers site. `style-src` allows
   `'unsafe-inline'` because React style attributes need it. Scripts are self-only.
 - Production builds ship no source maps and print a self-XSS warning in the console.
 - Checkout is disabled until there is a backend.

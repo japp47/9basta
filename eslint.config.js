@@ -6,7 +6,7 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 
 export default tseslint.config(
-  { ignores: ['dist', 'public/mockServiceWorker.js', 'design-reference', '.agents', '.claude'] },
+  { ignores: ['dist', 'public/mockServiceWorker.js', '.agents', '.claude'] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.strict, jsxA11y.flatConfigs.recommended],
     files: ['**/*.{ts,tsx}'],

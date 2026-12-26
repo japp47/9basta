@@ -5,10 +5,11 @@ import { HeroSection } from './home/HeroSection';
 import { KlubSection } from './home/KlubSection';
 import { MakeItYoursTeaser } from './home/MakeItYoursTeaser';
 import { ScenesSection } from './home/ScenesSection';
-import { useDocumentTitle } from '@/hooks/useDocumentTitle';
+import { PAGE_META } from '@/constants/meta';
+import { usePageMeta } from '@/hooks/usePageMeta';
 
 export function HomePage() {
-  useDocumentTitle('9Basta: your school bag grew up');
+  usePageMeta(PAGE_META.home);
   return (
     <>
       <HeroSection />

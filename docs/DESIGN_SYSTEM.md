@@ -1,6 +1,6 @@
 # 9Basta design system
 
-The brand comes from the original mockups in `design-reference/`. The tokens are in `src/styles/index.css`
+The tokens are in `src/styles/index.css`
 under `@theme`, and Tailwind turns each one into a utility (`--color-haldi` becomes `bg-haldi`, `text-haldi` and so on).
 Tailwind's default palette is switched off (`--color-*: initial`), so only brand colours exist.
 
@@ -146,6 +146,16 @@ screen readers. It stops on hover and with the pause switch, and rests under red
 **The Core 22L** has a double-stitched main zip, a top zip, a webbing belt with haldi tacks and two buckles, a woven label, a full front pocket
 with its own zip, and side pockets. The 3D model (`features/bag3d/BagModel.tsx`) and the flat drawing (`BagIllustration`) show the same parts in
 the same places, so change both together. Trims are ribbons laid on the body's formula (`ribbon.ts`), with small painted textures.
+
+## Titles and link previews
+
+All in `src/constants/meta.ts`. One idea runs through them: **backpacks for backbenchers**, and each page is a moment from school.
+Inner pages read `Page | its moment | 9Basta`; the home page leads with the name. Use a pipe, never a colon or a dot. Keep titles
+under 60 characters and descriptions under 160 (a test checks both), and don't put drop sizes, prices or dates in them.
+
+`build/pageMeta.ts` writes one HTML file per page with its own tags, because WhatsApp and Instagram never run our JavaScript.
+A new page needs an entry in `PAGE_META` and a 1200 x 630 card in `public/share/`. If the domain changes,
+change `SITE_URL` too: link previews need a full address for the picture.
 
 ## Copy
 

@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/Button';
 import { Swatch } from '@/components/ui/Swatch';
 import { PRICES } from '@/constants/catalog';
 import { CHARM_IDS, CHARM_LABEL, CHARM_SET_SIZE, DEFAULT_JAALI_COLOUR, JAALI_COLOUR_IDS, JAALI_COLOURS, JAALI_NAME } from '@/constants/jaali';
+import { PAGE_META } from '@/constants/meta';
 import { JAALI_20L_SLUG, ROUTES, WAITLIST_SECTION_ID } from '@/constants/routes';
 import type { ViewId } from '@/features/bag3d/constants';
 import { useCart } from '@/features/cart/store';
@@ -16,7 +17,7 @@ import { isOnSale } from '@/features/drop/isOnSale';
 import { useCurrentDrop } from '@/features/drop/useCurrentDrop';
 import { CharmPicker } from '@/features/waitlist/CharmPicker';
 import { WaitlistForm } from '@/features/waitlist/WaitlistForm';
-import { useDocumentTitle } from '@/hooks/useDocumentTitle';
+import { usePageMeta } from '@/hooks/usePageMeta';
 import { formatInr } from '@/lib/format';
 import { ProductStage } from './ProductStage';
 
@@ -34,7 +35,7 @@ const DETAILS = [
 
 /** The Drop 001 bag. The colour and charms live in the URL, so a shared link opens the same bag. */
 export function JaaliPage() {
-  useDocumentTitle(`${JAALI_NAME}, Drop 001 · 9Basta`);
+  usePageMeta(PAGE_META.jaali);
   const [params, setParams] = useSearchParams();
   const [view, setView] = useState<ViewId>('front');
   const { data: drop } = useCurrentDrop();

@@ -1,4 +1,4 @@
-# Security headers for static hosts that read _headers (Netlify, Cloudflare Pages).
+# Security headers, read by Cloudflare Workers static assets (Netlify and Cloudflare Pages read this file too).
 # Mirror them in your CDN config if the host does not.
 /*
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'

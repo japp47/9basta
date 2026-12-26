@@ -4,10 +4,11 @@ import { CityTag } from '@/components/brand/CityTag';
 import { Gathri } from '@/components/brand/Gathri';
 import { BRAND } from '@/constants/colours';
 import { CITIES } from '@/constants/catalog';
+import { PAGE_META } from '@/constants/meta';
 import { CORE_22L_SLUG, JAALI_20L_SLUG, ROUTES } from '@/constants/routes';
 import { useBuildConfig } from '@/features/builder/useBuildConfig';
 import { shopHref } from '@/features/catalog/filters';
-import { useDocumentTitle } from '@/hooks/useDocumentTitle';
+import { usePageMeta } from '@/hooks/usePageMeta';
 import { NotFoundPage } from './NotFoundPage';
 import { BuilderPanel } from './product/BuilderPanel';
 import { BuilderStage } from './product/BuilderStage';
@@ -22,7 +23,7 @@ const FEATURES = [
 
 function Core22LPage() {
   const builder = useBuildConfig();
-  useDocumentTitle('Core 22L, build yours · 9Basta');
+  usePageMeta(PAGE_META.core);
 
   return (
     <>

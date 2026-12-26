@@ -1,6 +1,7 @@
 import { Gathri } from '@/components/brand/Gathri';
 import { BRAND } from '@/constants/colours';
 import { FOUNDING_MEMBER_LIMIT } from '@/constants/catalog';
+import { PAGE_META } from '@/constants/meta';
 import { SECTION_IDS } from '@/constants/routes';
 import { ChhuttiBanner } from '@/features/chhutti/components/ChhuttiBanner';
 import { BuildGallery } from '@/features/community/components/BuildGallery';
@@ -8,7 +9,7 @@ import { Chapters } from '@/features/klub/components/Chapters';
 import { JoinPanel } from '@/features/klub/components/JoinPanel';
 import { Meetups } from '@/features/klub/components/Meetups';
 import { VotePanel } from '@/features/klub/components/VotePanel';
-import { useDocumentTitle } from '@/hooks/useDocumentTitle';
+import { usePageMeta } from '@/hooks/usePageMeta';
 import { cn } from '@/lib/cn';
 import { formatCount } from '@/lib/format';
 
@@ -19,7 +20,7 @@ const PERKS = [
 ] as const;
 
 export function KlubPage() {
-  useDocumentTitle('The Klub: join, vote, build · 9Basta');
+  usePageMeta(PAGE_META.klub);
   return (
     <>
       <section id={SECTION_IDS.KLUB_JOIN} aria-label="Join the Klub" className="scroll-mt-(--nav-height) lg:scroll-mt-4 overflow-hidden bg-sun">

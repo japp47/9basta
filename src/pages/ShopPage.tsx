@@ -8,6 +8,7 @@ import { Sheet, SheetClose } from '@/components/ui/Sheet';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { BRAND } from '@/constants/colours';
 import { BAG_COLOURS, CITIES } from '@/constants/catalog';
+import { PAGE_META, SHOP_MOMENT, pageTitle } from '@/constants/meta';
 import { CORE_22L_SLUG, klubSection, productPath, ROUTES, SECTION_IDS, WAITLIST_PATH } from '@/constants/routes';
 import { CategoryNav } from '@/features/catalog/components/CategoryNav';
 import { ProductCard } from '@/features/catalog/components/ProductCard';
@@ -18,7 +19,7 @@ import { useProducts } from '@/features/catalog/useProducts';
 import { DROP_COPY } from '@/features/drop/copy';
 import { DropProgress } from '@/features/drop/DropProgress';
 import { useDropStage } from '@/features/drop/useCurrentDrop';
-import { useDocumentTitle } from '@/hooks/useDocumentTitle';
+import { usePageMeta } from '@/hooks/usePageMeta';
 
 const SKELETONS = ['a', 'b', 'c', 'd', 'e', 'f'] as const;
 
@@ -38,7 +39,7 @@ export function ShopPage() {
   const stage = useDropStage();
   const [isFilterOpen, setFilterOpen] = useState(false);
   const category = CATEGORIES[filters.category];
-  useDocumentTitle(`${category.title} · 9Basta`);
+  usePageMeta({ title: pageTitle(category.title, SHOP_MOMENT), description: PAGE_META.shop.description });
 
   const setFilters = (next: ShopFilters) => setParams(toShopParams(next), { preventScrollReset: true });
   const clear = () => setFilters({ category: filters.category, colour: null, size: null, cities: [], hideSoldOut: false });

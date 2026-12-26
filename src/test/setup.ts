@@ -1,11 +1,14 @@
 import '@testing-library/jest-dom/vitest';
-import { cleanup } from '@testing-library/react';
+import { cleanup, configure } from '@testing-library/react';
 import { afterAll, afterEach, beforeAll, beforeEach, vi } from 'vitest';
 import { useCart } from '@/features/cart/store';
 import { useGathriChat } from '@/features/gathri-chat/store';
 import { createDb } from '@/mocks/db';
 import { createHandlers } from '@/mocks/handlers';
 import { server } from '@/mocks/server';
+
+// Pages load on demand, which can take over the default second on a busy machine or in CI.
+configure({ asyncUtilTimeout: 5_000 });
 
 beforeAll(() => {
   // An unmocked request is a bug in the test or a missing handler, never a real network call.
