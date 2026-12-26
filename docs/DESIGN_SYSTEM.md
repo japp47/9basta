@@ -68,7 +68,8 @@ Section grounds are transparent over the wash, or `bg-paper/60` for a quieter ba
 Chhutti's look in daylight: one very large headline per section, one real thing to look at, lots of room. No stamps, no tags
 hanging over cards, no words hidden behind a bag.
 
-- **Hero:** the 3D bag stands in the light with nothing around it. `Sun` (`components/brand/`) is one layer that drifts after the mouse.
+- **Hero:** the 3D bag stands in the light with nothing around it. `Sun` (`components/brand/`) is one layer that leans a few pixels
+  towards the mouse. Keep it faint and slow: a brighter, faster one was too much.
 - **Scenes** (`scenes.ts`): four flat, bright cards, each with a still of one of our bags, one handwritten note and one link to that exact
   bag. The stills are renders of the 3D models (`images/`), and the line under the cards says so. Render them again when a model changes.
 - **Make it yours:** the name you type fills the wall behind the bag. `letterSize.ts` works out the size from measured letter widths, so
@@ -146,6 +147,69 @@ screen readers. It stops on hover and with the pause switch, and rests under red
 **The Core 22L** has a double-stitched main zip, a top zip, a webbing belt with haldi tacks and two buckles, a woven label, a full front pocket
 with its own zip, and side pockets. The 3D model (`features/bag3d/BagModel.tsx`) and the flat drawing (`BagIllustration`) show the same parts in
 the same places, so change both together. Trims are ribbons laid on the body's formula (`ribbon.ts`), with small painted textures.
+
+## The first screen
+
+The top of the home page is one word from edge to edge, the bag standing in front of it, and the spacebar. Around it: the Hindi line, the two
+bag names, one button. Nothing else goes there, and nothing glows brown. Anything more about a bag goes in a screen of its own further down, as
+the charms and the waitlist do in `pages/home/CharmSection.tsx`.
+
+## One thing to do on every page
+
+Each page has a single physical action, made of real photographs. It answers your hand and nothing else moves to compete with it.
+
+| Page | What you do | Where |
+| --- | --- | --- |
+| Home | Hold the spacebar: the bag opens and a day's belongings fly out | `pages/home/hold` |
+| Chhutti | Hold out the last minute of the last period till the bell | `features/chhutti/lastPeriod.ts` |
+| Shop | Bags on hooks outside a classroom: brush past, pull or swipe and they swing | `features/catalog/useSwings.ts` |
+| Klub | Sign a white school shirt with your finger, mouse or keyboard, and save the picture | `features/shirt` |
+| Bag pages | Pack it: drag or tap real things into your bag, and it zips up | `features/belongings/PackIt.tsx` |
+| Page not found | Lost property you can pick up and throw | `features/belongings/LostProperty.tsx` |
+
+- **The place is always black and white.** Only the belongings, the bag and the yellow of the key have colour. While you hold, the photo
+  gets brighter and loses its grain. It never turns into colour.
+- **Real photos only,** of things people really carry. No drawings, no models, no computer-made pictures, no other brand's logo in view.
+- **One number runs each of them.** `Opener` (how far open the bag is) and `LastPeriod` (how much of the minute has gone) are read by the
+  picture, the key and the sound, so they can never disagree. Holding is slow, letting go snaps back.
+- **The film after the bell** (`features/chhutti/film`) is AI-made, and the page says so. It is black and white except the ball, ends with the ball
+  filling the screen, and plays to its end even if the key is let go. It is fetched whole and played from memory, because our server cannot send
+  video in pieces and iPhones need that. No film, or reduced motion: the photo of the maidan. Replace it with a real one after the first run.
+- **The key** (`components/ui/SpaceKey.tsx`) is an outlined cap on its own edge. It sinks 8px and fills left to right with `--fill`.
+  Read it as part of a sentence: "Hold [spacebar] to open it". On a phone, and with motion off, it says "this".
+- **Space still works as usual.** A quick tap scrolls the page. Fields, dialogs and buttons reached with the keyboard keep their space.
+  `useHoldKey` has the rules and their tests.
+- **Nobody has to hold or drag.** A tap on the key holds it for you, a tap on a thing packs it, and both work from the keyboard. Without
+  motion things are simply there or not, and the spacebar is left alone.
+- **Sound** is made in the browser, only after a press, and has its own switch.
+
+### Places and belongings
+
+Everything is in `features/belongings`: `things.ts` (cut-outs), `places.ts` (backgrounds), `bagfuls.ts` (what goes with which day; Home and
+the bag pages share it) and `credits.ts`. The types make sure nothing is missing a credit.
+
+- **Places load straight from Unsplash.** Their rules want photos found through the API to come from their servers, with the address they
+  gave us. `sat=-100` makes them black and white before they are sent. `img-src` in `public/_headers` allows `images.unsplash.com`.
+- **Cut-outs are our own edits,** so they live in `photos/`: webp, longest side about 600px, under 70 kB.
+- **Props** (`props.ts`: hook, shirt, wall) hold a scene together. The wall is `SchoolWall`: a real one, the lower half painted darker like every
+  Indian school's. The shirt starts with a few unsigned notes. Never sign them with made-up people.
+- **Pictures of our own bags** (`features/catalog/images`) are taken from the 3D models, straight on. Take them again if a model changes, and
+  replace them with photos once there are samples. A bag with no picture of its exact colour is drawn instead.
+- **Credit both** the photographer and Unsplash, with links. Then call the photo's `download_location` once, which is how they count use.
+- **The API keys stay in `.env`** and are only for finding photos on a developer's computer. Never give them a `VITE_` name: everything
+  with that name is public. The site itself doesn't need them.
+
+## The dark theme
+
+Black, off-white and one mustard light, like a power cut with a single bulb left on. **It is the default**; the light theme is chosen with the switch in the nav
+(`LightSwitch`, a zip that opens on the night), kept in localStorage by `src/hooks/useTheme.ts`, and set as `<html data-theme="dark">`.
+
+- **Tokens swap, names keep their jobs.** `ink` is text, `cream` the page, `paper` a raised surface, `mitti` the accent, `action` the
+  main button. Use those and a component works in both themes. Reach for `dark:` only when the design itself changes.
+- **Coloured cards and slips of paper** carry `data-ground="bright"`: their own light colours come back inside.
+- **`night`, `lamp`, `chalk-fixed`** never change.
+- **Every page has both themes, except Chhutti.** It is always black and has no switch: its route says `handle: { ground: 'night' }`,
+  and `public/theme.js` skips its path. A test keeps the two in step. It sits on the light tokens (`THEMELESS_PAGE_THEME`), whatever the default is.
 
 ## Titles and link previews
 

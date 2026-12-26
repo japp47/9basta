@@ -45,10 +45,10 @@ describe('before Drop 001 opens', () => {
     await user.keyboard('{ArrowRight}');
     expect(screen.getByRole('radio', { name: 'Core 22L' })).toBeChecked();
     expect(screen.getByRole('radio', { name: 'Core 22L' })).toHaveFocus();
-    expect(screen.getByRole('link', { name: 'Design your Core 22L' })).toHaveAttribute('href', '/bags/core-22l?colour=ink');
-    expect(within(main()).queryByLabelText(CONTACT)).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Design your Core 22L' })).toHaveAttribute('href', '/bags/core-22l?colour=stone');
     await user.keyboard('{ArrowRight}');
     expect(screen.getByRole('radio', { name: 'Jaali 20L' })).toBeChecked();
+    expect(within(main()).getByRole('link', { name: JOIN })).toHaveAttribute('href', '/#waitlist');
   });
 
   it('does not offer to turn the bag when 3D cannot run', async () => {

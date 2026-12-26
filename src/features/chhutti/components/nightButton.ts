@@ -1,8 +1,8 @@
 import { cn } from '@/lib/cn';
 
 const LOOK = {
-  lamp: 'bg-lamp text-night-deep hover:bg-chalk',
-  line: 'border-[1.5px] border-dust text-chalk hover:border-chalk hover:bg-night-raised',
+  lamp: 'bg-lamp text-night-deep hover:bg-chalk-fixed',
+  line: 'border-[1.5px] border-dust text-chalk-fixed hover:border-chalk-fixed hover:bg-night-raised',
 } as const;
 
 /** Buttons on the night. Same size and press as the site's, without the ink shadow that disappears on a dark ground. */

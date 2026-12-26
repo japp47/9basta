@@ -9,6 +9,7 @@ import { BagBody } from './BagBody';
 import { drapeOnFront, frontZ, halfWidth } from './bodyShape';
 import { JAALI, MATERIAL, MOTION } from './constants';
 import { curveThrough } from './curve';
+import type { Opener } from './opener';
 import { createArtTexture, prepareArt, type ArtId } from './textures';
 import { Entrance, Pop, type Turntable } from './turntable';
 import { useGeometries } from './useGeometries';
@@ -23,6 +24,7 @@ export interface JaaliModelProps {
   turntable: Turntable;
   animateEntrance: boolean;
   ambient: boolean;
+  opener?: Opener;
 }
 
 function pill(path: Path, x: number, y: number, width: number, height: number): void {
@@ -143,7 +145,7 @@ function Bottle() {
 }
 
 /** The Jaali 20L: the shared pack, a panel with slots cut through it, two ears, and the charms you pressed in. */
-export function JaaliModel({ colour, charms, turntable, animateEntrance, ambient }: JaaliModelProps) {
+export function JaaliModel({ colour, charms, turntable, animateEntrance, ambient, opener }: JaaliModelProps) {
   const { palette, slot } = JAALI_COLOURS[colour];
   const parts = useGeometries(createParts);
   const mark = useArtTexture('gathri', palette.stitch, palette.shade);
@@ -161,7 +163,11 @@ export function JaaliModel({ colour, charms, turntable, animateEntrance, ambient
 
   return (
     <group ref={root} position={[0, animateEntrance ? MOTION.ENTRANCE_DROP : 0, 0]}>
-      <BagBody palette={palette} hasBottle />
+      <BagBody palette={palette} hasBottle opener={opener}>
+        <mesh geometry={parts.port}>
+          <meshBasicMaterial color={slot} />
+        </mesh>
+      </BagBody>
       <mesh geometry={parts.lining}>
         <meshBasicMaterial color={slot} />
       </mesh>
@@ -173,9 +179,6 @@ export function JaaliModel({ colour, charms, turntable, animateEntrance, ambient
       </mesh>
       <mesh geometry={parts.seam}>
         <meshStandardMaterial color={palette.strap} {...MATERIAL.WEBBING} />
-      </mesh>
-      <mesh geometry={parts.port}>
-        <meshBasicMaterial color={slot} />
       </mesh>
       <Bottle />
       {charms.map((id) => (

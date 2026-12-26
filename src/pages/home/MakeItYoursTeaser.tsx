@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Gathri } from '@/components/brand/Gathri';
 import { Button } from '@/components/ui/Button';
 import { ButtonLink } from '@/components/ui/ButtonLink';
-import { BRAND } from '@/constants/colours';
 import { PRICES, type BagColourId, type PatchId } from '@/constants/catalog';
 import { CORE_22L_SLUG, productPath } from '@/constants/routes';
 import { toBuildParams } from '@/features/builder/buildParams';
@@ -67,7 +66,7 @@ export function MakeItYoursTeaser() {
             <PatchPicker value={patch} onChange={setPatch} labelledBy="teaser-patch" />
           </div>
           <div className="flex min-h-14 items-center gap-3">
-            <Gathri size={38} mood={lastPick ? 'happy' : 'calm'} color={BRAND.INK} bg={BRAND.CHALK} />
+            <Gathri size={38} mood={lastPick ? 'happy' : 'calm'} color="var(--color-ink)" bg="var(--color-cream)" />
             <p role="status" className="flex-1 text-sm leading-snug text-body">
               {lastPick ? lastPick.why : 'Not sure? Gathri has opinions.'}
             </p>

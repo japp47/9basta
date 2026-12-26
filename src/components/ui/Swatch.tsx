@@ -28,7 +28,7 @@ export function Swatch({ colour, label, isSelected, onSelect, size = 'md', showL
         className={cn(
           SIZE[size],
           'block rounded-full transition-shadow duration-150',
-          isSelected ? 'shadow-[0_0_0_3px_var(--color-paper),0_0_0_5px_var(--color-ink)]' : 'shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12)] group-hover:shadow-[0_0_0_2px_var(--color-paper),0_0_0_3.5px_var(--color-line-strong)]',
+          isSelected ? 'shadow-[0_0_0_3px_var(--color-paper),0_0_0_5px_var(--color-ink)]' : 'shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12)] dark:shadow-[inset_0_0_0_1.5px_rgb(255_255_255/0.35)] group-hover:shadow-[0_0_0_2px_var(--color-paper),0_0_0_3.5px_var(--color-line-strong)]',
         )}
         style={{ background: colour }}
         aria-hidden="true"

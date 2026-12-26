@@ -41,7 +41,7 @@ export function JoinPanel() {
   return (
     <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-14">
       <div className="flex flex-col gap-5">
-        <h1 className="font-display text-display-xl font-bold">Join the Klub. Get your roll number.</h1>
+        <h1 className="headline text-display-lg">Join the Klub. Get your roll number.</h1>
         <p className="max-w-[480px] text-lg leading-relaxed">Free, and yours for good: numbers are never reissued. You get drops a day early, a vote on what we make next, and meetups in your city that are actually fun.</p>
 
         {member ? (

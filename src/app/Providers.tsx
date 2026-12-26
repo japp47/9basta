@@ -8,7 +8,7 @@ export function Providers({ children, client }: { children: ReactNode; client?: 
   return (
     <QueryClientProvider client={queryClient}>
       {children}
-      <Toaster position="bottom-center" toastOptions={{ className: 'font-sans', style: { borderRadius: 16, border: '1.5px solid var(--color-ink)' } }} />
+      <Toaster position="bottom-center" toastOptions={{ className: 'font-sans', style: { borderRadius: 16, border: '1.5px solid var(--color-ink)', background: 'var(--color-paper)', color: 'var(--color-ink)' } }} />
     </QueryClientProvider>
   );
 }

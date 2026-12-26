@@ -3,7 +3,6 @@ import { Gathri } from '@/components/brand/Gathri';
 import { Button } from '@/components/ui/Button';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Sheet, SheetClose } from '@/components/ui/Sheet';
-import { BRAND } from '@/constants/colours';
 import { PRICES } from '@/constants/catalog';
 import { CORE_22L_SLUG, productPath } from '@/constants/routes';
 import { formatInr } from '@/lib/format';
@@ -18,14 +17,14 @@ export function CartSheet() {
     <Sheet open={isOpen} onOpenChange={setOpen} title="Your bag" description="Items you have added, and the subtotal.">
       <header className="flex items-center justify-between border-b border-line px-6 py-4">
         <h2 className="font-display text-display-sm font-bold">Your bag</h2>
-        <SheetClose className="flex size-11 items-center justify-center rounded-full hover:bg-chalk" aria-label="Close bag">
+        <SheetClose className="flex size-11 items-center justify-center rounded-full hover:bg-ink/5" aria-label="Close bag">
           <span aria-hidden="true" className="text-2xl leading-none">×</span>
         </SheetClose>
       </header>
 
       {lines.length === 0 ? (
         <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
-          <Gathri size={84} mood="sleepy" color={BRAND.INK} bg={BRAND.PAPER} />
+          <Gathri size={84} mood="sleepy" color="var(--color-ink)" bg="var(--color-paper)" />
           <p className="font-semibold">Your bag is empty.</p>
           <p className="text-sm text-body">Start with the Core 22L. Pick a colour, a city and your name.</p>
           <ButtonLink to={productPath(CORE_22L_SLUG)} variant="primary" onClick={() => setOpen(false)}>
@@ -38,7 +37,7 @@ export function CartSheet() {
             {lines.map((line) => (
               <li key={line.id} className="flex items-center gap-4 rounded-card bg-chalk p-3">
                 <div className="flex size-20 shrink-0 items-center justify-center rounded-md bg-paper">
-                  {line.build ? <BagIllustration size={66} colour={line.build.colour} patch={line.build.patch} /> : <Gathri size={44} color={BRAND.INK} bg={BRAND.PAPER} />}
+                  {line.build ? <BagIllustration size={66} colour={line.build.colour} patch={line.build.patch} /> : <Gathri size={44} color="var(--color-ink)" bg="var(--color-paper)" />}
                 </div>
                 <div className="flex flex-1 flex-col gap-0.5">
                   <span className="font-semibold">{line.title}</span>

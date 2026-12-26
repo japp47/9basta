@@ -1,9 +1,9 @@
 import { Link } from 'react-router';
-import { BagIllustration } from '@/components/brand/BagIllustration';
 import { QueryError } from '@/components/feedback/QueryError';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { klubSection, SECTION_IDS } from '@/constants/routes';
+import { ProductVisual } from '@/features/catalog/components/ProductVisual';
 import { cn } from '@/lib/cn';
 import { formatCount, percent } from '@/lib/format';
 import { useCastBallot, useCurrentVote, useMe } from '../hooks';
@@ -35,11 +35,11 @@ function OptionCard({ option, total, vote, canVote, onVote, isPending }: { optio
         isMine ? 'bg-paper shadow-lift' : 'bg-transparent',
       )}
     >
-      <span className="flex h-[230px] items-center justify-center rounded-md bg-paper">
-        <BagIllustration size={200} colour={option.colour} />
+      <span data-ground="bright" className="flex h-[230px] items-center justify-center rounded-md bg-chalk">
+        <ProductVisual visual={{ kind: 'bag', colour: option.colour, patch: 'none', showTag: false }} size={186} />
       </span>
       <span className="flex items-baseline justify-between">
-        <span className="font-display tracking-tight text-4xl leading-none font-semibold">{option.label}</span>
+        <span className="headline text-[30px]">{option.label}</span>
         <span className="font-dev text-lg" lang="hi">
           {option.dev}
         </span>
@@ -72,7 +72,7 @@ export function VotePanel() {
           <span className="size-2 rounded-full bg-mitti motion-safe:animate-pulse" aria-hidden="true" />
           Live vote, {data.closesLabel.toLowerCase()}
         </p>
-        <h2 className="font-display text-display-lg font-bold">
+        <h2 className="headline text-display-md">
           {data.title}. {data.question}
         </h2>
         <p className="text-base leading-relaxed text-body">One vote per member number. The winner gets made. The other goes to the archive, maybe forever.</p>

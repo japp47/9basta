@@ -1,4 +1,5 @@
 import { ChhuttiTeaser } from '@/features/chhutti/components/ChhuttiTeaser';
+import { CharmSection } from './home/CharmSection';
 import { CommunitySection } from './home/CommunitySection';
 import { DropProducts } from './home/DropProducts';
 import { HeroSection } from './home/HeroSection';
@@ -14,6 +15,7 @@ export function HomePage() {
     <>
       <HeroSection />
       <ScenesSection />
+      <CharmSection />
       <DropProducts />
       <ChhuttiTeaser />
       <MakeItYoursTeaser />

@@ -1,7 +1,13 @@
+import { CreditLine } from '@/components/ui/CreditLine';
 import { PHOTO_CREDITS_SECTION_ID } from '@/constants/routes';
-import { LICENCES, PHOTO_CREDITS } from '../photos';
+import { CREDITS } from '@/features/belongings/credits';
+import { PHOTO_CREDITS } from '../photos';
 
 const LINK = 'underline decoration-night-line underline-offset-4 transition-colors hover:text-chalk hover:decoration-lamp';
+
+/** The classroom, the maidan and the ball of the last period come from the shared library. */
+const SHARED = (['oldClassroom', 'maidan', 'ball'] as const).map((id) => ({ id, ...CREDITS[id] }));
+const ALL = [...PHOTO_CREDITS, ...SHARED];
 
 /** Who took the photos, and the plain truth about what they show. */
 export function PhotoCredits() {
@@ -13,19 +19,13 @@ export function PhotoCredits() {
             Photos
           </h2>
           <p className="max-w-[44ch]">
-            Our first bell has not rung yet, so none of these are from Chhutti. They are by other photographers, shared under open licences. We cropped them, changed the light, and put our band on the raised hand. Our versions carry the same licences.
+            Our first bell has not rung yet, so none of these are from Chhutti. They are by other photographers, shared under open licences. We cropped them, changed the light, and put our band on the raised hand. Our versions carry the same licences. The gully cricket film after the bell was made with AI (Google Gemini).
           </p>
         </div>
         <ul className="flex flex-wrap content-start gap-x-6 gap-y-1.5">
-          {PHOTO_CREDITS.map((credit) => (
+          {ALL.map((credit) => (
             <li key={credit.id}>
-              <a href={credit.page} target="_blank" rel="noopener noreferrer" className={LINK}>
-                {credit.what}
-              </a>{' '}
-              by <bdi>{credit.by}</bdi>,{' '}
-              <a href={LICENCES[credit.licence].url} target="_blank" rel="noopener noreferrer license" className={LINK}>
-                {LICENCES[credit.licence].name}
-              </a>
+              <CreditLine credit={credit} linkClassName={LINK} />
             </li>
           ))}
         </ul>

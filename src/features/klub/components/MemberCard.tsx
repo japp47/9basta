@@ -23,7 +23,7 @@ const BLANK_DIGITS = ['a', 'b', 'c', 'd'] as const;
  */
 export function MemberCard({ number, name, city, isFounder = false, size = 'md', className }: MemberCardProps) {
   return (
-    <div className={cn('@container relative w-full -rotate-2 rounded-panel bg-ruled shadow-slip', SIZE[size], className)}>
+    <div data-ground="bright" className={cn('@container relative w-full -rotate-2 rounded-panel bg-ruled text-ink shadow-slip', SIZE[size], className)}>
       <div className="flex flex-col gap-[6cqw] py-[6cqw] pr-[6cqw] pl-16">
         <div className="flex h-[14cqw] items-start justify-between">
           <Wordmark size={26} label="9Basta Klub name slip" />

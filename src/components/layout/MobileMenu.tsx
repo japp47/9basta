@@ -2,7 +2,6 @@ import { Link } from 'react-router';
 import { Gathri } from '@/components/brand/Gathri';
 import { Wordmark } from '@/components/brand/Wordmark';
 import { Sheet, SheetClose } from '@/components/ui/Sheet';
-import { BRAND } from '@/constants/colours';
 import { CITIES, CITY_IDS } from '@/constants/catalog';
 import { ROUTES } from '@/constants/routes';
 import { ProductVisual } from '@/features/catalog/components/ProductVisual';
@@ -21,8 +20,8 @@ export function MobileMenu({ open, onOpenChange }: MobileMenuProps) {
     <Sheet open={open} onOpenChange={onOpenChange} side="full" title="Menu">
       <header className="flex h-[58px] items-center justify-between border-b border-line px-3">
         <span className="flex items-center gap-2 pl-2">
-          <Gathri size={28} color={BRAND.INK} bg={BRAND.PAPER} />
-          <Wordmark size={20} />
+          <Gathri size={28} color="var(--color-ink)" bg="var(--color-paper)" />
+          <Wordmark size={20} color="var(--color-ink)" bg="var(--color-paper)" />
         </span>
         <SheetClose className="flex size-11 items-center justify-center rounded-full hover:bg-chalk" aria-label="Close menu">
           <span aria-hidden="true" className="text-3xl leading-none">×</span>
@@ -32,7 +31,7 @@ export function MobileMenu({ open, onOpenChange }: MobileMenuProps) {
         <ul className="grid grid-cols-3 gap-2.5">
           {MENU_BAGS.map((bag) => (
             <li key={bag.name}>
-              <Link to={bag.to} onClick={close} className={cn('relative flex h-[150px] flex-col overflow-hidden rounded-card p-3 no-underline sm:h-[190px]', bag.ground)}>
+              <Link data-ground="bright" to={bag.to} onClick={close} className={cn('relative flex h-[150px] flex-col overflow-hidden rounded-card p-3 no-underline sm:h-[190px]', bag.ground)}>
                 <span className="font-display text-[15px] leading-tight font-bold sm:text-xl">{bag.name}</span>
                 <span className="absolute inset-x-0 -bottom-3 flex justify-center">
                   <ProductVisual visual={bag.visual} size={118} />

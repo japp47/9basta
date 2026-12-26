@@ -4,6 +4,8 @@ import { BagModel } from './BagModel';
 import { BAG, CAMERA, LIGHT_COLOUR } from './constants';
 import { JaaliModel } from './JaaliModel';
 import type { BagModelSpec } from './model';
+import type { Opener } from './opener';
+import { OpenStage } from './OpenStage';
 import type { Turntable } from './turntable';
 
 export interface BagSceneProps {
@@ -12,12 +14,15 @@ export interface BagSceneProps {
   mode: 'hero' | 'builder';
   ambient: boolean;
   isActive: boolean;
+  opener?: Opener;
 }
 
 /** WebGL scene for the bag. Lazy-loaded: three.js only downloads on pages that show it. */
-export default function BagScene({ model, turntable, mode, ambient, isActive }: BagSceneProps) {
+export default function BagScene({ model, turntable, mode, ambient, isActive, opener }: BagSceneProps) {
   const isHero = mode === 'hero';
-  const motion = { turntable, animateEntrance: isHero && ambient, ambient };
+  const motion = { turntable, animateEntrance: isHero && ambient, ambient, opener };
+  const bag =
+    model.kind === 'jaali' ? <JaaliModel colour={model.colour} charms={model.charms} {...motion} /> : <BagModel colour={model.colour} patch={model.patch} name={model.name} showTag={model.showTag} {...motion} />;
   return (
     <Canvas
       frameloop={isActive ? 'always' : 'never'}
@@ -37,10 +42,12 @@ export default function BagScene({ model, turntable, mode, ambient, isActive }: 
       </Environment>
 
       <Float enabled={isHero && ambient} speed={1.6} rotationIntensity={0.12} floatIntensity={0.35} floatingRange={[-0.05, 0.05]}>
-        {model.kind === 'jaali' ? (
-          <JaaliModel colour={model.colour} charms={model.charms} {...motion} />
+        {opener ? (
+          <OpenStage opener={opener} turntable={turntable} ambient={ambient}>
+            {bag}
+          </OpenStage>
         ) : (
-          <BagModel colour={model.colour} patch={model.patch} name={model.name} showTag={model.showTag} {...motion} />
+          bag
         )}
       </Float>
 

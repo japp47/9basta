@@ -1,3 +1,5 @@
+import { audio } from '@/lib/audio';
+import { noiseBuffer } from '@/lib/noise';
 import { GONG_VOLUME } from './constants';
 
 /** Overtones of a thick brass plate, as [ratio, loudness, seconds]. They are not in tune, which is what makes it a school bell. */
@@ -11,16 +13,6 @@ const PLATE: ReadonlyArray<readonly [number, number, number]> = [
 ];
 const PLATE_HZ = 392;
 const STRIKE_SECONDS = 0.05;
-
-let context: AudioContext | undefined;
-
-export function audio(): AudioContext | undefined {
-  if (typeof AudioContext === 'undefined') return undefined;
-  context ??= new AudioContext();
-  // Browsers start it suspended until the visitor presses something. This only ever runs from a press.
-  if (context.state === 'suspended') void context.resume();
-  return context;
-}
 
 function tone(ctx: AudioContext, out: AudioNode, hz: number, loudness: number, seconds: number, at: number): void {
   const oscillator = ctx.createOscillator();
@@ -72,10 +64,9 @@ const DRUMS: Record<DrumId, Drum> = {
   dha: { from: 150, to: 58, seconds: 0.24, body: 0.95, shape: 'sine', noiseHz: 900, noiseSeconds: 0.03, noise: 0.35 },
   na: { from: 520, to: 390, seconds: 0.06, body: 0.34, shape: 'triangle', noiseHz: 3000, noiseSeconds: 0.035, noise: 0.5 },
 };
-const NOISE_SECONDS = 0.25;
 const BEAT_VOLUME = 0.5;
+const WALL = { MUFFLED_HZ: 220, CLEAR_HZ: 14000 } as const;
 
-let noise: AudioBuffer | undefined;
 let beatOut: GainNode | undefined;
 
 /** Everything in the beat goes through one limiter, so four houses at once are loud but never harsh. */
@@ -88,18 +79,18 @@ function beatBus(ctx: AudioContext): GainNode {
   return beatOut;
 }
 
-function noiseBuffer(ctx: AudioContext): AudioBuffer {
-  if (noise) return noise;
-  noise = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * NOISE_SECONDS), ctx.sampleRate);
-  const samples = noise.getChannelData(0);
-  for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
-  return noise;
+/** The same drums, heard through a classroom wall. `clear` runs from 0, muffled, to 1. */
+export function wall(ctx: AudioContext): { node: AudioNode; open: (clear: number) => void } {
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.frequency.value = WALL.MUFFLED_HZ;
+  filter.connect(beatBus(ctx));
+  return { node: filter, open: (clear) => filter.frequency.setTargetAtTime(WALL.MUFFLED_HZ * (WALL.CLEAR_HZ / WALL.MUFFLED_HZ) ** clear, ctx.currentTime, 0.05) };
 }
 
-/** One hit, at an exact moment on the audio clock. */
-export function playDrum(ctx: AudioContext, id: DrumId, at: number, loudness = 1): void {
+/** One hit, at an exact moment on the audio clock. `out` is where it is heard from. */
+export function playDrum(ctx: AudioContext, id: DrumId, at: number, loudness = 1, out: AudioNode = beatBus(ctx)): void {
   const drum = DRUMS[id];
-  const out = beatBus(ctx);
 
   const body = ctx.createOscillator();
   const bodyGain = ctx.createGain();

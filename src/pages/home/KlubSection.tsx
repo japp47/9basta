@@ -34,7 +34,7 @@ export function KlubSection() {
   }
 
   return (
-    <section aria-labelledby="klub-title" className="bg-haldi-light py-20 lg:py-28">
+    <section data-ground="bright" aria-labelledby="klub-title" className="bg-haldi-light py-20 dark:bg-lamp lg:py-28">
       <div className="wrap flex flex-col gap-16 lg:gap-24">
         <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
           <div className="flex flex-col gap-7">

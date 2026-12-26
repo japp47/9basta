@@ -35,9 +35,9 @@ function LastBell() {
   useScrollProgress(track, 'pinned');
   return (
     <div ref={track} className="relative motion-safe:h-[170svh]">
-      <div ref={stage} className={cn('sticky top-(--nav-height) isolate flex h-[calc(100svh-var(--nav-height))] min-h-[600px] flex-col justify-between overflow-hidden bg-golden-hour lg:top-0 lg:h-svh', FRAME)}>
-        <Sun area={stage} className="top-[66%] left-(--hand-x)" />
-        <h2 id="chhutti-teaser-title" className="-z-2 px-(--gutter) pt-[calc(var(--word)*.09)] text-paper select-none">
+      <div ref={stage} className={cn('sticky top-(--nav-height) isolate flex h-[calc(100svh-var(--nav-height))] min-h-[600px] flex-col justify-between overflow-hidden bg-golden-hour dark:bg-night dark:bg-none lg:top-0 lg:h-svh', FRAME)}>
+        <Sun area={stage} className="top-[66%] left-(--hand-x) dark:max-lg:top-[34%]" />
+        <h2 id="chhutti-teaser-title" className="-z-2 px-(--gutter) pt-[calc(var(--word)*.09)] text-paper select-none dark:text-lamp">
           <span style={{ fontStretch: 'calc(75% + var(--p, 1) * 50%)' }} className="block text-(length:--word) leading-[.94] font-[850] tracking-[-0.018em] whitespace-nowrap">
             Chhutti
           </span>
@@ -93,7 +93,7 @@ const PANEL = [
 function Moments() {
   return (
     <div className="wrap flex flex-col gap-5 pt-6 pb-24 lg:pt-10">
-      <div className="@container">
+      <div data-ground="bright" className="@container">
         <ul className={cn('relative grid grid-cols-2 gap-3 overflow-x-clip sm:block sm:h-[clamp(380px,62svh,620px)]', STRIP)}>
           {MOMENTS.map((moment, index) => (
             <li key={moment.photo} style={{ '--i': index } as CSSProperties} className={cn('relative isolate overflow-hidden rounded-tile bg-ink max-sm:aspect-[4/5]', PANEL)}>

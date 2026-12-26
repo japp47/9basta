@@ -22,6 +22,8 @@ export class Turntable {
   target: number;
   private dragging = false;
   private sway: boolean;
+  /** Faces you while the bag is held open, then goes back to what it was doing. */
+  private isHeldOpen = false;
   private readonly home: number;
   private swayTime = 0;
 
@@ -34,12 +36,18 @@ export class Turntable {
 
   /** Eases toward the target; call once per frame. Returns the new yaw. */
   step(delta: number, ambient: boolean): number {
-    if (ambient && !this.dragging && this.sway) {
+    if (this.isHeldOpen) {
+      if (!this.dragging) this.target = nearestAngle(this.yaw, MOTION.OPEN_YAW);
+    } else if (ambient && !this.dragging && this.sway) {
       this.swayTime += delta;
       this.target = this.home + Math.sin(this.swayTime * MOTION.SWAY_SPEED) * MOTION.SWAY_ANGLE;
     }
     this.yaw += (this.target - this.yaw) * (1 - Math.exp(-MOTION.TURN_DAMPING * delta));
     return this.yaw;
+  }
+
+  holdOpen(isOpen: boolean): void {
+    this.isHeldOpen = isOpen;
   }
 
   startDrag(): void {

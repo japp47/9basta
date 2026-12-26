@@ -5,13 +5,18 @@ import { JaaliIllustration } from '@/components/brand/JaaliIllustration';
 import { BRAND } from '@/constants/colours';
 import { CITIES } from '@/constants/catalog';
 import { cn } from '@/lib/cn';
+import { bagStill } from '../bagStills';
 import type { ProductVisual as Visual } from '../schemas';
 
+/** The drawings have air above and below the bag. The pictures don't. */
+const STILL_SCALE = 1.12;
 const POD_TONE = { ink: 'bg-ink', mitti: 'bg-mitti' } as const;
 const TAG_TILT = ['-rotate-[8deg]', 'mt-7', 'rotate-[7deg]'] as const;
 
 /** Draws a catalogue item from data. One case per visual kind. */
 export function ProductVisual({ visual, size }: { visual: Visual; size: number }) {
+  const still = bagStill(visual);
+  if (still) return <img src={still.src} width={still.width} height={still.height} alt="" loading="lazy" decoding="async" draggable={false} style={{ height: size * STILL_SCALE }} className="w-auto max-w-none drop-shadow-[0_18px_16px_rgb(28_23_20/.28)]" />;
   switch (visual.kind) {
     case 'bag':
       return <BagIllustration size={size} colour={visual.colour} patch={visual.patch} showTag={visual.showTag} />;

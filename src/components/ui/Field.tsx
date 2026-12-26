@@ -29,7 +29,7 @@ export function Field({ label, hideLabel = false, hint, error, className, inputC
         className={cn(
           'h-[52px] rounded-md border-[1.5px] border-ink bg-paper px-4 text-base outline-none transition-shadow placeholder:text-muted',
           'focus-visible:shadow-[0_3px_0_var(--color-ink)] focus-visible:outline-none',
-          error && 'border-mitti',
+          error && 'border-alert',
           inputClassName,
         )}
         {...rest}
@@ -40,7 +40,7 @@ export function Field({ label, hideLabel = false, hint, error, className, inputC
         </p>
       )}
       {error && (
-        <p id={errorId} role="alert" className="text-sm font-medium text-mitti">
+        <p id={errorId} role="alert" className="text-sm font-medium text-alert">
           {error}
         </p>
       )}

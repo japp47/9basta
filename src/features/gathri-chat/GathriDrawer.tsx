@@ -23,7 +23,7 @@ export function GathriDrawer() {
 
   return (
     <Sheet open={isOpen} onOpenChange={(open) => (open ? undefined : close())} title="Ask Gathri" description="Scripted answers about bags, fit, repairs and the Klub.">
-      <header className="flex items-center gap-3 border-b border-line bg-haldi px-5 py-4">
+      <header data-ground="bright" className="flex items-center gap-3 border-b border-line bg-haldi px-5 py-4">
         <span className="flex size-12 items-center justify-center rounded-full bg-paper">
           <Gathri size={34} mood={mood} color={BRAND.INK} bg={BRAND.PAPER} />
         </span>
@@ -42,7 +42,7 @@ export function GathriDrawer() {
         {asked.length === 0 && (
           <div className="grid grid-cols-2 gap-2.5">
             {TOPICS.map((topic) => (
-              <button key={topic.id} type="button" onClick={() => ask(topic.id)} className={cn('flex flex-col items-start gap-0.5 rounded-md px-3.5 py-3 text-left transition-transform hover:-translate-y-0.5', topic.tone)}>
+              <button key={topic.id} data-ground="bright" type="button" onClick={() => ask(topic.id)} className={cn('flex flex-col items-start gap-0.5 rounded-md px-3.5 py-3 text-left transition-transform hover:-translate-y-0.5', topic.tone)}>
                 <span className="text-sm font-semibold">{topic.title}</span>
                 <span className="text-xs opacity-80">{topic.hint}</span>
               </button>

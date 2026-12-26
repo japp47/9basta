@@ -1,82 +1,96 @@
 import { useRef, useState } from 'react';
-import { Sun } from '@/components/brand/Sun';
 import { ButtonLink } from '@/components/ui/ButtonLink';
-import { TextLink } from '@/components/ui/TextLink';
-import type { BagColourId } from '@/constants/catalog';
+import { SoundButton } from '@/components/ui/SoundButton';
 import { BRAND_LINE_HI } from '@/constants/copy';
-import { DEFAULT_CHARMS, DEFAULT_JAALI_COLOUR, type CharmId } from '@/constants/jaali';
-import { klubSection, productPath, ROUTES, SECTION_IDS } from '@/constants/routes';
+import { productPath, WAITLIST_SECTION_ID } from '@/constants/routes';
+import { Bag3D } from '@/features/bag3d/Bag3D';
+import { OpenKey } from '@/features/bag3d/OpenKey';
+import { useBagOpener } from '@/features/bag3d/useBagOpener';
+import { BAGFULS } from '@/features/belongings/bagfuls';
 import { BUILD_PARAM } from '@/features/builder/buildParams';
-import { DEFAULT_BUILD } from '@/features/builder/schemas';
-import { DROP_COPY } from '@/features/drop/copy';
-import { DropProgress } from '@/features/drop/DropProgress';
 import { isOnSale } from '@/features/drop/isOnSale';
 import { useCurrentDrop } from '@/features/drop/useCurrentDrop';
-import { WaitlistForm } from '@/features/waitlist/WaitlistForm';
-import { HERO_BAGS, type HeroBagId } from './heroBags';
-import { HeroStage } from './HeroStage';
+import { cn } from '@/lib/cn';
+import { moveRadio } from '@/lib/moveRadio';
+import { CORE_COLOUR, HERO_BAG_IDS, HERO_BAGS, type HeroBagId } from './heroBags';
+import { HoldScene } from './hold/HoldScene';
+import { PauseMotionButton } from './PauseMotionButton';
 
-/** The bag in the morning sun, with nothing around it. On a phone: headline, bag, then the waitlist. */
+const SMALL_BUTTON = 'flex size-10 items-center justify-center rounded-full border-[1.5px] border-current/30 transition-colors hover:border-current';
+
+/** One word, one bag, one key. Everything else about the bags starts further down the page. */
 export function HeroSection() {
   const section = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const bagBox = useRef<HTMLDivElement>(null);
+  const { opener, key, state } = useBagOpener(stage, BAGFULS.length);
   const { data: drop } = useCurrentDrop();
   const [bag, setBag] = useState<HeroBagId>('jaali');
-  const [charms, setCharms] = useState<CharmId[]>([...DEFAULT_CHARMS]);
-  const [colour, setColour] = useState<BagColourId>(DEFAULT_BUILD.colour);
-  const current = HERO_BAGS[bag];
-  const bagPath = productPath(current.slug);
+  const { slug, price, model } = HERO_BAGS[bag];
 
   return (
-    <section ref={section} aria-labelledby="hero-title" className="relative isolate">
-      {/* The light fades out before the section ends, so there is no edge. */}
-      <div aria-hidden="true" className="absolute inset-0 -z-1 overflow-hidden bg-morning [mask-image:linear-gradient(to_bottom,black_55%,transparent)]">
-        <Sun area={section} className="top-[44%] left-1/2 lg:left-[72%]" />
-      </div>
-      <div className="wrap grid gap-x-10 pt-8 pb-14 lg:min-h-[calc(100svh-var(--nav-height))] lg:grid-cols-[1.25fr_1fr] lg:grid-rows-[1fr_auto_auto_1fr] lg:pt-6 lg:pb-10">
-        <div className="flex flex-col items-start gap-5 lg:col-start-1 lg:row-start-2">
-          <p className="flex items-center gap-2 rounded-full bg-ink px-3.5 py-1.5 text-sm font-semibold text-haldi-light">
-            <span className="size-2 rounded-full bg-haldi-light motion-safe:animate-pulse" aria-hidden="true" />
-            {DROP_COPY[drop?.stage ?? 'waitlist'].status}
-          </p>
-          <h1 id="hero-title" className="headline text-[clamp(2.5rem,.9rem+4.9vw,6rem)]">
-            Your school <br />
-            bag grew up. <br />
-            So did you.
+    <section ref={section} aria-labelledby="hero-title" className="hero group/hold relative isolate bg-morning dark:bg-night dark:bg-none">
+      {opener && <HoldScene opener={opener} state={state} section={section} bag={bagBox} />}
+      <div ref={stage} className="hero-stage relative overflow-hidden">
+        <div className="hold-aside pt-6 lg:pt-8">
+          <h1 id="hero-title" className="headline">
+            <span className="sr-only">Backpacks for backbenchers.</span>
+            <span aria-hidden="true" className="block text-[clamp(1.375rem,1rem+1.5vw,2.5rem)] leading-none tracking-[-0.025em]">Backpacks for</span>
+            {/* One word. A phone sets it on two lines, so it can still be huge. */}
+            <span aria-hidden="true" className="hero-word text-mitti-deep dark:text-ink">
+              <span>back</span>
+              <span>benchers.</span>
+            </span>
           </h1>
-          <p className="font-dev text-[clamp(1.625rem,1.2rem+1.4vw,2.5rem)] leading-[1.15] text-mitti-deep" lang="hi">
+          <p className="hero-hindi font-dev text-[clamp(1.25rem,0.9rem+1.4vw,2.25rem)] leading-none text-mitti-deep dark:text-lamp" lang="hi">
             {BRAND_LINE_HI}
           </p>
         </div>
 
-        <HeroStage bag={bag} onBagChange={setBag} charms={charms} onCharmsChange={setCharms} colour={colour} onColourChange={setColour} className="lg:col-start-2 lg:row-span-4 lg:row-start-1" />
+        <span aria-hidden="true" className="hold-aside hero-light" />
+        <div ref={bagBox} className="hold-bag hero-bag">
+          <Bag3D className="size-full" model={model} mode="hero" fallbackSize={420} opener={opener} isOpening={state.phase !== 'shut'} />
+        </div>
 
-        <div className="flex flex-col gap-6 pt-6 lg:col-start-1 lg:row-start-3">
-          {/* A fixed floor, so switching bags doesn't move the page. */}
-          <div className="flex flex-col gap-5 lg:min-h-[214px]">
-            <p className="max-w-[52ch] text-lg leading-normal text-pretty">
-              <strong className="font-bold">{current.name}.</strong> {current.line} {current.price}
-            </p>
-            {isOnSale(drop, current.slug) ? (
-              <ButtonLink to={bagPath} variant="ink" className="self-start">
-                Grab Drop {drop?.number}
-              </ButtonLink>
-            ) : bag === 'jaali' ? (
-              <WaitlistForm colour={DEFAULT_JAALI_COLOUR} charms={charms} tone="ink" />
-            ) : (
-              <div className="flex flex-col items-start gap-3">
-                <ButtonLink to={`${bagPath}?${new URLSearchParams({ [BUILD_PARAM.COLOUR]: colour }).toString()}`} variant="ink">
-                  Design your Core 22L
-                </ButtonLink>
-                <p className="text-sm text-body">No drop date yet. The Klub votes on what gets made next.</p>
-              </div>
-            )}
+        {opener && <OpenKey hold={key} state={state} words={BAGFULS[state.bagful]} className="hero-key" />}
+
+        <div className="hold-aside hero-choice">
+          <div role="radiogroup" aria-label="Which bag" className="flex gap-x-5 lg:flex-col">
+            {HERO_BAG_IDS.map((id) => (
+              <button
+                key={id}
+                type="button"
+                role="radio"
+                aria-checked={bag === id}
+                onClick={() => setBag(id)}
+                onKeyDown={moveRadio}
+                className={cn('headline min-h-11 text-left text-[clamp(1.25rem,1rem+0.8vw,1.875rem)] leading-none whitespace-nowrap transition-opacity', bag === id ? 'underline decoration-[3px] underline-offset-6 lg:no-underline' : 'opacity-60 hover:opacity-100')}
+              >
+                {HERO_BAGS[id].name}
+              </button>
+            ))}
           </div>
-          <div className="flex flex-wrap gap-x-7 gap-y-2">
-            <TextLink to={bagPath}>See the {current.name}</TextLink>
-            <TextLink to={klubSection(SECTION_IDS.KLUB_JOIN)}>Get your Klub number</TextLink>
-            <TextLink to={ROUTES.CHHUTTI}>Run with us on Sundays</TextLink>
-          </div>
-          <DropProgress />
+          <p className="text-base max-lg:hidden">{price}</p>
+        </div>
+
+        <div className="hold-aside hero-action">
+          {bag === 'core' ? (
+            <ButtonLink to={`${productPath(slug)}?${BUILD_PARAM.COLOUR}=${CORE_COLOUR}`} variant="ink">
+              Design your Core 22L
+            </ButtonLink>
+          ) : isOnSale(drop, slug) ? (
+            <ButtonLink to={productPath(slug)} variant="ink">
+              Grab Drop {drop?.number}
+            </ButtonLink>
+          ) : (
+            <ButtonLink to={`#${WAITLIST_SECTION_ID}`} variant="ink">
+              Join the waitlist
+            </ButtonLink>
+          )}
+          <span className="flex gap-2">
+            <PauseMotionButton className={SMALL_BUTTON} />
+            {opener && <SoundButton className={SMALL_BUTTON} />}
+          </span>
         </div>
       </div>
     </section>

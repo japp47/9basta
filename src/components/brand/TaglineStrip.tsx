@@ -25,7 +25,7 @@ function Track({ hidden }: { hidden: boolean }) {
  */
 export function TaglineStrip() {
   return (
-    <section aria-label="9Basta in a few lines" className="group overflow-hidden bg-cream py-[.42em] headline text-[clamp(2.5rem,1.4rem+4.4vw,5.75rem)] leading-none text-ink">
+    <section aria-label="9Basta in a few lines" className="group overflow-hidden bg-cream py-[.42em] headline text-[clamp(2.5rem,1.4rem+4.4vw,5.75rem)] leading-none text-ink dark:border-t dark:border-line">
       <div className="flex w-max will-change-transform motion-safe:animate-marquee group-hover:[animation-play-state:paused]">
         {LOOP_COPIES.map((copy) => (
           <Track key={copy} hidden={copy === 'b'} />

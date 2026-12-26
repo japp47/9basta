@@ -42,7 +42,7 @@ src/
   app/          providers, router, root layout, query client
   pages/        one file per route; page-only sections in pages/home, pages/product
   features/     one folder per domain: api.ts, hooks, schemas, queryKeys, components
-    bag3d/        the 3D Jaali 20L and Core 22L (procedural models, textures, turntable, fallback)
+    bag3d/        the 3D Jaali 20L and Core 22L (procedural models, textures, turntable, hold to open, fallback)
     builder/      colour / patch / name / add-ons, pricing, shareable build URLs
     catalog/      products, shop filters
     community/    member builds, upvotes, sharing a build
@@ -63,7 +63,7 @@ src/
 
 `GET /drops/current` returns `stage: 'waitlist' | 'live'` and the drop's `productSlug`. Everything follows from it:
 
-- **`waitlist`**: the home hero and the Jaali page collect a WhatsApp number or email (`POST /drops/current/waitlist`).
+- **`waitlist`**: the home page (`#waitlist`) and the Jaali page collect a WhatsApp number or email (`POST /drops/current/waitlist`).
   There is no Add to bag, no cart button and no counter.
 - **`live`**: the counter, the cart and Add to bag come back, for that drop's product only.
 
@@ -104,9 +104,11 @@ contract down.
 
 ## Security notes
 
-- Every `VITE_*` value is public. Never put a secret in `.env`.
-- The session is an HttpOnly cookie set by the server (`credentials: 'include'`). Nothing is stored in localStorage.
+- Every `VITE_*` value is public, so never give a secret a `VITE_` name. `.env` stays out of git.
+- The session is an HttpOnly cookie set by the server (`credentials: 'include'`). The only thing in localStorage is the light or dark theme.
 - Prices shown in the builder are previews. The server prices the order.
+- Background photos load from `images.unsplash.com` (see "Places and belongings" in `docs/DESIGN_SYSTEM.md`), so the CSP allows it in `img-src`. It is in `connect-src` too, because the mock service worker
+  fetches every image again itself. After any CSP change, raise the number in `MOCK_WORKER_URL` (`src/main.tsx`).
 - `public/_headers` sets the CSP and other security headers for the Cloudflare Workers site. `style-src` allows
   `'unsafe-inline'` because React style attributes need it. Scripts are self-only.
 - Production builds ship no source maps and print a self-XSS warning in the console.

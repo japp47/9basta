@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useId, useState, type CSSProperties } from 'react';
 import { Bag3D } from '@/features/bag3d/Bag3D';
 import { VIEW_IDS, VIEW_LABEL, type ViewId } from '@/features/bag3d/constants';
 import type { BagModelSpec } from '@/features/bag3d/model';
@@ -25,11 +25,13 @@ export function ProductStage({ model, view, onViewChange, ground, watermark, wat
   const [canTurn] = useState(supportsWebGL);
   return (
     <div className="flex flex-col gap-3.5">
-      <div className="relative h-[460px] overflow-hidden rounded-stage transition-colors duration-500 sm:h-[600px] lg:h-[680px]" style={{ background: ground }}>
+      <div className="relative isolate h-[460px] overflow-hidden rounded-stage bg-(--ground) transition-colors duration-500 sm:h-[600px] lg:h-[680px] dark:bg-night-raised" style={{ '--ground': ground } as CSSProperties}>
         <span lang={watermarkLang} className={cn('pointer-events-none absolute -top-10 -right-5 text-[200px] leading-none whitespace-nowrap text-ink opacity-[0.06] select-none sm:text-[300px]', watermarkLang ? 'top-0 font-dev' : 'font-display font-semibold tracking-tight')} aria-hidden="true">
           {watermark}
         </span>
-        <div className="absolute inset-0 bg-dots" aria-hidden="true" />
+        <div className="absolute inset-0 bg-dots dark:bg-none" aria-hidden="true" />
+        {/* After lights out, one bulb behind the bag. */}
+        <div className="absolute inset-0 hidden bg-[radial-gradient(58%_52%_at_50%_52%,rgb(255_190_40/.8),rgb(226_132_14/.26)_58%,transparent)] dark:block" aria-hidden="true" />
         <Bag3D className="absolute inset-0" mode="builder" view={view} model={model} fallbackSize={500} />
         <span className="pointer-events-none absolute top-5 left-5 flex items-center gap-2 rounded-full bg-paper px-3 py-1.5 text-xs font-semibold">
           <span className="size-2 rounded-full bg-mitti" aria-hidden="true" />

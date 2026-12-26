@@ -140,7 +140,6 @@ describe('Chhutti, the run club', () => {
     expect(teaser.getByText(/these are other people's photos/)).toBeInTheDocument();
     expect(teaser.getByRole('link', { name: 'Photo credits' })).toHaveAttribute('href', '/klub/chhutti#photo-credits');
     expect(teaser.getByRole('link', { name: 'Put me on the register' })).toHaveAttribute('href', '/klub/chhutti#roll-call');
-    expect(screen.getByRole('link', { name: 'Run with us on Sundays' })).toHaveAttribute('href', '/klub/chhutti');
     expect(document.querySelector('header [data-ground]')).toHaveAttribute('data-ground', 'cream');
     await user.click(teaser.getByRole('link', { name: 'Go to Chhutti' }));
     expect(await screen.findByRole('heading', { level: 1, name: /Chhutti/ })).toBeInTheDocument();

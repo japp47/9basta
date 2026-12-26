@@ -31,6 +31,23 @@ describe('home page', () => {
     expect(make.getByRole('link', { name: 'Continue in the builder' })).toHaveAttribute('href', '/bags/core-22l?colour=neem&patch=knp&name=ASHA&addon=');
   });
 
+  it('opens with one thing to do for each bag, and says the headline as one line', async () => {
+    const { user } = renderRoute('/');
+    const hero = within(await screen.findByRole('region', { name: 'Backpacks for backbenchers.' }));
+    expect(hero.getByRole('link', { name: 'Join the waitlist' })).toHaveAttribute('href', '/#waitlist');
+    await user.click(hero.getByRole('radio', { name: 'Core 22L' }));
+    expect(hero.getAllByRole('link')).toHaveLength(1);
+  });
+
+  it('presses charms into the Jaali, three at most', async () => {
+    const { user } = renderRoute('/');
+    await screen.findByRole('heading', { name: /your chai/i });
+    const charms = section(/your chai/i);
+    await user.click(charms.getByRole('checkbox', { name: 'Rocket' }));
+    expect(charms.getByRole('checkbox', { name: 'Rocket' })).toBeChecked();
+    expect(charms.getAllByRole('checkbox', { checked: true })).toHaveLength(3);
+  });
+
   it('writes the name on the slip and hands it to the join form, not to the address', async () => {
     const { user, router } = renderRoute('/');
     await screen.findByRole('heading', { name: /roll number/i });

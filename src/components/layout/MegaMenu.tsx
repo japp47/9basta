@@ -21,7 +21,7 @@ export function MegaMenu({ id, onNavigate }: MegaMenuProps) {
         <ul className="grid grid-cols-3 gap-4">
           {MENU_BAGS.map((bag) => (
             <li key={bag.name}>
-              <Link to={bag.to} onClick={onNavigate} className={cn('group relative flex h-[236px] flex-col gap-1 overflow-hidden rounded-tile p-5 no-underline', bag.ground)}>
+              <Link data-ground="bright" to={bag.to} onClick={onNavigate} className={cn('group relative flex h-[236px] flex-col gap-1 overflow-hidden rounded-tile p-5 no-underline', bag.ground)}>
                 <span className="font-display text-2xl leading-none font-bold tracking-tight">{bag.name}</span>
                 <span className="text-sm">{bag.line}</span>
                 <span className="absolute inset-x-0 -bottom-7 flex justify-center transition-transform duration-300 ease-(--ease-soft) group-hover:-translate-y-1.5">

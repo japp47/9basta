@@ -117,8 +117,27 @@ function evenAngles(count: number): number[] {
   });
 }
 
+function sinkMouth(geometry: BufferGeometry, colours: number[], angles: number[], mouth: Mouth): void {
+  const position = geometry.getAttribute('position');
+  for (let i = 0; i < position.count; i += 1) {
+    const inside = mouth.depthAt(angles[i % angles.length] ?? 0, position.getY(i));
+    if (inside === 0) continue;
+    position.setZ(i, position.getZ(i) - inside * mouth.depth);
+    for (let channel = 0; channel < 3; channel += 1) colours[i * 3 + channel] = lerp(colours[i * 3 + channel] ?? 1, mouth.light, inside);
+  }
+  geometry.computeVertexNormals();
+}
+
+/** Pushes the cloth in and darkens it where the bag opens. */
+interface Mouth {
+  /** 0 on the outside of the bag, 1 fully inside. */
+  depthAt: (angle: number, y: number) => number;
+  depth: number;
+  light: number;
+}
+
 /** `shade` darkens the cloth where something is sewn over it: 1 is full light. */
-export function createBodyGeometry(shade: (point: Vector3) => number = () => 1): BufferGeometry {
+export function createBodyGeometry(shade: (point: Vector3) => number = () => 1, mouth?: Mouth): BufferGeometry {
   // Starts at the middle of the back, so the seam in the fabric texture is behind the straps.
   const angles = evenAngles(AROUND);
   const ring = (y: number, scale = 1) => angles.map((angle) => onBody(angle, y).multiply(new Vector3(scale, 1, scale)));
@@ -132,6 +151,7 @@ export function createBodyGeometry(shade: (point: Vector3) => number = () => 1):
     const light = shade(new Vector3().fromBufferAttribute(position, i));
     colours.push(light, light, light);
   }
+  if (mouth) sinkMouth(geometry, colours, angles, mouth);
   geometry.setAttribute('color', new Float32BufferAttribute(colours, 3));
   return geometry;
 }

@@ -8,6 +8,8 @@ import { BagBody } from './BagBody';
 import { drapeOnFront } from './bodyShape';
 import { CORE, MATERIAL, MOTION, TAG } from './constants';
 import { curveThrough } from './curve';
+import { FLAP_ANGLE } from './mouth';
+import type { Opener } from './opener';
 import { createPocketGeometry, distanceFromPocket, POCKET, pocketLift, pocketPoint, pocketRim } from './pocketShape';
 import { bodyPoint, createRibbonGeometry, frontPoint, smoothPath, standOn } from './ribbon';
 import { createLabelTexture, createPocketTexture, createTagTexture, prepareLabel, preparePocket, prepareTagFace } from './textures';
@@ -27,6 +29,7 @@ export interface BagModelProps {
   turntable: Turntable;
   animateEntrance: boolean;
   ambient: boolean;
+  opener?: Opener;
 }
 
 function usePocketTexture(colour: BagColourId, patch: PatchId, name: string) {
@@ -181,10 +184,11 @@ interface HangingTagProps {
   turntable: Turntable;
   pendulum: Pendulum;
   ambient: boolean;
+  opener?: Opener;
 }
 
 /** The hanging city tag, swung by its pendulum. */
-function HangingTag({ city, strap, metal, turntable, pendulum, ambient }: HangingTagProps) {
+function HangingTag({ city, strap, metal, turntable, pendulum, ambient, opener }: HangingTagProps) {
   const swing = useRef<Group>(null);
   const geometry = useTagGeometry();
   const face = useTagTexture(CITIES[city].code);
@@ -194,7 +198,8 @@ function HangingTag({ city, strap, metal, turntable, pendulum, ambient }: Hangin
     if (!group) return;
     const angle = pendulum.step(delta, turntable.yaw, clock.elapsedTime, ambient);
     group.rotation.z = angle;
-    group.rotation.x = angle * 0.35;
+    // It keeps hanging straight down when the flap it is sewn to folds forward.
+    group.rotation.x = angle * 0.35 - (opener?.flap ?? 0) * FLAP_ANGLE;
   });
 
   return (
@@ -229,7 +234,7 @@ function HangingTag({ city, strap, metal, turntable, pendulum, ambient }: Hangin
 }
 
 /** The Core 22L, modelled from primitives so colour, patch, name and tag all change live. */
-export function BagModel({ colour, patch, name, showTag, turntable, animateEntrance, ambient }: BagModelProps) {
+export function BagModel({ colour, patch, name, showTag, turntable, animateEntrance, ambient, opener }: BagModelProps) {
   const palette = BAG_COLOURS[colour].palette;
   const pocket = usePocketTexture(colour, patch, name);
   const parts = useGeometries(createParts);
@@ -253,7 +258,12 @@ export function BagModel({ colour, patch, name, showTag, turntable, animateEntra
 
   return (
     <group ref={root} position={[0, animateEntrance ? MOTION.ENTRANCE_DROP : 0, 0]}>
-      <BagBody palette={palette} shade={coreShade} />
+      <BagBody palette={palette} shade={coreShade} opener={opener}>
+        <mesh geometry={parts.label}>
+          <meshStandardMaterial map={label} roughness={0.75} />
+        </mesh>
+        {showTag && city && <HangingTag city={city} strap={palette.strap} metal={palette.metal} turntable={turntable} pendulum={pendulum} ambient={ambient} opener={opener} />}
+      </BagBody>
       <mesh geometry={parts.pocket}>
         <meshPhysicalMaterial color={palette.shade} {...MATERIAL.FABRIC} sheenColor={palette.stitch} map={trims.heather} bumpMap={trims.weave} />
       </mesh>
@@ -278,11 +288,6 @@ export function BagModel({ colour, patch, name, showTag, turntable, animateEntra
       {BUCKLES.map((at) => (
         <Buckle key={at.point.x} at={at} palette={palette} />
       ))}
-      <mesh geometry={parts.label}>
-        <meshStandardMaterial map={label} roughness={0.75} />
-      </mesh>
-
-      {showTag && city && <HangingTag city={city} strap={palette.strap} metal={palette.metal} turntable={turntable} pendulum={pendulum} ambient={ambient} />}
     </group>
   );
 }

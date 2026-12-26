@@ -1,17 +1,18 @@
 import type { BagColourId, BUILDER_COLOUR_IDS, PatchId } from '@/constants/catalog';
+import type { Theme } from '@/constants/theme';
 
 export type StageColourId = (typeof BUILDER_COLOUR_IDS)[number];
 
 /** The ground behind the bag and the letters on it, picked so both the bag and the name stand out. */
-export const STAGE_LOOK: Record<StageColourId, { ground: string; letters: string }> = {
-  ink: { ground: 'var(--color-haldi-light)', letters: 'var(--color-mitti-deep)' },
-  stone: { ground: 'var(--color-mitti)', letters: 'var(--color-cream)' },
-  neem: { ground: 'var(--color-pale-neem)', letters: 'var(--color-forest)' },
-  terra: { ground: 'var(--color-pale-mitti)', letters: 'var(--color-mitti-deep)' },
+export const STAGE_LOOK: Record<StageColourId, Record<Theme, { ground: string; letters: string }>> = {
+  ink: { light: { ground: 'var(--color-haldi-light)', letters: 'var(--color-mitti-deep)' }, dark: { ground: 'var(--color-lamp)', letters: 'var(--color-night)' } },
+  stone: { light: { ground: 'var(--color-mitti)', letters: 'var(--color-cream)' }, dark: { ground: 'var(--color-night-raised)', letters: 'var(--color-lamp)' } },
+  neem: { light: { ground: 'var(--color-pale-neem)', letters: 'var(--color-forest)' }, dark: { ground: 'var(--color-night-raised)', letters: 'var(--color-chalk-fixed)' } },
+  terra: { light: { ground: 'var(--color-pale-mitti)', letters: 'var(--color-mitti-deep)' }, dark: { ground: 'var(--color-chalk-fixed)', letters: 'var(--color-night)' } },
 };
 
-export function stageLook(colour: BagColourId) {
-  return colour in STAGE_LOOK ? STAGE_LOOK[colour as StageColourId] : STAGE_LOOK.ink;
+export function stageLook(colour: BagColourId, theme: Theme) {
+  return (colour in STAGE_LOOK ? STAGE_LOOK[colour as StageColourId] : STAGE_LOOK.ink)[theme];
 }
 
 /** Written across the stage, and on the pocket, until there is a name. */
