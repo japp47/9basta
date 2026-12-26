@@ -106,7 +106,7 @@ contract down.
 ## Security notes
 
 - Every `VITE_*` value is public, so never give a secret a `VITE_` name. `.env` stays out of git.
-- The session is an HttpOnly cookie set by the server (`credentials: 'include'`). The only thing in localStorage is the light or dark theme.
+- The session is an HttpOnly cookie set by the server (`credentials: 'include'`). The only thing in localStorage is the light or dark theme. sessionStorage remembers that this visit has begun (for the intro) and that a page was reloaded after a deploy.
 - Prices shown in the builder are previews. The server prices the order.
 - Background photos load from `images.unsplash.com` (see "Places and belongings" in `docs/DESIGN_SYSTEM.md`), so the CSP allows it in `img-src`. It is in `connect-src` too, because the mock service worker
   fetches every image again itself. After any CSP change, raise the number in `MOCK_WORKER_URL` (`src/app/startMockApi.ts`).

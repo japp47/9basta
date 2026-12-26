@@ -155,6 +155,13 @@ The top of the home page is one word from edge to edge, the bag standing in fron
 bag names, one button. Nothing else goes there, and nothing glows brown. Anything more about a bag goes in a screen of its own further down, as
 the charms and the waitlist do in `pages/home/CharmSection.tsx`.
 
+### The intro
+
+The first time the home page opens in a visit, Gathri lands and turns into the bag (`public/intro/`, 4.5 s, no sound), then the yellow lifts
+off the page that loaded behind it. `public/intro.js` runs it before the app. It stays off a refresh, every other page, links to a section,
+reduced motion and data saver, and a tap, a key or a scroll ends it. `wide.mp4` is for screens wider than tall, `tall.mp4` for the rest. A new
+video needs both shapes, the yellow `GROUND` from the script behind it, and about 250 kB at most.
+
 ## One thing to do on every page
 
 Each page has a single physical action, made of real photographs. It answers your hand and nothing else moves to compete with it.
