@@ -6,6 +6,7 @@ import { cn } from '@/lib/cn';
 import { BagFallback } from './BagFallback';
 import { MOTION, VIEW_YAW, type ViewId } from './constants';
 import { describeBag, type BagModelSpec } from './model';
+import type { Opener } from './opener';
 import { supportsWebGL } from '@/lib/supportsWebGL';
 import { toDegrees, Turntable } from './turntable';
 
@@ -20,6 +21,10 @@ export interface Bag3DProps {
   view?: ViewId;
   /** Size of the flat illustration shown while 3D loads, or when WebGL is unavailable. */
   fallbackSize: number;
+  /** Lets the bag be held open. See useBagOpener. */
+  opener?: Opener;
+  /** Keeps drawing while the bag is open, even if it has been scrolled away. */
+  isOpening?: boolean;
   className?: string;
   children?: ReactNode;
 }
@@ -35,7 +40,7 @@ function facingText(degrees: number): string {
  * The 3D bag. A slider for screen readers and keyboards (arrow keys turn it), drag for pointers.
  * Falls back to the flat illustration when WebGL is missing or the scene fails, and stops rendering off screen.
  */
-export function Bag3D({ model, mode, view = 'front', fallbackSize, className, children }: Bag3DProps) {
+export function Bag3D({ model, mode, view = 'front', fallbackSize, opener, isOpening = false, className, children }: Bag3DProps) {
   const descriptionId = useId();
   const wrapper = useRef<HTMLDivElement>(null);
   const [turntable] = useState(() => new Turntable(view, mode === 'hero'));
@@ -117,7 +122,7 @@ export function Bag3D({ model, mode, view = 'front', fallbackSize, className, ch
       >
         <ErrorBoundary fallback={<div className="flex size-full items-center justify-center">{fallback}</div>} name="bag-3d">
           <Suspense fallback={<div className="flex size-full items-center justify-center opacity-60">{fallback}</div>}>
-            <BagScene model={model} turntable={turntable} mode={mode} ambient={ambient} isActive={isInView} />
+            <BagScene model={model} turntable={turntable} mode={mode} ambient={ambient} isActive={isInView || isOpening} opener={opener} />
           </Suspense>
         </ErrorBoundary>
       </div>

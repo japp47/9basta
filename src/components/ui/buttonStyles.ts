@@ -2,10 +2,10 @@ import { cn } from '@/lib/cn';
 
 export const BUTTON_VARIANTS = {
   primary: 'bg-mitti text-paper hover:shadow-lift',
-  ink: 'bg-ink text-paper hover:shadow-[0_6px_0_var(--color-mitti)]',
+  ink: 'bg-action text-on-action hover:shadow-[0_6px_0_var(--color-action-lift)]',
   haldi: 'bg-haldi text-ink hover:shadow-lift',
   outline: 'border-[1.5px] border-ink text-ink bg-transparent hover:shadow-lift hover:bg-paper',
-  ghost: 'text-ink hover:bg-chalk',
+  ghost: 'text-ink hover:bg-ink/5',
 } as const;
 
 export const BUTTON_SIZES = {

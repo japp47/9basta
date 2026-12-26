@@ -19,9 +19,9 @@ export function Footer({ ground = 'cream' }: { ground?: PageGround }) {
   const { isPaused, toggle } = useMotionStore();
 
   return (
-    <footer className={cn('text-chalk', ground === 'night' ? 'border-t border-night-line bg-night-deep' : 'bg-ink')}>
+    <footer className={cn('text-chalk', ground === 'night' ? 'border-t border-night-line bg-night-deep' : 'bg-ink dark:bg-night-deep')}>
       {ground !== 'night' && <TaglineStrip />}
-      <div className="wrap flex flex-col gap-11 pt-14 pb-7">
+      <div data-ground="bright" className="wrap flex flex-col gap-11 pt-14 pb-7 text-chalk">
         <div className="flex flex-col gap-12 lg:flex-row">
           <div className="flex w-full max-w-[380px] flex-col gap-4">
             <div className="flex items-center gap-3.5">

@@ -16,6 +16,10 @@ export const TAGLINES = [
   { id: 'sunday', text: 'Sundays are for Chhutti.', charm: 'patang' },
 ] as const satisfies readonly { id: string; text: string; charm: CharmId }[];
 
+/** What everyone shouted when the power went, and when it came back. The theme switch says each once. */
+export const LIGHTS_OFF_LINE = 'Power cut. Everyone out in the gully!';
+export const LIGHTS_ON_LINE = 'Light aa gayi!';
+
 /** Shown on a public build that still runs on the mock API. */
 export const PREVIEW_ANNOUNCEMENT = 'Preview site. Nothing you type here is saved yet.';
 export const PREVIEW_NOT_SAVED = "This is a preview site, so your details weren't saved.";

@@ -25,7 +25,7 @@ export function AddonPicker({ value, onToggle }: AddonPickerProps) {
               isOn ? 'border-ink bg-chalk' : 'border-line-strong bg-paper hover:border-ink',
             )}
           >
-            <span className="h-[34px] w-[46px] shrink-0 rounded-[10px]" style={{ background: addon.swatch }} aria-hidden="true" />
+            <span className="h-[34px] w-[46px] shrink-0 rounded-[10px] dark:ring-1 dark:ring-line-strong" style={{ background: addon.swatch }} aria-hidden="true" />
             <span className="flex flex-1 flex-col gap-0.5">
               <span className="text-[15px] font-semibold">{addon.label}</span>
               <span className="text-xs text-muted">{addon.description}</span>

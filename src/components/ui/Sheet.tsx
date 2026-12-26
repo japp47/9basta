@@ -24,7 +24,7 @@ export function Sheet({ open, onOpenChange, title, description, side = 'right', 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-[60] bg-ink/40 data-[state=open]:animate-[fade-in_.2s_ease]" />
+        <Dialog.Overlay className="fixed inset-0 z-[60] bg-ink/40 dark:bg-night/75 data-[state=open]:animate-[fade-in_.2s_ease]" />
         <Dialog.Content className={cn('fixed z-[70] flex flex-col overflow-hidden bg-paper shadow-menu focus:outline-none', SIDE[side], className)}>
           <Dialog.Title className="sr-only">{title}</Dialog.Title>
           <Dialog.Description className="sr-only">{description ?? title}</Dialog.Description>

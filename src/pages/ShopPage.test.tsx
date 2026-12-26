@@ -13,6 +13,22 @@ describe('Shop', () => {
     expect(screen.getAllByRole('heading', { level: 3 }).length).toBeGreaterThan(0);
   });
 
+  it('hangs every bag on a hook, each with its own next step', async () => {
+    renderRoute('/shop');
+    const hooks = within(await screen.findByRole('list', { name: 'Bags' }));
+    expect(await hooks.findByRole('link', { name: /^Jaali 20L.*Join the waitlist$/ })).toHaveAttribute('href', '/bags/jaali-20l');
+    expect(hooks.getByRole('link', { name: /^Core 22L, Neem.*Design yours$/ })).toHaveAttribute('href', '/bags/core-22l?colour=neem');
+    expect(hooks.getByRole('link', { name: /^Commute 18L.*Vote on its colour$/ })).toHaveAttribute('href', '/klub#vote');
+  });
+
+  it('lists the bags with everything else under All', async () => {
+    renderRoute('/shop');
+    expect(await screen.findByRole('heading', { level: 3, name: 'Core 22L' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Jaali 20L' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Tech Pod' })).toBeInTheDocument();
+    expect(screen.getByText(`${screen.getAllByRole('article').length} items`)).toBeInTheDocument();
+  });
+
   it('shows an empty state with a way out when filters match nothing', async () => {
     const { user } = renderRoute('/shop?category=tags&colour=neem&size=30L');
     expect(await screen.findByText('Nothing matches')).toBeInTheDocument();

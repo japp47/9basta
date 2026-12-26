@@ -27,9 +27,10 @@ export function CharmPicker({ value, onChange, labelledBy, showLabels = false, c
             className="group flex flex-col items-center gap-1.5 rounded-md text-xs"
           >
             <span
+              data-ground="bright"
               className={cn(
                 'flex size-10 items-center justify-center rounded-full border-[1.5px] bg-paper transition-[border-color,box-shadow,transform] duration-150 group-hover:-translate-y-0.5 group-active:translate-y-0 sm:size-12',
-                isOn ? 'border-ink shadow-[0_3px_0_var(--color-ink)]' : 'border-transparent',
+                isOn ? 'border-ink shadow-[0_3px_0_var(--color-ink)] dark:border-night dark:shadow-[0_0_0_3px_var(--color-lamp)]' : 'border-transparent',
               )}
             >
               <Charm id={id} size={28} />

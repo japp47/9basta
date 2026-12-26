@@ -3,6 +3,7 @@ import { cleanup, configure } from '@testing-library/react';
 import { afterAll, afterEach, beforeAll, beforeEach, vi } from 'vitest';
 import { useCart } from '@/features/cart/store';
 import { useGathriChat } from '@/features/gathri-chat/store';
+import { useThemeStore } from '@/hooks/useTheme';
 import { createDb } from '@/mocks/db';
 import { createHandlers } from '@/mocks/handlers';
 import { server } from '@/mocks/server';
@@ -21,11 +22,14 @@ beforeEach(() => {
   // These stores outlive a render. A drawer left open by one test would hide the page from the next.
   useCart.setState(useCart.getInitialState());
   useGathriChat.setState(useGathriChat.getInitialState());
+  useThemeStore.setState(useThemeStore.getInitialState());
 
   // jsdom has no layout, observers or WebGL. The app treats these as an older browser: no 3D, SVG fallback.
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
   vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
   Element.prototype.scrollIntoView = vi.fn();
+  Element.prototype.animate = vi.fn();
+  Element.prototype.setPointerCapture = vi.fn();
   window.matchMedia = vi.fn((query: string) => ({
     matches: false,
     media: query,

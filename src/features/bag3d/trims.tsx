@@ -31,10 +31,10 @@ export function Stitches({ geometry, texture }: { geometry: BufferGeometry; text
   );
 }
 
-/** A metal zip slider with a haldi cord to pull it by. */
-export function ZipPull({ at, palette }: { at: SurfacePoint; palette: BagPalette }) {
+/** A metal zip slider with a haldi cord to pull it by. Without `at` it goes where its parent is. */
+export function ZipPull({ at, palette }: { at?: SurfacePoint; palette: BagPalette }) {
   return (
-    <group position={at.point} quaternion={standOn(at)}>
+    <group {...(at && { position: at.point, quaternion: standOn(at) })}>
       <mesh position={[0, 0, 0.022]}>
         <boxGeometry args={[0.052, 0.074, 0.026]} />
         <meshStandardMaterial color={palette.metal} metalness={0.85} roughness={0.32} />

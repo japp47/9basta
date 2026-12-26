@@ -6,6 +6,7 @@ import { BRAND } from '@/constants/colours';
 import { CITIES } from '@/constants/catalog';
 import { PAGE_META } from '@/constants/meta';
 import { CORE_22L_SLUG, JAALI_20L_SLUG, ROUTES } from '@/constants/routes';
+import { PackIt } from '@/features/belongings/PackIt';
 import { useBuildConfig } from '@/features/builder/useBuildConfig';
 import { shopHref } from '@/features/catalog/filters';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -17,7 +18,7 @@ import { JaaliPage } from './product/JaaliPage';
 const FEATURES = [
   { id: 'laptop', mark: '16"', title: 'College to office', body: 'A padded sleeve for a 16-inch laptop. Opens flat at airport security, no drama.' },
   { id: 'rain', mark: '600D', title: 'Water-resistant', body: 'A water-resistant shell and taped zips for the July commute and the surprise October shower.' },
-  { id: 'repair', mark: 'Free', title: 'Fixed, not replaced', body: 'Zip toota? Strap gaya? Free repairs, and every part is swappable.' },
+  { id: 'repair', mark: 'Free', title: 'Fixed, not replaced', body: 'Broken zip? Torn strap? Free repairs, and every part is swappable.' },
   { id: 'swap', mark: '1→6', title: 'Swap your city', body: 'Moved from Lucknow to Bengaluru? Rip off the patch, stick on the new city. Done.' },
 ] as const;
 
@@ -44,10 +45,12 @@ function Core22LPage() {
         <BuilderPanel builder={builder} />
       </section>
 
+      <PackIt model={{ kind: 'core', colour: builder.config.colour, patch: builder.config.patch, name: builder.config.name, showTag: true }} />
+
       <section aria-labelledby="days-title" className="bg-paper/60 py-20">
         <div className="wrap flex flex-col gap-7">
-          <h2 id="days-title" className="font-display text-display-md font-bold">
-            Built for the daily jugaad.
+          <h2 id="days-title" className="headline text-display-md">
+            Built for the days that run long.
           </h2>
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {FEATURES.map((feature) => (

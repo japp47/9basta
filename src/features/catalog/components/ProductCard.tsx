@@ -5,8 +5,8 @@ import { BRAND } from '@/constants/colours';
 import { klubSection, productPath, SECTION_IDS, WAITLIST_PATH } from '@/constants/routes';
 import { useCart } from '@/features/cart/store';
 import { cn } from '@/lib/cn';
-import { formatInr } from '@/lib/format';
 import { BADGE_TONE_CLASS, CARD_GROUND_CLASS, STATUS_ACTION } from '../constants';
+import { priceText } from '../priceText';
 import type { Product } from '../schemas';
 import { ProductVisual } from './ProductVisual';
 
@@ -17,10 +17,6 @@ interface ProductCardProps {
 }
 
 const IMAGE_HEIGHT = { md: 'h-[300px] sm:h-[340px]', lg: 'h-[320px] sm:h-[360px]' } as const;
-
-function priceText(product: Product): string {
-  return product.price === null ? (product.priceLabel ?? '') : formatInr(product.price);
-}
 
 /**
  * A catalogue card. Bags open the builder; small things go straight in the bag.
@@ -41,7 +37,7 @@ export function ProductCard({ product, imageHeight = 'lg', visualSize = 260 }: P
   }
 
   const picture = (
-    <div className={cn('relative flex items-center justify-center overflow-hidden rounded-card transition-transform duration-300 ease-(--ease-soft) group-hover:scale-[0.985]', IMAGE_HEIGHT[imageHeight], CARD_GROUND_CLASS[product.ground])}>
+    <div data-ground="bright" className={cn('relative flex items-center justify-center overflow-hidden rounded-card transition-transform duration-300 ease-(--ease-soft) group-hover:scale-[0.985]', IMAGE_HEIGHT[imageHeight], CARD_GROUND_CLASS[product.ground])}>
       <div className="transition-transform duration-500 ease-(--ease-soft) group-hover:scale-[1.03]">
         <ProductVisual visual={product.visual} size={visualSize} />
       </div>

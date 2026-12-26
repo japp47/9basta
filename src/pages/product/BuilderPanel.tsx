@@ -60,14 +60,14 @@ export function BuilderPanel({ builder }: { builder: BuildConfigApi }) {
     <div className="flex flex-col lg:pt-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm font-semibold text-mitti">{canBuy && drop ? `Drop ${drop.number}. Yours will be No. ${drop.nextNumber}.` : 'No drop date yet. Design it, and the Klub can vote it in.'}</p>
-        <button type="button" onClick={openChat} className="flex items-center gap-1.5 rounded-full bg-haldi py-1 pr-3 pl-1 text-xs font-semibold transition-transform hover:-translate-y-0.5">
+        <button type="button" data-ground="bright" onClick={openChat} className="flex items-center gap-1.5 rounded-full bg-haldi text-ink py-1 pr-3 pl-1 text-xs font-semibold transition-transform hover:-translate-y-0.5">
           <span className="flex size-6 items-center justify-center rounded-full bg-paper">
             <Gathri size={16} color={BRAND.INK} bg={BRAND.PAPER} />
           </span>
           Ask Gathri about this bag
         </button>
       </div>
-      <h1 className="mt-2 font-display text-display-xl font-bold">Core 22L</h1>
+      <h1 className="mt-2 headline text-display-lg">Core 22L</h1>
       <p className="mt-1 flex items-baseline gap-3.5 text-lg text-body">
         in {colour.label}
         <span className="font-dev text-xl text-mitti" lang="hi">
@@ -103,7 +103,7 @@ export function BuilderPanel({ builder }: { builder: BuildConfigApi }) {
               <span className="tabular-nums">{formatInr(total)}</span>
             </Button>
             <p className="flex items-center gap-2.5 rounded-md bg-chalk px-3.5 py-3 text-sm">
-              <Gathri size={30} mood="happy" color={BRAND.INK} bg={BRAND.CHALK} />
+              <Gathri size={30} mood="happy" color="currentColor" bg="var(--color-chalk)" />
               Ships in two days. Klub members get their chapter tag free.
             </p>
             <ul className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-body">
@@ -113,7 +113,7 @@ export function BuilderPanel({ builder }: { builder: BuildConfigApi }) {
             </ul>
           </>
         ) : (
-          <div className="flex flex-col items-start gap-3 rounded-tile bg-haldi p-5">
+          <div data-ground="bright" className="flex flex-col items-start gap-3 rounded-tile bg-haldi p-5 text-ink dark:bg-lamp">
             <p className="font-semibold">Want a bag sooner? Drop 001 is the {JAALI_NAME}.</p>
             <ButtonLink to={WAITLIST_PATH} variant="ink">
               Join the waitlist

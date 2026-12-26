@@ -1,5 +1,6 @@
 import { HOUSE_IDS, type HouseId } from './constants';
-import { audio, playDrum, playGong, type DrumId } from './sound';
+import { audio } from '@/lib/audio';
+import { playDrum, playGong, type DrumId } from './sound';
 
 /** Sixteen steps to a bar. A rave's pulse, on a school bench. */
 export const TEMPO = { BPM: 122, STEPS: 16, STEPS_PER_BEAT: 4 } as const;

@@ -8,6 +8,7 @@ import { CartButton } from '@/features/cart/CartButton';
 import { KlubBadge } from '@/features/klub/components/KlubBadge';
 import { cn } from '@/lib/cn';
 import { AnnouncementBar } from './AnnouncementBar';
+import { LightSwitch } from './LightSwitch';
 import { MegaMenu } from './MegaMenu';
 import { MobileMenu } from './MobileMenu';
 import { PRIMARY_LINKS } from './navigation';
@@ -22,9 +23,11 @@ const LINK = cn(
 interface NavProps {
   /** The page's ground. On night the bar goes dark; the menus it opens stay light. */
   ground?: 'cream' | 'night';
+  /** Shows the light switch. */
+  hasDarkTheme?: boolean;
 }
 
-export function Nav({ ground = 'cream' }: NavProps) {
+export function Nav({ ground = 'cream', hasDarkTheme = false }: NavProps) {
   const menuId = useId();
   const [isMenuOpen, setMenuOpen] = useState(false);
   const [isMobileOpen, setMobileOpen] = useState(false);
@@ -69,7 +72,7 @@ export function Nav({ ground = 'cream' }: NavProps) {
   return (
     <header ref={header} className="sticky top-0 z-40 lg:relative">
       <AnnouncementBar />
-      <div data-ground={ground} className={cn('relative border-b border-ink/10', ground === 'night' ? 'bg-night' : 'bg-cream/80 backdrop-blur-md')} onMouseLeave={() => schedule(false)}>
+      <div data-ground={ground} className={cn('relative border-b border-ink/10', ground === 'night' ? 'bg-night' : 'bg-cream/80 backdrop-blur-md dark:bg-cream/95')} onMouseLeave={() => schedule(false)}>
         <div className="wrap flex h-[58px] items-center gap-4 lg:h-[76px] lg:gap-10">
           <button type="button" className="flex size-11 flex-col justify-center gap-[5px] pl-2 lg:hidden" aria-label="Open menu" onClick={() => setMobileOpen(true)}>
             <span className="h-0.5 w-[22px] bg-ink" />
@@ -103,9 +106,11 @@ export function Nav({ ground = 'cream' }: NavProps) {
           </nav>
 
           <div className="flex items-center gap-1.5 lg:ml-auto">
-            <div className="hidden sm:block">
+            {/* On a small laptop the switch needs this room, and the Klub link is right there. */}
+            <div className={cn('hidden sm:block', hasDarkTheme && 'lg:max-xl:hidden')}>
               <KlubBadge />
             </div>
+            {hasDarkTheme && <LightSwitch />}
             <CartButton />
           </div>
         </div>

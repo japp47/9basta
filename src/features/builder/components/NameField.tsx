@@ -30,7 +30,7 @@ export function NameField({ value, onChange, label, showPreview = false }: NameF
           className="h-[52px] rounded-md sm:flex-1 border-[1.5px] border-ink bg-paper px-4 tabular-nums text-base outline-none focus-visible:shadow-[0_3px_0_var(--color-ink)]"
         />
         {showPreview && (
-          <div className="flex w-full flex-col justify-center gap-0.5 rounded-md border-2 border-dashed border-ink px-3 py-2 sm:w-[220px]" aria-hidden="true">
+          <div data-ground="bright" className="flex w-full flex-col justify-center gap-0.5 rounded-md border-2 border-dashed border-ink px-3 py-2 text-ink sm:w-[220px] dark:bg-paper" aria-hidden="true">
             <span className="text-[11px] text-muted">
               <span className="font-dev text-xs" lang="hi">
                 नाम

@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* The dark theme is a choice made with the light switch in the nav, not the device's setting. See "The dark theme" below. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
 /*
  * Type (all SIL OFL):
  * Bricolage Grotesque for English: variable weight, width and optical size, so big headings get character and small text stays readable.
@@ -27,6 +30,8 @@
   --color-mitti: #b4532a;
   --color-mitti-deep: #8f4021;
   --color-chalk: #f7f4ee;
+  /* The same white in both themes. */
+  --color-chalk-fixed: #f7f4ee;
   /* The page ground under the haldi wash. */
   --color-cream: #fbf4e3;
   --color-sand: #f1e6cf;
@@ -42,6 +47,14 @@
   --color-rose: #c46a5a;
   --color-neel: #2f43e6;
   --color-pen: #24408e;
+  /* The main button: black by day, the mustard light after lights out. */
+  --color-action: #1c1714;
+  --color-on-action: #ffffff;
+  --color-action-lift: #b4532a;
+  /* The hard shadow under things that lift. */
+  --color-lift: #1c1714;
+  /* Something needs fixing: form errors. */
+  --color-alert: #b4532a;
   /* Quiet grounds behind a green or a terracotta bag. */
   --color-pale-neem: #d5dfc4;
   --color-pale-mitti: #f7dcc4;
@@ -85,8 +98,8 @@
   --radius-panel: 22px;
   --radius-stage: 28px;
 
-  --shadow-stamp: 0 4px 0 var(--color-ink);
-  --shadow-lift: 0 6px 0 var(--color-ink);
+  --shadow-stamp: 0 4px 0 var(--color-lift);
+  --shadow-lift: 0 6px 0 var(--color-lift);
   /* Paper lying on a desk: the Klub name slip. */
   --shadow-slip: 0 1px 2px rgb(28 23 20 / 0.18), 0 26px 44px -18px rgb(110 66 6 / 0.5);
   --shadow-menu: 0 24px 40px rgb(28 23 20 / 0.12);
@@ -273,6 +286,11 @@
   --color-paper: #0a0a0a;
   --color-muted: #aaa69e;
   --color-mitti: #ff9a76;
+  --color-alert: #ff9a76;
+  --color-lift: #f4f1ea;
+  --color-action: #f4f1ea;
+  --color-on-action: #0a0a0a;
+  --color-action-lift: #ff9a76;
   color: var(--color-ink);
   font-family: var(--font-wide);
 }
@@ -285,11 +303,604 @@
   --color-paper: #ffffff;
   --color-muted: #5e5a54;
   --color-mitti: #b4532a;
+  --color-alert: #b4532a;
+  --color-lift: #1c1714;
+  --color-action: #1c1714;
+  --color-on-action: #ffffff;
+  --color-action-lift: #b4532a;
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
 
+/*
+ * The dark theme: black, off-white and the one mustard light. The names keep their jobs (ink is text, cream is the page, paper is a
+ * raised surface, mitti is the accent), so most components need no dark styles of their own.
+ */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-ink: #f4f1ea;
+  --color-cream: #0a0a0a;
+  --color-paper: #181817;
+  --color-chalk: #121211;
+  --color-body: #d3cfc6;
+  --color-muted: #aaa69e;
+  --color-line: #30302e;
+  --color-line-strong: #4b4945;
+  --color-mitti: #ffc52e;
+  --color-alert: #ff9a76;
+  --color-action: #ffc52e;
+  --color-on-action: #0a0a0a;
+  --color-action-lift: #8a6408;
+  --color-lift: #8a6408;
+}
+/* A coloured card or a slip of paper is the same object with the lights off, so its own colours come back inside it. */
+[data-ground='bright'] {
+  color-scheme: light;
+  --color-ink: #1c1714;
+  --color-cream: #fbf4e3;
+  --color-paper: #ffffff;
+  --color-chalk: #f7f4ee;
+  --color-body: #3c3934;
+  --color-muted: #5e5a54;
+  --color-line: #e7e2d8;
+  --color-line-strong: #d9d3c7;
+  --color-mitti: #b4532a;
+  --color-alert: #b4532a;
+  --color-lift: #1c1714;
+  --color-action: #1c1714;
+  --color-on-action: #ffffff;
+  --color-action-lift: #b4532a;
+}
+
+/* The spacebar: an outlined cap that stands on its own edge, sinks onto it, and fills up while you hold it. */
+.space-key {
+  --drop: 8px;
+  position: relative;
+  display: inline-block;
+  padding-bottom: var(--drop);
+  border-radius: 999px;
+  font-size: 1.0625rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.space-key::before {
+  content: '';
+  position: absolute;
+  inset: var(--drop) 0 0;
+  border-radius: inherit;
+  background: currentColor;
+}
+.space-key-cap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  width: 10.5rem;
+  height: 3.25rem;
+  border: 2px solid currentColor;
+  border-radius: inherit;
+  background: var(--key-face, var(--color-paper));
+  transition: transform 0.25s cubic-bezier(0.76, 0, 0.24, 1);
+}
+@media (min-width: 40rem) {
+  .space-key-cap {
+    width: 13rem;
+    height: 3.5rem;
+  }
+}
+.space-key:hover .space-key-cap {
+  transform: translateY(2px);
+}
+.space-key[data-down] .space-key-cap {
+  transform: translateY(var(--drop));
+}
+.space-key-fill {
+  position: absolute;
+  inset: -2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-lamp);
+  color: var(--color-night);
+  clip-path: inset(0 calc(100% - 100% * var(--fill, 0)) 0 0);
+}
+[data-held] .space-key {
+  --key-face: rgb(10 10 10 / 0.6);
+}
+
+/*
+ * The top of the home page: one word from edge to edge, the bag standing in front of it, and the spacebar. The word is 7.8 times as
+ * wide as its letters are high, so its size comes from the screen. Phones set it on two lines and stack the rest.
+ */
+.hero-stage {
+  --side: 1rem;
+  --word: min((100vw - 2 * var(--side)) / 5.2, 15svh);
+  display: grid;
+  grid-template-rows: auto minmax(17rem, 1fr) auto auto;
+  min-height: calc(100svh - var(--nav-height));
+  padding: 0 var(--side) 1.5rem;
+}
+.hero-word {
+  display: block;
+  margin-top: 0.12em;
+  margin-left: -0.045em;
+  font-size: var(--word);
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+.hero-word > span {
+  display: block;
+}
+.hero-hindi {
+  margin-top: 0.9rem;
+}
+.hero-bag {
+  position: relative;
+  z-index: 1;
+  margin: calc(var(--word) * -0.35) calc(var(--side) * -1) 0;
+}
+/* A soft lamp on the wall, only just there, so a black bag stands clear of a black page. */
+.hero-light {
+  position: absolute;
+  inset: 34% 12% 12%;
+  z-index: 0;
+  display: none;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.06) 62%, transparent);
+}
+[data-theme='dark'] .hero-light {
+  display: block;
+}
+.hero-key {
+  position: relative;
+  z-index: 2;
+}
+.hero-choice,
+.hero-action {
+  position: relative;
+  z-index: 2;
+}
+.hero-choice {
+  display: flex;
+}
+.hero-action {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+@media (min-width: 64rem) {
+  .hero-stage {
+    --side: 3rem;
+    --word: min((100vw - 2 * var(--side)) / 7.82, 31svh);
+    display: block;
+    height: calc(100svh - var(--nav-height));
+    min-height: 37rem;
+    padding-bottom: 0;
+  }
+  .hero-word > span {
+    display: inline;
+  }
+  .hero-hindi {
+    position: absolute;
+    top: 2rem;
+    right: var(--side);
+    margin: 0;
+  }
+  .hero-bag {
+    position: absolute;
+    inset: calc(var(--word) * 0.5 + 3rem) 14% 5.75rem;
+    margin: 0;
+  }
+  .hero-light {
+    inset: 24% 24% 8%;
+  }
+  .hero-key {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    pointer-events: none;
+  }
+  .hero-key button {
+    pointer-events: auto;
+  }
+  .hero-choice,
+  .hero-action {
+    position: absolute;
+    bottom: 6.75rem;
+  }
+  .hero-choice {
+    left: var(--side);
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .hero-action {
+    right: var(--side);
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    gap: 1.25rem;
+    margin: 0;
+  }
+}
+
+/* A charm pushed into its slot. */
+@utility animate-press-in {
+  animation: press-in 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes press-in {
+  from {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Holding the spacebar: the section makes way and a real place develops behind the bag. HoldScene writes the numbers. */
+.hold-aside {
+  opacity: calc(1 - var(--hold, 0));
+}
+.hold-stage {
+  transform: translate3d(calc(var(--hold-shift, 0px) * var(--hold, 0)), 0, 0);
+}
+[data-held] .hold-aside {
+  pointer-events: none;
+}
+.hold-bag {
+  transform: scale(calc(1 + (var(--hold-zoom, 1) - 1) * var(--hold, 0)));
+}
+.hold-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+[data-held] > .hold-layer {
+  visibility: visible;
+}
+/* What you can see of the section: phones keep the menu bar on top, wide screens scroll it away. */
+.hold-view {
+  position: sticky;
+  top: var(--nav-height);
+  height: calc(100svh - var(--nav-height));
+  max-height: 100%;
+  overflow: hidden;
+}
+@media (min-width: 64rem) {
+  .hold-view {
+    top: 0;
+    height: 100svh;
+  }
+}
+.hold-place {
+  background: #000;
+  opacity: var(--hold, 0);
+}
+.hold-photo,
+.hold-shade,
+.hold-grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* Always black and white, so the only colour is what comes out of the bag. It just comes up out of the dark. */
+.hold-photo {
+  object-fit: cover;
+  filter: grayscale(1) brightness(calc(0.4 + 0.45 * var(--develop, 0))) contrast(calc(1.4 - 0.22 * var(--develop, 0)));
+  transform: scale(calc(1.02 + var(--creep, 0)));
+}
+.hold-shade {
+  background:
+    linear-gradient(to top, rgb(0 0 0 / 0.82), rgb(0 0 0 / 0.5) 20%, transparent 44%),
+    linear-gradient(to bottom, rgb(0 0 0 / 0.45), transparent 42%),
+    radial-gradient(75% 85% at 50% 50%, transparent 40%, rgb(0 0 0 / 0.5));
+}
+.hold-grain {
+  inset: -120px;
+  width: auto;
+  height: auto;
+  background: url('./grain.svg') 0 0 / 240px;
+  opacity: calc(0.42 - 0.3 * var(--develop, 0));
+  animation: hold-grain 0.5s steps(1) infinite;
+}
+.hold-title {
+  position: absolute;
+  inset-inline: 0;
+  top: var(--title-top, 5%);
+  text-align: center;
+  /* One line, whatever the title: about .62em a letter. */
+  font-size: min(calc(90vw / (max(var(--letters), 11) * 0.62)), 30svh);
+  line-height: 0.86;
+  white-space: nowrap;
+  color: var(--color-chalk-fixed);
+  opacity: calc(0.25 + 0.75 * var(--develop, 0));
+}
+@media (max-aspect-ratio: 1/1) {
+  .hold-title {
+    /* Two lines that end where the bag begins. */
+    top: max(var(--title-top, 5%), 2lh);
+    translate: 0 -100%;
+    font-size: min(17vw, 9rem);
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
+.hold-thing {
+  position: absolute;
+  top: var(--middle, 50%);
+  left: 50%;
+  transform-origin: 0 0;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.hold-thing > img {
+  max-width: none;
+  translate: -50% -50%;
+  filter: drop-shadow(0 18px 22px rgb(0 0 0 / 0.45));
+}
+@keyframes hold-grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-70px, 45px);
+  }
+  40% {
+    transform: translate(55px, -80px);
+  }
+  60% {
+    transform: translate(-35px, -60px);
+  }
+  80% {
+    transform: translate(85px, 65px);
+  }
+}
+@keyframes hold-line {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+[data-motion='paused'] .hold-grain,
+[data-motion='paused'] .last-period[data-period] > .last-period-grain {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hold-grain {
+    animation: none;
+  }
+}
+
+/* Real things you can pick up: on the bag pages and in lost property. useLooseThings moves them. */
+.loose-thing {
+  position: absolute;
+  top: var(--middle, 50%);
+  left: 50%;
+  translate: -50% -50%;
+  opacity: 0;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  will-change: transform, opacity;
+}
+.loose-thing > img {
+  max-width: none;
+  pointer-events: none;
+  filter: drop-shadow(0 18px 22px rgb(0 0 0 / 0.45));
+  transition: scale 0.25s var(--ease-soft);
+}
+.loose-thing:hover > img {
+  scale: 1.04;
+}
+.loose-thing[data-carried] {
+  z-index: 1;
+  cursor: grabbing;
+}
+.loose-thing[data-packed] {
+  pointer-events: none;
+}
+.pack-place {
+  filter: grayscale(1) brightness(0.72) contrast(1.22);
+}
+.pack-title {
+  position: absolute;
+  inset-inline: 0;
+  top: 5%;
+  text-align: center;
+  font-size: min(18vw, 34svh);
+  line-height: 0.86;
+  white-space: nowrap;
+}
+@media (max-width: 40rem) {
+  .pack-title {
+    top: calc(var(--nav-height) + 1.25rem);
+  }
+}
+
+/* Chhutti's last period: a classroom that shakes with the drumming, then a hard cut to the maidan. LastPeriod writes the numbers. */
+.last-period-room,
+.last-period-maidan,
+.last-period-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.last-period-room {
+  object-fit: cover;
+  filter: grayscale(1) brightness(calc(0.42 + 0.5 * var(--fill, 0))) contrast(calc(1.3 - 0.15 * var(--fill, 0)));
+  transform: translate3d(var(--jolt-x, 0), var(--jolt-y, 0), 0) scale(calc(1.03 + 0.3 * var(--fill, 0) * var(--fill, 0)));
+}
+.last-period-maidan {
+  object-fit: cover;
+  filter: grayscale(1) brightness(0.72) contrast(1.2);
+  visibility: hidden;
+}
+[data-period='bell'] > picture > .last-period-maidan {
+  visibility: visible;
+  animation: last-period-out 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* The film after the bell: black and white, but for the ball. It ends with the ball filling the screen, so the words turn black. */
+.last-period-film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  visibility: hidden;
+}
+[data-film] > .last-period-film {
+  visibility: visible;
+}
+.last-period[data-six] {
+  --color-chalk: var(--color-night);
+}
+.last-period[data-six] > .last-period-shade,
+.last-period[data-six] > .last-period-grain {
+  opacity: 0;
+}
+.last-period-shade {
+  background:
+    linear-gradient(to top, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.45) 26%, transparent 52%),
+    radial-gradient(80% 90% at 50% 45%, transparent 45%, rgb(0 0 0 / 0.55));
+}
+.last-period-grain {
+  position: absolute;
+  inset: -120px;
+  background: url('./grain.svg') 0 0 / 240px;
+  opacity: calc(0.34 - 0.2 * var(--fill, 0));
+  pointer-events: none;
+}
+[data-period='waiting'] > .last-period-grain,
+[data-period='bell'] > .last-period-grain {
+  animation: hold-grain 0.5s steps(1) infinite;
+}
+.last-period-clock,
+.last-period-shout {
+  position: absolute;
+  inset-inline: 0;
+  top: 44%;
+  text-align: center;
+  line-height: 0.8;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  translate: 0 -50%;
+}
+.last-period-clock {
+  font-size: min(17vw, 34svh);
+  transform: translate3d(calc(var(--jolt-x, 0px) * -1.4), calc(var(--jolt-y, 0px) * -1.4), 0);
+}
+.last-period-seconds {
+  opacity: calc(0.35 + 0.65 * var(--fill, 0));
+}
+.last-period-shout {
+  top: 32%;
+  font-size: min(21vw, 46svh);
+  animation: last-period-shout 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* A real ball, hit at you from the pitch. */
+.last-period-ball {
+  position: absolute;
+  top: 62%;
+  left: 62%;
+  width: 12vmax;
+  max-width: none;
+  height: auto;
+  opacity: 0;
+  pointer-events: none;
+  animation: last-period-ball 1.05s 0.12s cubic-bezier(0.6, 0, 0.9, 0.5);
+}
+@keyframes last-period-out {
+  from {
+    transform: scale(1.22);
+    filter: grayscale(1) brightness(2.4) contrast(1.2);
+  }
+}
+@keyframes last-period-shout {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+@keyframes last-period-ball {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.05) rotate(0);
+  }
+  99% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-46vw, 24vh) scale(5) rotate(-520deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .last-period[data-period] > .last-period-grain {
+    animation: none;
+  }
+  .last-period-ball {
+    display: none;
+  }
+}
+[data-motion='paused'] .last-period-ball {
+  display: none;
+}
+
+/* The theme toggle is a zip: the slider runs across and the teeth part behind it. */
+.light-switch-slider,
+.light-switch-inside,
+.light-switch-tooth {
+  transition: transform 0.45s var(--ease-soft);
+}
+.light-switch-inside {
+  transform: scaleY(0);
+  transform-origin: 0 17px;
+}
+.light-switch[data-open] .light-switch-inside {
+  transform: none;
+}
+.light-switch[data-open] .light-switch-slider {
+  transform: translateX(38px);
+}
+.light-switch[data-open] .light-switch-tooth {
+  transform: translateY(var(--part));
+}
+@media (prefers-reduced-motion: reduce) {
+  .light-switch-slider,
+  .light-switch-inside,
+  .light-switch-tooth {
+    transition: none;
+  }
+}
+
+/* The theme spreads out from the switch, which leaves its place on the screen in --switch-x and --switch-y. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: lights 0.75s cubic-bezier(0.5, 0, 0.2, 1);
+}
+@keyframes lights {
+  from {
+    clip-path: circle(0 at var(--switch-x, 50%) var(--switch-y, 0));
+  }
+  to {
+    clip-path: circle(150vmax at var(--switch-x, 50%) var(--switch-y, 0));
+  }
+}
+
 @layer base {
+  [data-ground='bright'] {
+    color: var(--color-ink);
+  }
   html {
     /* Replaced by the header's measured height as soon as it renders (useNavHeight). */
     --nav-height: 95px;
@@ -312,6 +923,12 @@
     z-index: -1;
     pointer-events: none;
     @apply bg-wash;
+  }
+  [data-theme='dark'] body::before {
+    background: var(--color-cream);
+  }
+  [data-theme='dark'] ::selection {
+    color: var(--color-night);
   }
   :focus-visible {
     outline: 3px solid var(--color-mitti);

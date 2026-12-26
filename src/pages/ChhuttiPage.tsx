@@ -7,6 +7,7 @@ import { Games } from '@/features/chhutti/components/Games';
 import { Glow } from '@/features/chhutti/components/Glow';
 import { Gully } from '@/features/chhutti/components/Gully';
 import { Hero } from '@/features/chhutti/components/Hero';
+import { LastPeriod } from '@/features/chhutti/components/LastPeriod';
 import { PhotoCredits } from '@/features/chhutti/components/PhotoCredits';
 import { Proxy } from '@/features/chhutti/components/Proxy';
 import { RollCall } from '@/features/chhutti/components/RollCall';
@@ -31,6 +32,7 @@ export function ChhuttiPage() {
     <div data-ground="night" className="relative isolate overflow-x-clip bg-night [color-scheme:dark]">
       <Glow />
       <Hero invitee={invitee} />
+      <LastPeriod />
       <WhyUs stage={stage} onStageChange={setStage} />
       <Sunday />
       <DeskRave />

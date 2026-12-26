@@ -51,6 +51,12 @@ export const LIGHT_COLOUR = { WARM_FILL: '#FFE6B0', WARM_RIM: '#FFD27A' } as con
 
 export const CAMERA = { POSITION: [0, 0.25, 6.2] as const, FOV: 30 } as const;
 
+/** What the scene does as the bag opens: it steps back to make room, sinks to the floor, and bows a little so you can see in. */
+export const OPEN_STAGE = { SCALE: 0.9, DROP: -0.12, BOW: 0.2 } as const;
+
+/** A warm light in the mouth of the bag, on only while it is open. */
+export const INSIDE_LIGHT = { COLOUR: '#FFB52E', POWER: 4, REACH: 1.5, AT: [0, 0.8, 0.1] as const } as const;
+
 export const VIEW_IDS = ['front', 'side', 'back'] as const;
 export type ViewId = (typeof VIEW_IDS)[number];
 
@@ -78,6 +84,8 @@ export const MOTION = {
   /** At rest the hero bag turns a little each way and keeps its front in view. */
   SWAY_ANGLE: 0.42,
   SWAY_SPEED: 0.55,
+  /** Nearly straight on, so you can see in. */
+  OPEN_YAW: -0.16,
   /** A charm flying in and pressing into its slot. */
   POP_SECONDS: 0.42,
   POP_DISTANCE: 0.7,

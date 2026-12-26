@@ -11,6 +11,7 @@ import type { ViewId } from '@/features/bag3d/constants';
 import { useCart } from '@/features/cart/store';
 import { shopHref } from '@/features/catalog/filters';
 import { parseJaaliParams, toJaaliParams, type JaaliSetup } from '@/features/catalog/jaaliLink';
+import { PackIt } from '@/features/belongings/PackIt';
 import { DROP_COPY } from '@/features/drop/copy';
 import { DropProgress } from '@/features/drop/DropProgress';
 import { isOnSale } from '@/features/drop/isOnSale';
@@ -29,7 +30,7 @@ const FACTS = [
 
 const DETAILS = [
   { id: 'charms', title: 'Press in, pull out', body: 'Charms push into the slots by hand and come out the same way. New city, new job, new mood: swap them in a minute.' },
-  { id: 'bare', title: 'Bare bhi sahi', body: 'Leave the slots empty and it still looks finished. The charms are there if you want them.' },
+  { id: 'bare', title: 'Good with none, too', body: 'Leave the slots empty and it still looks finished. The charms are there if you want them.' },
   { id: 'carry', title: 'College to office', body: 'A padded sleeve for a 16-inch laptop, a bottle pocket on each side, and a handle on top for the metro.' },
 ] as const;
 
@@ -79,7 +80,7 @@ export function JaaliPage() {
         <div className="flex flex-col gap-7 lg:pt-8">
           <div className="flex flex-col gap-3">
             <p className="text-sm font-semibold text-mitti">{DROP_COPY[drop?.stage ?? 'waitlist'].status}</p>
-            <h1 className="font-display text-display-xl font-bold">{JAALI_NAME}</h1>
+            <h1 className="headline text-display-lg">{JAALI_NAME}</h1>
             <p className="max-w-[480px] text-lg leading-relaxed text-body">A clean everyday pack with a front full of slots. Press in the charms that are you.</p>
             <p className="flex flex-wrap items-baseline gap-3 pt-1">
               <span className="text-3xl font-medium tabular-nums" aria-live="polite">
@@ -125,9 +126,11 @@ export function JaaliPage() {
         </div>
       </section>
 
+      <PackIt model={{ kind: 'jaali', colour, charms }} />
+
       <section aria-labelledby="jaali-why" className="bg-paper/60 py-20">
         <div className="wrap flex flex-col gap-10">
-          <h2 id="jaali-why" className="max-w-3xl font-display text-display-md font-bold">
+          <h2 id="jaali-why" className="max-w-3xl headline text-display-md">
             Same bag. Many stories.
           </h2>
           <ul className="grid gap-x-10 gap-y-8 md:grid-cols-3">

@@ -1,6 +1,8 @@
 import { Link } from 'react-router';
 import { HandNote } from '@/components/brand/HandNote';
 import { cn } from '@/lib/cn';
+import { BAGFUL_PHOTOS } from '@/features/belongings/bagfuls';
+import { CreditList } from '@/features/belongings/CreditList';
 import { SCENES, type Scene } from './scenes';
 
 const BAG_HEIGHT = 900;
@@ -9,10 +11,10 @@ function SceneCard({ scene }: { scene: Scene }) {
   return (
     <Link to={scene.to} className={cn('group relative isolate flex h-[540px] flex-col overflow-hidden rounded-stage p-6 no-underline xl:h-[580px] xl:p-7', scene.look)}>
       {/* Light on the wall behind the bag. */}
-      <span aria-hidden="true" className="absolute inset-0 -z-3 bg-[radial-gradient(90%_42%_at_50%_70%,rgb(255_255_255/.34),transparent)]" />
+      <span aria-hidden="true" className="absolute inset-0 -z-3 bg-[radial-gradient(90%_42%_at_50%_70%,rgb(255_255_255/.34),transparent)] dark:bg-[radial-gradient(78%_40%_at_50%_68%,rgb(255_190_40/.72),rgb(226_132_14/.2)_60%,transparent)]" />
       <span className="flex items-start justify-between gap-3">
         <span className="headline text-[clamp(1.75rem,1.1rem+1vw,2.125rem)] leading-[.98]">{scene.title}</span>
-        <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-paper text-ink transition-transform duration-300 ease-(--ease-soft) group-hover:-rotate-45 motion-reduce:transition-none">
+        <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-paper text-ink transition-transform dark:bg-(--arrow) dark:text-(--arrow-line) duration-300 ease-(--ease-soft) group-hover:-rotate-45 motion-reduce:transition-none">
           <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M3.5 10h13M11 4.5l5.5 5.5-5.5 5.5" />
           </svg>
@@ -54,7 +56,10 @@ export function ScenesSection() {
           </li>
         ))}
       </ul>
-      <p className="wrap mt-4 text-sm text-muted">Bags shown are our 3D designs.</p>
+      <div className="wrap mt-4 flex flex-col gap-1 text-sm text-muted">
+        <p>Bags shown are our 3D designs.</p>
+        <CreditList photos={BAGFUL_PHOTOS} />
+      </div>
     </section>
   );
 }

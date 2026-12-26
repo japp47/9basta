@@ -1,3 +1,4 @@
+import { COMMONS, type PhotoCredit } from '@/constants/licences';
 import bell from './photos/bell.webp';
 import bellPhone from './photos/bell-phone.webp';
 import classroom from './photos/class.webp';
@@ -22,17 +23,6 @@ import stapu from './photos/stapu.webp';
 import stapuPhone from './photos/stapu-phone.webp';
 import tiffin from './photos/tiffin.webp';
 import tiffinPhone from './photos/tiffin-phone.webp';
-
-const COMMONS = 'https://commons.wikimedia.org/wiki/File:';
-const CC = 'https://creativecommons.org/';
-
-export const LICENCES = {
-  cc0: { name: 'CC0', url: `${CC}publicdomain/zero/1.0/` },
-  by2: { name: 'CC BY 2.0', url: `${CC}licenses/by/2.0/` },
-  bySa2: { name: 'CC BY-SA 2.0', url: `${CC}licenses/by-sa/2.0/` },
-  bySa3: { name: 'CC BY-SA 3.0', url: `${CC}licenses/by-sa/3.0/` },
-  bySa4: { name: 'CC BY-SA 4.0', url: `${CC}licenses/by-sa/4.0/` },
-} as const;
 
 export interface Photo {
   src: string;
@@ -63,16 +53,8 @@ export const PHOTOS = {
 } as const satisfies Record<string, Photo>;
 export type PhotoId = keyof typeof PHOTOS;
 
-export interface PhotoCredit {
-  id: PhotoId;
-  what: string;
-  by: string;
-  page: string;
-  licence: keyof typeof LICENCES;
-}
-
 /** Everyone whose photo is on the page. Every licence but CC0 requires this. */
-export const PHOTO_CREDITS: readonly PhotoCredit[] = [
+export const PHOTO_CREDITS: readonly (PhotoCredit & { id: PhotoId })[] = [
   { id: 'hands', what: 'Raised hand', by: 'Jo Jo', page: `${COMMONS}Jo_Jo_2017_(Unsplash).jpg`, licence: 'cc0' },
   { id: 'huddle', what: 'Cricket huddle', by: 'Adnan Mughanni', page: `${COMMONS}Group-1.jpg`, licence: 'bySa4' },
   { id: 'bell', what: 'School bell', by: 'Fotokannan', page: `${COMMONS}School_bell_2.jpg`, licence: 'bySa3' },

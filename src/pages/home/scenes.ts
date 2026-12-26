@@ -18,7 +18,7 @@ export interface Scene {
   bag: { src: string; width: number; name: string };
   /** Opens this bag, set up the same way. */
   to: string;
-  /** Card colour and text colour. */
+  /** Card colour and text colour, by day and after lights out. The dark row is mustard, black, black, white. */
   look: string;
 }
 
@@ -33,7 +33,7 @@ export const SCENES: readonly Scene[] = [
     note: 'attendance: present',
     bag: { src: bagLecture, width: 666, name: `${JAALI_NAME}, ${JAALI_COLOURS.midnight.label}` },
     to: jaaliHref({ colour: 'midnight', charms: ['chai', 'rocket', 'auto'] }),
-    look: 'bg-haldi-light text-ink',
+    look: 'bg-haldi-light text-ink dark:bg-lamp dark:text-night dark:[--arrow:var(--color-night)] dark:[--arrow-line:var(--color-lamp)]',
   },
   {
     id: 'office',
@@ -42,7 +42,7 @@ export const SCENES: readonly Scene[] = [
     note: 'very professional',
     bag: { src: bagOffice, width: 637, name: `Core 22L, ${BAG_COLOURS.stone.label}` },
     to: coreHref('stone', 'del'),
-    look: 'bg-neel text-paper',
+    look: 'bg-neel text-paper dark:bg-night-raised dark:text-chalk-fixed dark:[--arrow:var(--color-lamp)] dark:[--arrow-line:var(--color-night)]',
   },
   {
     id: 'home',
@@ -51,7 +51,7 @@ export const SCENES: readonly Scene[] = [
     note: 'mummy approved',
     bag: { src: bagHome, width: 650, name: `${JAALI_NAME}, ${JAALI_COLOURS.sandstone.label}` },
     to: jaaliHref({ colour: 'sandstone', charms: ['train', 'patang', 'kamal'] }),
-    look: 'bg-mitti text-paper',
+    look: 'bg-mitti text-paper dark:bg-night-raised dark:text-chalk-fixed dark:[--arrow:var(--color-lamp)] dark:[--arrow-line:var(--color-night)]',
   },
   {
     id: 'weekend',
@@ -60,6 +60,6 @@ export const SCENES: readonly Scene[] = [
     note: 'dust? hides it',
     bag: { src: bagWeekend, width: 646, name: `Core 22L, ${BAG_COLOURS.terra.label}` },
     to: coreHref('terra', 'blr'),
-    look: 'bg-forest text-paper',
+    look: 'bg-forest text-paper dark:bg-chalk-fixed dark:text-night dark:[--arrow:var(--color-night)] dark:[--arrow-line:var(--color-lamp)]',
   },
 ];
