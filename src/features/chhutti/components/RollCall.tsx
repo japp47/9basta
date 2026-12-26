@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { isAppError, toUserMessage } from '@/api/errors';
+import { PreviewNote } from '@/components/feedback/PreviewNote';
+import { SentMessage } from '@/components/feedback/SentMessage';
 import { Field } from '@/components/ui/Field';
 import { env } from '@/config/env';
 import { PREVIEW_NOT_SAVED } from '@/constants/copy';
@@ -62,18 +64,21 @@ export function RollCall({ city, onCityChange, stage, onStageChange, invitee = '
           </p>
         </div>
 
-        <div className="-mx-4 mt-6 h-[460px] md:-mx-12 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:mr-[calc(-48px-max(0px,(100vw-1344px)/2))] lg:ml-0 lg:h-auto">
+        {/* On a phone the hand comes after the form, so the buttons that lead here land on the form. */}
+        <div className="-mx-4 h-[460px] max-lg:order-last md:-mx-12 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mr-[calc(-48px-max(0px,(100vw-1344px)/2))] lg:ml-0 lg:h-auto">
           <BandPreview bell={bell} isPresent={register.isSuccess} />
         </div>
 
-        <div className="pt-8 pb-20 lg:min-h-[560px] lg:pb-24">
+        <div className="pt-8 pb-10 lg:min-h-[560px] lg:pb-24">
           {register.isSuccess ? (
-            <div role="status" className="flex max-w-[480px] flex-col gap-2 border-l-4 border-lamp pl-5">
+            <SentMessage className="flex max-w-[480px] flex-col gap-2 border-l-4 border-lamp pl-5">
               <p className="headline text-5xl">Present!</p>
-              <p className="text-lg text-dust">
-                {env.isPreview ? PREVIEW_NOT_SAVED : `${register.variables.name}, you're on the ${RUN_CITIES[register.variables.city].name} register. We'll message ${register.variables.contact} before the first bell.`}
-              </p>
-            </div>
+              {env.isPreview ? (
+                <PreviewNote className="text-lg text-dust">{PREVIEW_NOT_SAVED}</PreviewNote>
+              ) : (
+                <p className="text-lg text-dust">{`${register.variables.name}, you're on the ${RUN_CITIES[register.variables.city].name} register. We'll message ${register.variables.contact} before the first bell.`}</p>
+              )}
+            </SentMessage>
           ) : (
             <form onSubmit={handleSubmit} noValidate className="flex max-w-[480px] flex-col gap-6">
               <Field label="Your name" value={name} maxLength={NAME_MAX} autoComplete="given-name" onChange={(event) => setName(event.target.value)} error={errors.name} />

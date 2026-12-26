@@ -81,6 +81,8 @@ export function createHandlers(db: MockDb = createDb()) {
         return HttpResponse.json({ fieldErrors: { name: 'That name is taken. Try another.' } }, { status: HTTP_STATUS.UNPROCESSABLE });
       }
       if (db.session) return HttpResponse.json(db.session);
+      // A public preview forgets everything on a refresh, so nobody may become a member, vote or be counted there.
+      if (env.isPreview) return HttpResponse.json({ ...parsed.data, number: db.nextMemberNumber, isFounder: false }, { status: HTTP_STATUS.CREATED });
       return HttpResponse.json(addMember(db, parsed.data.name, parsed.data.city), { status: HTTP_STATUS.CREATED });
     }),
 

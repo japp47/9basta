@@ -96,7 +96,8 @@ How they behave:
 - `src/mocks/sampleSeed.ts` is made-up activity for tests of a busy, live site. Never import it from app code.
 
 **The mock saves nothing.** A production build with mocks on is a preview: it says so in the top bar and after
-every form, because nobody's number would reach you.
+every form, because nobody's number would reach you. It gives out no roll numbers either, so voting, backing a city and
+posting a build stay closed there. To try them, run `npm run dev`.
 
 The handlers enforce the rules the real backend must keep: members-only actions return 401, a second vote or
 upvote returns 409, and bad input returns 422 with field errors. `src/features/klub/api.test.ts` pins that
@@ -108,7 +109,7 @@ contract down.
 - The session is an HttpOnly cookie set by the server (`credentials: 'include'`). The only thing in localStorage is the light or dark theme.
 - Prices shown in the builder are previews. The server prices the order.
 - Background photos load from `images.unsplash.com` (see "Places and belongings" in `docs/DESIGN_SYSTEM.md`), so the CSP allows it in `img-src`. It is in `connect-src` too, because the mock service worker
-  fetches every image again itself. After any CSP change, raise the number in `MOCK_WORKER_URL` (`src/main.tsx`).
+  fetches every image again itself. After any CSP change, raise the number in `MOCK_WORKER_URL` (`src/app/startMockApi.ts`).
 - `public/_headers` sets the CSP and other security headers for the Cloudflare Workers site. `style-src` allows
   `'unsafe-inline'` because React style attributes need it. Scripts are self-only.
 - Production builds ship no source maps and print a self-XSS warning in the console.

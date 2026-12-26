@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient, type UseMutationResult, type UseQueryResult } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { toUserMessage } from '@/api/errors';
+import { env } from '@/config/env';
 import { formatMemberNumber } from '@/lib/format';
 import { backCity, castBallot, fetchChapters, fetchCurrentVote, fetchKlubStats, fetchMe, fetchMeetups, joinKlub, rsvpMeetup, subscribe } from './api';
 import { klubKeys } from './queryKeys';
@@ -19,6 +20,8 @@ export function useJoinKlub(): UseMutationResult<Member, Error, JoinRequest> {
   return useMutation({
     mutationFn: joinKlub,
     onSuccess: (member) => {
+      // A preview saves nobody, so nobody gets a number. The form says so.
+      if (env.isPreview) return;
       queryClient.setQueryData(klubKeys.me(), member);
       void queryClient.invalidateQueries({ queryKey: klubKeys.all });
       toast.success(`Welcome to the Klub. You're ${formatMemberNumber(member.number)}.`);

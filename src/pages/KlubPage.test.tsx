@@ -30,9 +30,23 @@ describe('The Klub', () => {
     expect(await screen.findByLabelText('Your name or @handle')).toHaveAccessibleDescription(/.+/);
   });
 
+  it('picks no city for you, and asks for one', async () => {
+    const { user } = renderRoute('/klub');
+    await user.type(await screen.findByLabelText('Your name or @handle'), 'Jas');
+    const cities = screen.getByRole('radiogroup', { name: 'Your city' });
+    within(cities).getAllByRole('radio').forEach((city) => expect(city).not.toBeChecked());
+    await user.click(screen.getByRole('button', { name: 'Get my number' }));
+    expect(cities).toHaveAccessibleDescription('Pick your city.');
+
+    within(cities).getByRole('radio', { name: 'Lucknow' }).focus();
+    await user.keyboard('{ArrowRight}');
+    expect(within(cities).getByRole('radio', { name: 'Jaipur' })).toBeChecked();
+  });
+
   it('maps a server field error to the name field', async () => {
     const { user } = renderRoute('/klub');
     await user.type(await screen.findByLabelText('Your name or @handle'), 'admin');
+    await user.click(screen.getByRole('radio', { name: 'Kanpur' }));
     await user.click(screen.getByRole('button', { name: 'Get my number' }));
     expect(await screen.findByText('That name is taken. Try another.')).toBeInTheDocument();
   });
@@ -40,6 +54,7 @@ describe('The Klub', () => {
   it('gives a member number, then lets the member vote once', async () => {
     const { user } = renderRoute('/klub');
     expect(await join(user)).toHaveTextContent('#0643');
+    expect(document.activeElement).toHaveTextContent("You're #0643. Welcome.");
 
     const neel = screen.getByRole('button', { name: /Neel/ });
     await waitFor(() => expect(neel).toBeEnabled());

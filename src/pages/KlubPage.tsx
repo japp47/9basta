@@ -24,7 +24,7 @@ export function KlubPage() {
   usePageMeta(PAGE_META.klub);
   return (
     <>
-      <section id={SECTION_IDS.KLUB_JOIN} data-ground="bright" aria-label="Join the Klub" className="scroll-mt-(--nav-height) lg:scroll-mt-4 overflow-hidden bg-sun text-ink dark:bg-lamp dark:bg-none">
+      <section id={SECTION_IDS.KLUB_JOIN} data-ground="bright" aria-label="Join the Klub" className="scroll-mt-(--nav-height) lg:scroll-mt-4 overflow-hidden bg-sun text-ink [&_form_p]:text-body dark:bg-lamp dark:bg-none">
         <div className="wrap py-16 lg:py-20">
           <JoinPanel />
         </div>
@@ -48,11 +48,11 @@ export function KlubPage() {
             </li>
           ))}
           <li data-ground="bright" className="flex min-h-[250px] flex-col gap-3 rounded-[20px] border-2 border-ink bg-ruled p-6 pr-3 pl-14 text-ink">
-            <span className="headline text-[52px] text-mitti tabular-nums">#0001</span>
+            <span className="headline text-[clamp(2.25rem,3.3vw,3.25rem)] text-mitti">#0001</span>
             <h3 className="headline text-[clamp(1.5rem,0.8rem+1.1vw,2rem)]">Founding badge</h3>
             <p className="text-[15px] leading-relaxed text-body">
               The first {formatCount(FOUNDING_MEMBER_LIMIT)} members get the{' '}
-              <span className="font-dev" lang="hi">
+              <span className="bg-paper px-0.5 font-dev" lang="hi">
                 संस्थापक
               </span>{' '}
               stamp on their name slip. Forever.

@@ -104,6 +104,7 @@ describe('Chhutti, the run club', () => {
     await user.click(await screen.findByRole('radio', { name: 'Jaipur' }));
     await fillIn(user);
     expect(await screen.findByText('Present!')).toBeInTheDocument();
+    expect(document.activeElement).toHaveTextContent(/^Present!/);
     expect(screen.getByText("Jas, you're on the Jaipur register. We'll message asha@example.com before the first bell.")).toBeInTheDocument();
   });
 

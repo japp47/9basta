@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { isAppError, toUserMessage } from '@/api/errors';
+import { PreviewNote } from '@/components/feedback/PreviewNote';
+import { SentMessage } from '@/components/feedback/SentMessage';
 import { Button } from '@/components/ui/Button';
 import { env } from '@/config/env';
 import { PREVIEW_NOT_SAVED } from '@/constants/copy';
@@ -27,9 +29,9 @@ export function SubscribeForm() {
 
   if (subscription.isSuccess) {
     return (
-      <p role="status" className="rounded-full border-[1.5px] border-haldi px-5 py-3 text-sm text-paper">
-        {env.isPreview ? PREVIEW_NOT_SAVED : "You're on the list. Drop alerts only, nothing else."}
-      </p>
+      <SentMessage className="rounded-3xl border-[1.5px] border-haldi px-5 py-3 text-sm text-paper">
+        {env.isPreview ? <PreviewNote>{PREVIEW_NOT_SAVED}</PreviewNote> : "You're on the list. Drop alerts only, nothing else."}
+      </SentMessage>
     );
   }
 

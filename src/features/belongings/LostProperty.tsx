@@ -13,7 +13,7 @@ export function LostProperty() {
   useLooseThings({ layer, things: LOST, isOn: true });
   return (
     <section aria-labelledby="lost-title" className="relative isolate overflow-hidden bg-night text-chalk-fixed">
-      <div className="relative flex h-[calc(100svh-var(--nav-height))] min-h-[600px] flex-col items-center justify-center gap-6 px-4 text-center">
+      <div className="relative flex h-[calc(100svh-var(--top-height))] min-h-[600px] flex-col items-center justify-center gap-6 px-4 text-center">
         <PlacePhoto place="oldClassroom" className="-z-1 brightness-50 contrast-125" />
         <span aria-hidden="true" className="hold-grain -z-1 [--develop:.6]" />
         <h1 id="lost-title" className="headline text-[min(13vw,24svh)] leading-[.84]">

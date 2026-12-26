@@ -20,7 +20,7 @@ export interface Answer {
 
 export const ANSWERS: Record<QuestionId, Answer> = {
   pick: {
-    question: 'College + gym, 16" laptop, Mumbai rain. Kaunsa lun?',
+    question: 'College + gym, 16" laptop, Mumbai rain. Which one should I get?',
     answer: 'Jaali 20L, our first drop. The sleeve takes your 16-inch laptop, and black hides daily dust. The shell is water-resistant, not monsoon-proof. It is not on sale yet, so join the waitlist and I will message you when it opens.',
     mood: 'happy',
     card: { visual: { kind: 'jaali', colour: 'midnight', charms: ['chai', 'train'] }, name: 'Jaali 20L', meta: '₹2,499, waitlist open' },
